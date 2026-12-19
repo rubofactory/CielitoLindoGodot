@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="1_a4yap"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Logo/rubo001.mp3" id="2_6yxbt"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Music/CielitoLindoMenuMusic.mp3" id="3_7ylhb"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Music/Rolemusic - The Black FrameCroped.mp3" id="4_a0wko"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Music/Rolemusic - Ants.mp3" id="5_j8jrg"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Music/GameOver8BitMusic.mp3" id="6_xnc4o"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Music/ArcadeEnding.ogg" id="7_ppqxi"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Rocks/impact_brick_hit_ground_001.mp3" id="8_g7rs3"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Rocks/scytheVsRock3.wav" id="9_gfbwj"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Terrain/pm_sb_source_46_impact_brick_rock_dirt_gravel_single_hit_292.mp3" id="10_u0tvr"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Demons/splash34.mp3" id="11_b4yno"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Demons/demonScream.mp3" id="12_hv808"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Gargoyle/gargoyle_dying.mp3" id="13_262hq"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Saint/Heavens Choir Sound Effect_cut.mp3" id="14_ujqi1"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Death/Swoosh 3-Lite.mp3" id="15_axvy7"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/uisound.mp3" id="16_qcvdd"]
+[ext_resource type="AudioStream" path="res://assets/Audio/GodGoku/Trueno_ tormenta.mp3" id="17_50gmi"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Door/puerta_abre.mp3" id="18_ldo51"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Door/puerta_no_abre.mp3" id="19_ydpur"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/LevelDownSoundEffect.mp3" id="20_rr3be"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/level_up_001.mp3" id="21_516mq"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/Win_Synth_06.mp3" id="22_akdy5"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/gameOverEffect.mp3" id="23_tre42"]
+[ext_resource type="AudioStream" path="res://assets/Audio/Death/deathFootStep2.mp3" id="24_av1ol"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/openCurtain2.mp3" id="25_y08q4"]
+[ext_resource type="AudioStream" path="res://assets/Audio/UI/closeCurtain2.mp3" id="26_pa86r"]
+
+[node name="AudioManager" type="Node" unique_id=1072363034]
+script = ExtResource("1_a4yap")
+logoClip = ExtResource("2_6yxbt")
+titleMusicClip = ExtResource("3_7ylhb")
+musicClip = Array[AudioStream]([ExtResource("4_a0wko")])
+levelEditorMusicClip = ExtResource("5_j8jrg")
+gameOverMusicClip = ExtResource("6_xnc4o")
+arcadeModeEndingClip = ExtResource("7_ppqxi")
+rockClip = ExtResource("8_g7rs3")
+scytheVSrockClip = ExtResource("9_gfbwj")
+terrainClip = ExtResource("10_u0tvr")
+splashDemonClip = ExtResource("11_b4yno")
+screamDemonClip = ExtResource("12_hv808")
+screamGargoyleClip = ExtResource("13_262hq")
+celestialChorusClip = ExtResource("14_ujqi1")
+deathImpactDemonClip = ExtResource("15_axvy7")
+menuClip = ExtResource("16_qcvdd")
+godGokuClip = ExtResource("17_50gmi")
+doorOpenClip = ExtResource("18_ldo51")
+doorBlockedClip = ExtResource("19_ydpur")
+penaltyOnTimeClip = ExtResource("20_rr3be")
+levelUpClip = ExtResource("21_516mq")
+levelCompletedClip = ExtResource("22_akdy5")
+gameOverClip = ExtResource("23_tre42")
+deathFootStepClip = ExtResource("24_av1ol")
+openCurtainClip = ExtResource("25_y08q4")
+closeCurtainClip = ExtResource("26_pa86r")
