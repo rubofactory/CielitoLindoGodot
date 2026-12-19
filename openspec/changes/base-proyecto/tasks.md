@@ -55,7 +55,7 @@ Notas: `<U>` = `D:\Dev\Unity\Unity Projects\CielitoLindo27PC` (solo lectura), `<
 - [x] 8.1 Crear `default_bus_layout.tres` con Master −0,3976 dB y Music −16,8181, Logo −6,5566, Rock −0,3976 y el resto a 0 dB, todos con salida a Master; verificar con `AudioServer.get_bus_volume_db` en un script headless
 - [x] 8.2 Implementar `scripts/AudioSource.gd` (emulador de D8: `clip`, `loop`, `pitch`, `outputBus`, `Play`, `PlayDelayed`, `Stop`, `PlayOneShot(clip, volumeScale)`); verificar con `tests/test_audio.gd` que dos `PlayOneShot` seguidos quedan sonando a la vez, que `Play` reinicia el clip y que `PlayDelayed(0.5)` no suena antes de 0,5 s
 - [x] 8.3 Portar `AudioManager.cs` → `scripts/AudioManager.gd` con todos sus métodos estáticos, tonos aleatorios y escalas de volumen del original, y crear `scenes/autoload/AudioManager.tscn` (autoload `AudioManagerSingleton`) con los clips asignados como en la escena Logo (`dump_asset.py` de Logo) y `ArcadeEnding.ogg`; verificar con `validate_resources.gd -- res://scenes` y con el test que cada `Play*` lanza el clip esperado en el bus esperado con el tono dentro de rango
-- [ ] 8.4 Verificar a oído, en una escena de prueba temporal que llama a cada `Play*` con una tecla, que volúmenes, tonos y bucles suenan como en Unity (comparando con el juego original); borrar la escena de prueba después
+- [x] 8.4 Verificar a oído, en una escena de prueba temporal que llama a cada `Play*` con una tecla, que volúmenes, tonos y bucles suenan como en Unity (comparando con el juego original); borrar la escena de prueba después
 
 ## 9. Integración
 
