@@ -47,8 +47,8 @@ Notas: `<U>` = `D:\Dev\Unity\Unity Projects\CielitoLindo27PC` (solo lectura), `<
 
 ## 7. Idiomas (spec `localization`)
 
-- [ ] 7.1 Portar `I18n.cs` → `scripts/I18n/I18n.gd` (`class_name I18n`, `_static_init`, `LoadLanguage`, `GetLanguage`, `Get2LetterISOCodeFromSystemLanguage` sobre `OS.get_locale_language()`, respaldo a `en`, separador en el primer `=`, `#`, `\n`, CRLF); verificar con `tests/test_i18n.gd` los escenarios de formato, preferencia guardada, sistema sin fichero y recarga
-- [ ] 7.2 Verificar con `tests/test_i18n.gd` que los cinco ficheros tienen el mismo conjunto de claves y ninguna repetida (si el original tiene diferencias, listarlas en `.port/notas.md` sin modificar los ficheros)
+- [x] 7.1 Portar `I18n.cs` → `scripts/I18n/I18n.gd` (`class_name I18n`, `_static_init`, `LoadLanguage`, `GetLanguage`, `Get2LetterISOCodeFromSystemLanguage` sobre `OS.get_locale_language()`, respaldo a `en`, separador en el primer `=`, `#`, `\n`, CRLF); verificar con `tests/test_i18n.gd` los escenarios de formato, preferencia guardada, sistema sin fichero y recarga
+- [x] 7.2 Verificar con `tests/test_i18n.gd` que los cinco ficheros tienen el mismo conjunto de claves y ninguna repetida (si el original tiene diferencias, listarlas en `.port/notas.md` sin modificar los ficheros)
 
 ## 8. Audio (spec `audio`, D8)
 

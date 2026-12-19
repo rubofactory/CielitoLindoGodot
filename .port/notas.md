@@ -16,3 +16,9 @@ en Unity, así que el nodo que las dibuje debe tener `texture_filter = TEXTURE_F
 | `assets/Sprites/FondoCalaveras.png` | 557×292 | fondo de calaveras |
 | `assets/Sprites/Logo/logo.png` | 745×762 | logo |
 | `assets/UI/Sprites/DPad Background.png` | 369×183 | controles táctiles (no se portan) |
+
+## Textos (I18n)
+
+- Los cinco ficheros (`en`, `es`, `fr`, `it`, `pt`) tienen las mismas 58 claves y ninguna repetida (`tests/test_i18n.gd`); no hay diferencias que anotar.
+- Los `.txt` no son recursos importados: Godot no los mete en la exportación por defecto. En el cambio `licencia-y-export` hay que añadir `assets/Resources/I18n/*.txt` (y los `.csv` de niveles, que usan el importador `keep`) a los filtros de inclusión de los presets.
+- `\n` en un valor se convierte en `"\n"`, no en `Environment.NewLine` (`"\r\n"` en Windows), porque los `Label` de Godot muestran el `\r`.
