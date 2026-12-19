@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0d5s167r3u11"
+path="res://.godot/imported/Rolemusic - The Black FrameCroped.mp3-0800bf89e3b0a3073775d5c2b521aa71.mp3str"
+
+[deps]
+
+source_file="res://assets/Audio/Music/Rolemusic - The Black FrameCroped.mp3"
+dest_files=["res://.godot/imported/Rolemusic - The Black FrameCroped.mp3-0800bf89e3b0a3073775d5c2b521aa71.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

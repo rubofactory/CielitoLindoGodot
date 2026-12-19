@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://jomhyoqhlw74"
+path="res://.godot/imported/Swoosh 3-Lite.mp3-9d4f53d8178f9b6f369dcf2122e6e0ea.mp3str"
+
+[deps]
+
+source_file="res://assets/Audio/Death/Swoosh 3-Lite.mp3"
+dest_files=["res://.godot/imported/Swoosh 3-Lite.mp3-9d4f53d8178f9b6f369dcf2122e6e0ea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,175 @@
+# Checklist del port
+
+## Escenas
+
+- [ ] `Scenes/DeleteProgress.unity`
+- [ ] `Scenes/Ending10.unity`
+- [ ] `Scenes/Ending10Free.unity`
+- [ ] `Scenes/EndingArcadeMode.unity`
+- [ ] `Scenes/GameOver.unity`
+- [ ] `Scenes/Info.unity`
+- [ ] `Scenes/InfoScrolled.unity`
+- [ ] `Scenes/Intro10.unity`
+- [ ] `Scenes/Intro20.unity`
+- [ ] `Scenes/Intro30.unity`
+- [ ] `Scenes/Language.unity`
+- [ ] `Scenes/Logo.unity`
+- [ ] `Scenes/Main.unity`
+- [ ] `Scenes/Options.unity`
+- [ ] `Scenes/Testing.unity`
+- [ ] `Scenes/Title.unity`
+
+## Prefabs
+
+- [ ] `Prefabs/Daemon.prefab`
+- [ ] `Prefabs/Decorators/Candle(CD).prefab`
+- [ ] `Prefabs/Decorators/HailMark(M1).prefab`
+- [ ] `Prefabs/Decorators/pileOfBonesBig(POBB).prefab`
+- [ ] `Prefabs/Decorators/pileOfBonesLeft(POBL).prefab`
+- [ ] `Prefabs/Decorators/pileOfBonesRight(POBR).prefab`
+- [ ] `Prefabs/Decorators/pileOfBonesSmall(POBS).prefab`
+- [ ] `Prefabs/Decorators/spiderwebLeft(SPWL).prefab`
+- [ ] `Prefabs/Decorators/spiderwebRight(SPWR).prefab`
+- [ ] `Prefabs/Door.prefab`
+- [ ] `Prefabs/FondoCalaveras.prefab`
+- [ ] `Prefabs/FX/LuzAscensoCelestial.prefab`
+- [ ] `Prefabs/FX/LuzAscensoCono.prefab`
+- [ ] `Prefabs/FX/SalpiconLava.prefab`
+- [ ] `Prefabs/FX/SalpiconLava2.prefab`
+- [ ] `Prefabs/FX/TerrainExplosion.prefab`
+- [ ] `Prefabs/FX/TerrainExplosion2.prefab`
+- [ ] `Prefabs/Gargoyle.prefab`
+- [ ] `Prefabs/GodGoku.prefab`
+- [ ] `Prefabs/Ladder.prefab`
+- [ ] `Prefabs/LevelEditor/CoPlayerBrush.prefab`
+- [ ] `Prefabs/LevelEditor/DemonBrush.prefab`
+- [ ] `Prefabs/LevelEditor/DoorBrush.prefab`
+- [ ] `Prefabs/LevelEditor/EraserBrush.prefab`
+- [ ] `Prefabs/LevelEditor/GargoyleBrush.prefab`
+- [ ] `Prefabs/LevelEditor/LadderBrush.prefab`
+- [ ] `Prefabs/LevelEditor/PlatformBrush.prefab`
+- [ ] `Prefabs/LevelEditor/PlayerBrush.prefab`
+- [ ] `Prefabs/LevelEditor/RockBrush.prefab`
+- [ ] `Prefabs/LevelEditor/SaintBrush.prefab`
+- [ ] `Prefabs/LevelEditor/SelectorEditor.prefab`
+- [ ] `Prefabs/LevelEditor/TerrainBrush.prefab`
+- [ ] `Prefabs/LevelNumberSelect.prefab`
+- [ ] `Prefabs/LuzCelestial.prefab`
+- [ ] `Prefabs/LuzSalpiconLava.prefab`
+- [ ] `Prefabs/Player.prefab`
+- [ ] `Prefabs/Rock.prefab`
+- [ ] `Prefabs/Saint.prefab`
+- [ ] `Prefabs/scythe.prefab`
+- [ ] `Prefabs/Selector.prefab`
+- [ ] `Prefabs/Terrain.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina1_liteA_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina1_liteB_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina2_liteA_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina2_liteB_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina3_liteA_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina3_liteB_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina4_liteA_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina4_liteB_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina5_liteA_Unlit.prefab`
+- [ ] `Prefabs/Transitions/cortina_catrina5_liteB_Unlit.prefab`
+- [ ] `Tilemaps/Palettes/Background.prefab`
+- [ ] `Tilemaps/Palettes/Editor.prefab`
+- [ ] `Tilemaps/Palettes/Ladders.prefab`
+- [ ] `Tilemaps/Palettes/Platforms.prefab`
+- [ ] `Tilemaps/Palettes/Ref.prefab`
+- [ ] `Tilemaps/Palettes/Rocks.prefab`
+- [ ] `Tilemaps/Palettes/Shadows.prefab`
+- [ ] `Tilemaps/Palettes/Terrain.prefab`
+- [ ] `UI/Mobile Input Canvas.prefab`
+- [ ] `UI/Prefabs/KeyBoardKey.prefab`
+- [ ] `UI/Prefabs/PCControlsCanvas.prefab`
+
+## Scripts (de mayor a menor)
+
+- [ ] `Scripts/LevelManager.cs` (1833 líneas)
+- [ ] `Scripts/PlayerMovementCR.cs` (1276 líneas)
+- [ ] `Scripts/LevelEditorManager.cs` (675 líneas)
+- [ ] `Scripts/RockMovement.cs` (604 líneas)
+- [ ] `Scripts/MenuItemRoll.cs` (586 líneas)
+- [ ] `Scripts/AudioManager.cs` (540 líneas)
+- [ ] `Scripts/Editor/BuildWindows.cs` (529 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/Brushes/GameObject Brush/Scripts/Editor/GameObjectBrush.cs` (491 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/RuleTile.cs` (397 líneas)
+- [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/Editor/RuleTileEditor.cs` (365 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/GridInformation/Scripts/GridInformation.cs` (357 líneas)
+- [ ] `Addons/Tilemap/Tiles/Rule Override Tile/Scripts/Editor/RuleOverrideTileEditor.cs` (351 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/HellNPCBehaviour.cs` (321 líneas)
+- [ ] `Scripts/PersistenceManager.cs` (318 líneas)
+- [ ] `Scripts/GameManager.cs` (267 líneas)
+- [ ] `Addons/Tilemap/Tiles/Rule Override Tile/Scripts/RuleOverrideTile.cs` (260 líneas)
+- [ ] `Scripts/GargoyleBehaviour.cs` (254 líneas)
+- [ ] `Scripts/DemonBehaviour.cs` (245 líneas)
+- [ ] `Scripts/EditorButton.cs` (243 líneas)
+- [ ] `Scripts/CurtainsManager.cs` (222 líneas)
+- [ ] `Addons/Tilemap/Tiles/Terrain Tile/Scripts/TerrainTile.cs` (221 líneas)
+- [ ] `Scripts/GameInputManager.cs` (212 líneas)
+- [ ] `Addons/Tilemap/Brushes/Line Brush/Scripts/Editor/LineBrush.cs` (211 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/UIManager.cs` (211 líneas)
+- [ ] `Scripts/Thumbstick.cs` (209 líneas)
+- [ ] `Addons/Tilemap/Brushes/Group Brush/Scripts/Editor/GroupBrush.cs` (183 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/Tiles/Hexagonal Rule Tile/HexagonalRuleTile.cs` (154 líneas)
+- [ ] `Scripts/I18n/I18n.cs` (154 líneas)
+- [ ] `Addons/Tilemap/Tiles/Pipeline Tile/Scripts/PipelineTile.cs` (136 líneas)
+- [ ] `Addons/Tilemap/Tiles/Hexagonal Rule Tile/Editor/HexagonalRuleTileEditor.cs` (130 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/TouchButton.cs` (129 líneas)
+- [ ] `Addons/Tilemap/Tiles/Isometric Rule Tile/Editor/IsometricRuleTileEditor.cs` (121 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/Brushes/Random Brush/Scripts/Editor/RandomBrush.cs` (120 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/AspectUtility.cs` (117 líneas)
+- [ ] `Scripts/BotonCargarEscena.cs` (110 líneas)
+- [ ] `Addons/Tilemap/Brushes/Tint Brush Smooth/Scripts/Editor/TintBrushSmooth.cs` (107 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/NPCBehaviour.cs` (104 líneas)
+- [ ] `Scripts/SaintBehaviour.cs` (104 líneas)
+- [ ] `Addons/Tilemap/Brushes/Tint Brush Smooth/Scripts/TintTextureGenerator.cs` (103 líneas)
+- [ ] `Addons/Tilemap/Tiles/Animated Tile/Scripts/AnimatedTile.cs` (98 líneas)
+- [ ] `Addons/Tilemap/Brushes/Prefab Brush/Scripts/Editor/PrefabBrush.cs` (94 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/HistoryModeInput.cs` (89 líneas)
+- [ ] `Scripts/EditorTileMap.cs` (87 líneas)
+- [ ] `Scripts/CelestialController.cs` (85 líneas)
+- [ ] `Scripts/BorrarProgresoListener.cs` (84 líneas)
+- [ ] `Addons/Tilemap/Brushes/Coordinate Brush/Scripts/Editor/CoordinateBrush.cs` (81 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/FPS.cs` (81 líneas)
+- [ ] `Addons/Tilemap/Tiles/Weighted Random Tile/WeightedRandomTile.cs` (79 líneas)
+- [ ] `Addons/Tilemap/Brushes/Tint Brush/Scripts/Editor/TintBrush.cs` (75 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/ResolutionSettings.cs` (73 líneas)
+- [ ] `Addons/Tilemap/Tiles/Random Tile/Scripts/RandomTile.cs` (70 líneas)
+- [ ] `Scripts/DoorBehaviour.cs` (67 líneas)
+- [ ] `Scripts/MenuItemPCBehaviour.cs` (67 líneas)
+- [ ] `Scripts/StoryTextI18n.cs` (64 líneas)
+- [ ] `Scripts/LogoMaskFade.cs` (63 líneas)
+- [ ] `Scripts/CursorVisibility.cs` (60 líneas)
+- [ ] `Scripts/EscapeGotoTitle.cs` (57 líneas)
+- [ ] `Scripts/ResolutionMenuItemText.cs` (54 líneas)
+- [ ] `Scripts/LevelNumber.cs` (53 líneas)
+- [ ] `Scripts/DTOs/LevelDTO.cs` (50 líneas)
+- [ ] `Scripts/Editor/LevelManagerEditor.cs` (46 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/FPSLimitter.cs` (46 líneas)
+- [ ] `Scripts/EscapeGotoScene.cs` (44 líneas)
+- [ ] `Scripts/LevelEditorBrush.cs` (44 líneas)
+- [ ] `Scripts/UpdateCounters.cs` (42 líneas)
+- [ ] `Scripts/PCControlsInfoTextBehaviour.cs` (41 líneas)
+- [ ] `Scripts/TerrainBehaviour.cs` (38 líneas)
+- [ ] `Scripts/LanguageSelectionListener.cs` (36 líneas)
+- [ ] `Scripts/FreeBannerBehaviour.cs` (35 líneas)
+- [ ] `Scripts/DisableInLiteVersion.cs` (27 líneas)
+- [ ] `Scripts/MenuItemI18n.cs` (26 líneas)
+- [ ] `Scripts/PlayAudioForScene.cs` (26 líneas)
+- [ ] `Scripts/UITextI18n.cs` (26 líneas)
+- [ ] `Scripts/ColorController.cs` (25 líneas)
+- [ ] `Scripts/I18n/I18nTextTranslator.cs` (24 líneas)
+- [ ] `Scripts/ApplicationQUIT.cs` (23 líneas)
+- [ ] `Scripts/DebugMode.cs` (23 líneas)
+- [ ] `Scripts/RollingText.cs` (23 líneas)
+- [ ] `Scripts/OpenCourtainsOnSceneLoad.cs` (22 líneas)
+- [ ] `Scripts/DestroyGameObject.cs` (21 líneas)
+- [ ] `Scripts/PlayAudioForInfoScene.cs` (21 líneas)
+- [ ] `Scripts/PlayAudioForArcadeModeEndingScene.cs` (20 líneas)
+- [ ] `Scripts/PlayAudioForGameOverScene.cs` (20 líneas)
+- [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/Editor/CustomRuleTileMenu.cs` (19 líneas) (editor: normalmente no se porta)
+- [ ] `Scripts/Editor/PersistenceManagerEditor.cs` (18 líneas) (editor: normalmente no se porta)
+- [ ] `Addons/Tilemap/Tiles/Isometric Rule Tile/IsometricRuleTile.cs` (17 líneas)
+- [ ] `Scripts/DTOs/LevelElementDTO.cs` (16 líneas)

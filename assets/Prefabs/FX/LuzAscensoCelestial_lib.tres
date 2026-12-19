@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" load_steps=2 format=3]
+
+[ext_resource type="Animation" path="res://assets/Prefabs/FX/AnimLuzAscensoCelestial.tres" id="1_r"]
+
+[resource]
+_data = {
+&"AnimLuzAscensoCelestial": ExtResource("1_r")
+}

@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3]
+
+[ext_resource type="Animation" path="res://assets/Animations/SaintStand.tres" id="1_r"]
+[ext_resource type="Animation" path="res://assets/Animations/SaintHitted.tres" id="2_r"]
+
+[resource]
+_data = {
+&"SaintStand": ExtResource("1_r"),
+&"SaintHitted": ExtResource("2_r")
+}

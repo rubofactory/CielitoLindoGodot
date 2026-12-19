@@ -1,0 +1,1392 @@
+{
+ "Assets/Scenes/DeleteProgress.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 11,
+   "MonoBehaviour": 15,
+   "Transform": 11,
+   "BoxCollider2D": 2,
+   "TextMesh": 4,
+   "MeshRenderer": 4,
+   "AudioListener": 1,
+   "Camera": 1,
+   "Animator": 2,
+   "PrefabInstance": 1,
+   "SpriteRenderer": 2
+  },
+  "scripts": {
+   "GameManager": 1,
+   "MenuItemI18n": 4,
+   "BorrarProgresoListener": 1,
+   "MenuItemPCBehaviour": 2,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "BotonCargarEscena": 1,
+   "EscapeGotoScene": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 58
+ },
+ "Assets/Scenes/Ending10.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 8,
+   "MonoBehaviour": 13,
+   "Transform": 5,
+   "AudioListener": 1,
+   "Camera": 1,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "SpriteRenderer": 1,
+   "Canvas": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Text": 1,
+   "StoryTextI18n": 1,
+   "Image": 1,
+   "TouchButton": 1,
+   "HistoryModeInput": 1,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 40
+ },
+ "Assets/Scenes/Ending10Free.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 8,
+   "MonoBehaviour": 13,
+   "Transform": 5,
+   "AudioListener": 1,
+   "Camera": 1,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "SpriteRenderer": 1,
+   "Canvas": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Text": 1,
+   "StoryTextI18n": 1,
+   "Image": 1,
+   "TouchButton": 1,
+   "HistoryModeInput": 1,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 40
+ },
+ "Assets/Scenes/EndingArcadeMode.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 13,
+   "MonoBehaviour": 13,
+   "Transform": 13,
+   "TextMesh": 4,
+   "MeshRenderer": 4,
+   "AudioListener": 1,
+   "Camera": 1,
+   "Animator": 2,
+   "PrefabInstance": 1,
+   "SpriteRenderer": 2,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "UpdateCounters": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "OpenCourtainsOnSceneLoad": 1,
+   "PlayAudioForArcadeModeEndingScene": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "MenuItemI18n": 2,
+   "MenuItemPCBehaviour": 1,
+   "EscapeGotoScene": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 59
+ },
+ "Assets/Scenes/GameOver.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 13,
+   "MonoBehaviour": 13,
+   "Transform": 13,
+   "TextMesh": 4,
+   "MeshRenderer": 4,
+   "AudioListener": 1,
+   "Camera": 1,
+   "Animator": 2,
+   "PrefabInstance": 1,
+   "SpriteRenderer": 2,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "OpenCourtainsOnSceneLoad": 1,
+   "PlayAudioForGameOverScene": 1,
+   "PersistenceManager": 1,
+   "UpdateCounters": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "MenuItemI18n": 2,
+   "MenuItemPCBehaviour": 1,
+   "EscapeGotoScene": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 59
+ },
+ "Assets/Scenes/Info.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 19,
+   "MonoBehaviour": 7,
+   "Transform": 19,
+   "BoxCollider2D": 1,
+   "TextMesh": 8,
+   "MeshRenderer": 8,
+   "Animator": 4,
+   "SpriteRenderer": 5,
+   "AudioListener": 1,
+   "Camera": 1,
+   "PrefabInstance": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "BotonCargarEscena": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 79
+ },
+ "Assets/Scenes/InfoScrolled.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 27,
+   "MonoBehaviour": 21,
+   "Transform": 27,
+   "TextMesh": 10,
+   "MeshRenderer": 10,
+   "BoxCollider2D": 1,
+   "SpriteRenderer": 8,
+   "Animator": 5,
+   "AudioListener": 1,
+   "Camera": 1,
+   "PrefabInstance": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "MenuItemI18n": 9,
+   "BotonCargarEscena": 1,
+   "MenuItemPCBehaviour": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "PlayAudioForInfoScene": 1,
+   "AudioManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "RollingText": 1,
+   "EscapeGotoScene": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 117
+ },
+ "Assets/Scenes/Intro10.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 9,
+   "MonoBehaviour": 14,
+   "Transform": 6,
+   "AudioListener": 1,
+   "Camera": 1,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "SpriteRenderer": 1,
+   "Canvas": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "EscapeGotoScene": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Text": 1,
+   "StoryTextI18n": 1,
+   "Image": 1,
+   "TouchButton": 1,
+   "HistoryModeInput": 1,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 43
+ },
+ "Assets/Scenes/Intro20.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 9,
+   "MonoBehaviour": 14,
+   "Transform": 6,
+   "AudioListener": 1,
+   "Camera": 1,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "SpriteRenderer": 1,
+   "Canvas": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Text": 1,
+   "StoryTextI18n": 1,
+   "EscapeGotoScene": 1,
+   "Image": 1,
+   "TouchButton": 1,
+   "HistoryModeInput": 1,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 43
+ },
+ "Assets/Scenes/Intro30.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 9,
+   "MonoBehaviour": 14,
+   "Transform": 6,
+   "AudioListener": 1,
+   "Camera": 1,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "SpriteRenderer": 1,
+   "Canvas": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "EscapeGotoScene": 1,
+   "PersistenceManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Text": 1,
+   "StoryTextI18n": 1,
+   "Image": 1,
+   "TouchButton": 1,
+   "HistoryModeInput": 1,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 43
+ },
+ "Assets/Scenes/Language.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 16,
+   "MonoBehaviour": 19,
+   "BoxCollider2D": 6,
+   "TextMesh": 8,
+   "MeshRenderer": 8,
+   "Transform": 16,
+   "SpriteRenderer": 2,
+   "AudioListener": 1,
+   "Camera": 1,
+   "PrefabInstance": 1
+  },
+  "scripts": {
+   "LanguageSelectionListener": 5,
+   "MenuItemPCBehaviour": 6,
+   "GameManager": 1,
+   "BotonCargarEscena": 1,
+   "MenuItemI18n": 2,
+   "PersistenceManager": 1,
+   "EscapeGotoScene": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 82
+ },
+ "Assets/Scenes/Logo.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 5,
+   "MonoBehaviour": 6,
+   "SpriteRenderer": 2,
+   "Transform": 5,
+   "AudioListener": 1,
+   "Camera": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "LogoMaskFade": 1,
+   "AudioManager": 1,
+   "UniversalAdditionalCameraData": 1,
+   "FPSLimitter": 1,
+   "AspectUtility": 1,
+   "CursorVisibility": 1
+  },
+  "prefabs": {},
+  "objects": 25
+ },
+ "Assets/Scenes/Main.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 66,
+   "MonoBehaviour": 62,
+   "Transform": 40,
+   "TextMesh": 8,
+   "MeshRenderer": 8,
+   "RectTransform": 26,
+   "Animator": 8,
+   "CanvasRenderer": 23,
+   "Canvas": 3,
+   "SpriteRenderer": 7,
+   "BoxCollider2D": 7,
+   "PrefabInstance": 16,
+   "TilemapRenderer": 7,
+   "Tilemap": 7,
+   "AudioListener": 1,
+   "Camera": 1,
+   "CompositeCollider2D": 2,
+   "Rigidbody2D": 2,
+   "TilemapCollider2D": 2,
+   "LightingSettings": 1,
+   "Grid": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "LevelManager": 1,
+   "Text": 16,
+   "FPS": 1,
+   "GraphicRaycaster": 3,
+   "CanvasScaler": 3,
+   "UITextI18n": 7,
+   "EditorButton": 6,
+   "GameManager": 1,
+   "TouchButton": 10,
+   "Image": 7,
+   "EscapeGotoTitle": 1,
+   "UIManager": 1,
+   "FPSLimitter": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1,
+   "Light2D": 3,
+   "EditorTileMap": 1,
+   "CurtainsManager": 1,
+   "GameInputManager": 1,
+   "StandaloneInputModule": 1,
+   "EventSystem": 1,
+   "CursorVisibility": 1,
+   "PersistenceManager": 1,
+   "AudioManager": 1,
+   "LevelEditorManager": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/Player.prefab": 2,
+   "Assets/UI/Mobile Input Canvas.prefab": 1,
+   "Assets/Prefabs/LevelEditor/DoorBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/SelectorEditor.prefab": 1,
+   "Assets/Prefabs/GodGoku.prefab": 1,
+   "Assets/Prefabs/LevelEditor/CoPlayerBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/LadderBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/DemonBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/SaintBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/EraserBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/TerrainBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/PlayerBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/GargoyleBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/PlatformBrush.prefab": 1,
+   "Assets/Prefabs/LevelEditor/RockBrush.prefab": 1
+  },
+  "objects": 329
+ },
+ "Assets/Scenes/Options.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 14,
+   "MonoBehaviour": 17,
+   "Transform": 14,
+   "BoxCollider2D": 4,
+   "TextMesh": 6,
+   "MeshRenderer": 6,
+   "SpriteRenderer": 2,
+   "AudioListener": 1,
+   "Camera": 1,
+   "PrefabInstance": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "ResolutionMenuItemText": 1,
+   "MenuItemPCBehaviour": 4,
+   "BotonCargarEscena": 3,
+   "MenuItemI18n": 4,
+   "PersistenceManager": 1,
+   "EscapeGotoScene": 1,
+   "UniversalAdditionalCameraData": 1,
+   "AspectUtility": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 71
+ },
+ "Assets/Scenes/Testing.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 1,
+   "AudioListener": 1,
+   "Camera": 1,
+   "Transform": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "UniversalAdditionalCameraData": 1
+  },
+  "prefabs": {},
+  "objects": 9
+ },
+ "Assets/Scenes/Title.unity": {
+  "classes": {
+   "OcclusionCullingSettings": 1,
+   "RenderSettings": 1,
+   "LightmapSettings": 1,
+   "NavMeshSettings": 1,
+   "GameObject": 21,
+   "MonoBehaviour": 32,
+   "Transform": 21,
+   "SpriteRenderer": 2,
+   "BoxCollider2D": 8,
+   "TextMesh": 9,
+   "MeshRenderer": 9,
+   "AudioListener": 1,
+   "Camera": 1,
+   "Animator": 1,
+   "PrefabInstance": 1,
+   "SceneRoots": 1
+  },
+  "scripts": {
+   "GameManager": 1,
+   "MenuItemRoll": 1,
+   "ApplicationQUIT": 1,
+   "BotonCargarEscena": 6,
+   "MenuItemI18n": 5,
+   "MenuItemPCBehaviour": 6,
+   "PersistenceManager": 1,
+   "AudioManager": 1,
+   "CurtainsManager": 1,
+   "CursorVisibility": 1,
+   "LevelNumber": 1,
+   "UniversalAdditionalCameraData": 1,
+   "PlayAudioForScene": 1,
+   "OpenCourtainsOnSceneLoad": 1,
+   "AspectUtility": 1,
+   "FreeBannerBehaviour": 1,
+   "DisableInLiteVersion": 1,
+   "DebugMode": 1
+  },
+  "prefabs": {
+   "Assets/Prefabs/FondoCalaveras.prefab": 1
+  },
+  "objects": 111
+ },
+ "Assets/Prefabs/Daemon.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1,
+   "Animator": 1,
+   "Rigidbody2D": 1
+  },
+  "scripts": {
+   "DemonBehaviour": 1
+  },
+  "prefabs": {},
+  "objects": 7
+ },
+ "Assets/Prefabs/Decorators/Candle(CD).prefab": {
+  "classes": {
+   "GameObject": 3,
+   "Transform": 3,
+   "SpriteRenderer": 1,
+   "Animator": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "Light2D": 1
+  },
+  "prefabs": {},
+  "objects": 9
+ },
+ "Assets/Prefabs/Decorators/HailMark(M1).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/pileOfBonesBig(POBB).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/pileOfBonesLeft(POBL).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/pileOfBonesRight(POBR).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/pileOfBonesSmall(POBS).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/spiderwebLeft(SPWL).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Decorators/spiderwebRight(SPWR).prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Door.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1,
+   "Animator": 1
+  },
+  "scripts": {
+   "DoorBehaviour": 1
+  },
+  "prefabs": {},
+  "objects": 6
+ },
+ "Assets/Prefabs/FondoCalaveras.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/FX/LuzAscensoCelestial.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "MonoBehaviour": 2,
+   "Animator": 1
+  },
+  "scripts": {
+   "Light2D": 1,
+   "DestroyGameObject": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/FX/LuzAscensoCono.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "MonoBehaviour": 2,
+   "Animator": 1
+  },
+  "scripts": {
+   "Light2D": 1,
+   "DestroyGameObject": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/FX/SalpiconLava.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "ParticleSystem": 1,
+   "ParticleSystemRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/FX/SalpiconLava2.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "ParticleSystem": 1,
+   "ParticleSystemRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/FX/TerrainExplosion.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "ParticleSystem": 1,
+   "ParticleSystemRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/FX/TerrainExplosion2.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "ParticleSystem": 1,
+   "ParticleSystemRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/Gargoyle.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "Animator": 1,
+   "BoxCollider2D": 1,
+   "Rigidbody2D": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "GargoyleBehaviour": 1
+  },
+  "prefabs": {},
+  "objects": 7
+ },
+ "Assets/Prefabs/GodGoku.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "TrailRenderer": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 6
+ },
+ "Assets/Prefabs/Ladder.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/LevelEditor/CoPlayerBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/DemonBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/DoorBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/EraserBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/GargoyleBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/LadderBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/PlatformBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/PlayerBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/RockBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/SaintBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelEditor/SelectorEditor.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/LevelEditor/TerrainBrush.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1,
+   "BoxCollider2D": 1
+  },
+  "scripts": {
+   "LevelEditorBrush": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/LevelNumberSelect.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "MeshRenderer": 1,
+   "TextMesh": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/LuzCelestial.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "CelestialController": 1
+  },
+  "prefabs": {},
+  "objects": 4
+ },
+ "Assets/Prefabs/LuzSalpiconLava.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "MonoBehaviour": 2,
+   "Animator": 1
+  },
+  "scripts": {
+   "Light2D": 1,
+   "DestroyGameObject": 1
+  },
+  "prefabs": {},
+  "objects": 5
+ },
+ "Assets/Prefabs/Player.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "Rigidbody2D": 1,
+   "BoxCollider2D": 1,
+   "Animator": 1,
+   "MonoBehaviour": 2
+  },
+  "scripts": {
+   "ColorController": 1,
+   "PlayerMovementCR": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Prefabs/Rock.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "Rigidbody2D": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "RockMovement": 1
+  },
+  "prefabs": {},
+  "objects": 6
+ },
+ "Assets/Prefabs/Saint.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "Rigidbody2D": 1,
+   "MonoBehaviour": 1,
+   "Animator": 1
+  },
+  "scripts": {
+   "SaintBehaviour": 1
+  },
+  "prefabs": {},
+  "objects": 7
+ },
+ "Assets/Prefabs/scythe.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Selector.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Terrain.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1,
+   "BoxCollider2D": 1,
+   "MonoBehaviour": 1,
+   "Animator": 1
+  },
+  "scripts": {
+   "TerrainBehaviour": 1
+  },
+  "prefabs": {},
+  "objects": 6
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina1_liteA_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina1_liteB_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina2_liteA_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina2_liteB_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina3_liteA_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina3_liteB_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina4_liteA_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina4_liteB_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina5_liteA_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Prefabs/Transitions/cortina_catrina5_liteB_Unlit.prefab": {
+  "classes": {
+   "GameObject": 1,
+   "Transform": 1,
+   "SpriteRenderer": 1
+  },
+  "scripts": {},
+  "prefabs": {},
+  "objects": 3
+ },
+ "Assets/Tilemaps/Palettes/Background.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "Grid": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Editor.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "Grid": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Ladders.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Grid": 1,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Platforms.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "Grid": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Ref.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "Grid": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Rocks.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Grid": 1,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Shadows.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Grid": 1,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/Tilemaps/Palettes/Terrain.prefab": {
+  "classes": {
+   "GameObject": 2,
+   "Transform": 2,
+   "Tilemap": 1,
+   "TilemapRenderer": 1,
+   "Grid": 1,
+   "MonoBehaviour": 1
+  },
+  "scripts": {
+   "builtin_extra": 1
+  },
+  "prefabs": {},
+  "objects": 8
+ },
+ "Assets/UI/Mobile Input Canvas.prefab": {
+  "classes": {
+   "GameObject": 14,
+   "RectTransform": 14,
+   "CanvasRenderer": 13,
+   "MonoBehaviour": 27,
+   "Canvas": 1
+  },
+  "scripts": {
+   "Image": 13,
+   "TouchButton": 11,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1,
+   "Thumbstick": 1
+  },
+  "prefabs": {},
+  "objects": 69
+ },
+ "Assets/UI/Prefabs/KeyBoardKey.prefab": {
+  "classes": {
+   "GameObject": 3,
+   "RectTransform": 3,
+   "CanvasRenderer": 2,
+   "MonoBehaviour": 2
+  },
+  "scripts": {
+   "Text": 1,
+   "Image": 1
+  },
+  "prefabs": {},
+  "objects": 10
+ },
+ "Assets/UI/Prefabs/PCControlsCanvas.prefab": {
+  "classes": {
+   "GameObject": 7,
+   "RectTransform": 7,
+   "CanvasRenderer": 5,
+   "MonoBehaviour": 7,
+   "Canvas": 1,
+   "PrefabInstance": 8
+  },
+  "scripts": {
+   "Text": 5,
+   "CanvasScaler": 1,
+   "GraphicRaycaster": 1
+  },
+  "prefabs": {
+   "Assets/UI/Prefabs/KeyBoardKey.prefab": 8
+  },
+  "objects": 43
+ }
+}

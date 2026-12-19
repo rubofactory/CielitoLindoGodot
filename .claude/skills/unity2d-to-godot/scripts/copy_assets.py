@@ -138,7 +138,8 @@ def main():
             ppu = float(ti.get("spritePixelsToUnits", 100) or 100)
             size = image_size(src)
             mode = int(ti.get("spriteMode", 0) or 0)
-            filt = {0: "nearest", 1: "linear", 2: "linear"}.get(ts.get("filterMode"), "default")
+            # -1 = "por defecto" del importador de Unity, que es Bilinear
+            filt = {-1: "linear", 0: "nearest", 1: "linear", 2: "linear"}.get(ts.get("filterMode"), "linear")
             filters[filt] = filters.get(filt, 0) + 1
             info = {
                 "unity": "Assets/" + rel,
@@ -196,7 +197,7 @@ def main():
 
     print(f"{'(simulación) ' if args.dry_run else ''}copiados {copied}, sin cambios {skipped}, "
           f"texturas {len(sprites)} -> {godot / args.dest}", file=sys.stderr)
-    print(f"Filtros de textura: {filters}  (si casi todo es 'nearest', pon "
+    print(f"Filtros de textura: {filters}  (si casi todo es nearest, pon "
           "rendering/textures/canvas_textures/default_texture_filter=0)", file=sys.stderr)
     if ignored:
         print("No copiados (convertir a mano o no necesarios): " +

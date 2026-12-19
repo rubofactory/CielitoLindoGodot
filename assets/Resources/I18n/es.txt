@@ -1,0 +1,65 @@
+﻿Main.InGameCanvas.LevelText.text.level=Nivel: 
+Main.InGameCanvas.LevelText.text.userLevel=Nivel: U
+Main.InGameCanvas.DemonsText.text.daemons=Daemons: 
+Main.LevelEditor.UserLevelText.text.userLevel=Nivel: U
+Main.LevelEditor.LevelSavedText.text=¡Nivel guardado!
+Main.LevelEditor.PlayLevelText.text=¡A jugar!
+Main.LevelEditor.CantAddElementText.cantAddMorePlayers=No se pueden añadir más Muertes
+Main.LevelEditor.CantAddElementText.cantAddMoreCoPlayers=No se pueden añadir más Parcas
+Main.LevelEditor.CantAddElementText.cantAddMoreDoors=No se pueden añadir más Puertas
+Main.InGameCanvas.SelectLevelText.text.chooseLevel=Elige nivel
+Main.LevelCompletedText.levelCompleted=¡Nivel completado!
+Main.LevelCompletedText.levelCompleted.part1=¡Nivel 
+Main.LevelCompletedText.levelCompleted.part2= completado!
+Title.StartAtLevelText.text.startStoryMode=- Empezar el modo historia -
+Title.StartAtLevelText.text.continueLevel=- Continuar en nivel 
+Title.SelectLevelText.text.chooseLevel=- Seleccionar nivel -
+Title.ArcadeModeText.text.arcadeMode=- Modo arcade -
+Title.LevelEditorText.text.levelEditor=- Editor de niveles -
+Title.OptionsText.text.options=- Opciones -
+Title.InfoText.text.info=- Info -
+Options.OptionsText.text.options=Opciones
+Options.LanguajeText.text.language=- Idioma -
+Options.DeleteProgressText.deleteProgress=- Borrar progreso -
+Options.ResolutionText.text.resolution=Resolución
+Options.BackText.text.back=- Volver -
+Language.LanguageTitleText.text.language=Idioma
+Language.BackText.text.back=- Volver -
+Intro10.IntroInputCanvas.StoryText.text=Muerte se va de juerga a Ciudad de México el Día de los Muertos, pensando que por echar unas risas en un día tan especial no va a pasar nada. Pero se lía y con la ilusión se deja las puertas del purgatorio abiertas.
+Intro20.IntroInputCanvas.StoryText.text=Con las puertas abiertas, tanto demonios como santos han llegado al purgatorio. Dios se da cuenta y le echa una bronca a Muerte por su dejación de funciones, amenazándola con privatizar la gestión de los decesos si sigue así.
+Intro30.IntroInputCanvas.StoryText.text=¡Ayuda a Muerte con la limpieza del purgatorio!
+Ending.IntroInputCanvas.StoryText.text=Has sido una buena ayuda y Muerte puede volver a la fiesta. ¡Gracias por jugar!
+EndingFree.IntroInputCanvas.StoryText.text=Si te ha gustado Cielito Lindo Lite no dejes de comprar la versión completa con 200 niveles y con un editor de niveles genial. ¡Gracias por jugar!
+Info.CreditsText.text=Créditos
+Info.RollingTextSet.DeveloperInfoTitle=Desarrollo, gráficos y prestancia:
+Info.RollingTextSet.DeveloperInfo=Rubo Cósmico
+Info.RollingTextSet.TestingTitle=Prueba de mecánicas y niveles:
+Info.RollingTextSet.TestingText=Veletta\n\nRudiguer
+Info.RollingTextSet.AtributionsTitle=Atribuciones:
+Info.RollingTextSet.AtributionsText=Basado en 'Pitman' de Yutaka Isokawa (1985)\n\nCatrinas: freepik.es\n\nMúsica: rolemusic, sawsquarenoise
+Info.RollingTextSet.Branding.TradeMarkText=Rubo Factory 2021
+Info.BackText.text=- Volver -
+DeleteProgress.WarningTitle.text=¡Atención!
+DeleteProgress.WarningMessage.text=¿Estás seguro de que quieres borrar el progreso?\nPerderás la información de todos los niveles que hayas\nsuperado y volverás a empezar el Modo Historia.
+DeleteProgress.YES_Button.text=- Sí -
+DeleteProgress.NO_Button.text=- No -
+GameOver.GameOverText.text=Game Over
+#propiedad común para la EndingArcadeMode Scene
+GameOver.LevelsCompletedText.text=Niveles completados: 
+#propiedad común para la EndingArcadeMode Scene
+GameOver.DaemonsText.text=Daemons: 
+GameOver.BackText.text=- Volver -
+EndingArcadeMode.MessageText.text=¡Has terminado el juego\nen el modo arcade!
+EndingArcadeMode.BackText.text=- Volver -
+KeyControlCanvas.ShowControlsText.text=- Pulsa Espacio para ver los controles -
+KeyControlCanvas.ArrowsText.text=Movimiento
+KeyControlCanvas.EscapeText.text=Salir
+KeyControlCanvas.EnterText.text=Acceder
+KeyControlCanvas.ReloadText.text=Reiniciar nivel
+KeyControlCanvas.ChangePlayerText.text=Pasar guadaña
+KeyControlCanvas.GodGokuText.text=GodGoku (gasta un trueno)
+
+
+
+
+

@@ -1,0 +1,31 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "LevelCompleted"
+length = 0.666667
+loop_mode = 1
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.5, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.633333, 0.65, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.250363, 0.250363), Vector2(0.2514, 0.2514), Vector2(0.253037, 0.253037), Vector2(0.2552, 0.2552), Vector2(0.257812, 0.257812), Vector2(0.2608, 0.2608), Vector2(0.264088, 0.264088), Vector2(0.2676, 0.2676), Vector2(0.271262, 0.271262), Vector2(0.275, 0.275), Vector2(0.278737, 0.278737), Vector2(0.2824, 0.2824), Vector2(0.285913, 0.285913), Vector2(0.2892, 0.2892), Vector2(0.292187, 0.292187), Vector2(0.2948, 0.2948), Vector2(0.296962, 0.296962), Vector2(0.2986, 0.2986), Vector2(0.299638, 0.299638), Vector2(0.3, 0.3), Vector2(0.299638, 0.299638), Vector2(0.2986, 0.2986), Vector2(0.296963, 0.296963), Vector2(0.2948, 0.2948), Vector2(0.292187, 0.292187), Vector2(0.2892, 0.2892), Vector2(0.285913, 0.285913), Vector2(0.2824, 0.2824), Vector2(0.278738, 0.278738), Vector2(0.275, 0.275), Vector2(0.271262, 0.271262), Vector2(0.2676, 0.2676), Vector2(0.264088, 0.264088), Vector2(0.2608, 0.2608), Vector2(0.257813, 0.257813), Vector2(0.2552, 0.2552), Vector2(0.253037, 0.253037), Vector2(0.2514, 0.2514), Vector2(0.250363, 0.250363), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 0, 0]
+}

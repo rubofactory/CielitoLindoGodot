@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" load_steps=3 format=3]
+
+[ext_resource type="Animation" path="res://assets/Animations/GargoyleStand.tres" id="1_r"]
+[ext_resource type="Animation" path="res://assets/Animations/GargoyleHitted.tres" id="2_r"]
+
+[resource]
+_data = {
+&"GargoyleStand": ExtResource("1_r"),
+&"GargoyleHitted": ExtResource("2_r")
+}

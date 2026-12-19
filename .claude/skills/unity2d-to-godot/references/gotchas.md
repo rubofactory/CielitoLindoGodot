@@ -109,7 +109,7 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
 - Pixel-perfect: `rendering/2d/snap/snap_2d_transforms_to_pixel = true` y
   `snap_2d_vertices_to_pixel = true`; stretch `viewport` + escala entera para un aspecto idéntico al
   "Pixel Perfect Camera" de Unity (o `canvas_items` si el original escalaba suave).
-- Texturas con filtro "por defecto" en el informe de copia: son de UI o con Bilinear; revísalas.
+- `filterMode: -1` en un `.meta` es "por defecto" del importador de Unity, es decir **Bilinear** (`copy_assets.py` lo marca `linear`). En Godot 4 el filtro no es del import sino del nodo: pon `texture_filter = TEXTURE_FILTER_LINEAR` en cada Sprite2D/TextureRect que use esas texturas (lista en `sprites.json`, campo `filter`).
 - `TileData.texture_origin` (pivote de tiles) — verifica visualmente la primera vez con un
   sprite de pivote no centrado.
 - El renderer Compatibility (GL) admite luces 2D pero no `WorldEnvironment`/glow.

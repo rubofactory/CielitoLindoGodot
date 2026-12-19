@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cy76icxtysrsb"
+path="res://.godot/imported/Trueno_ tormenta.mp3-dd35e3cf000f5afb6a86d199ed5e7486.mp3str"
+
+[deps]
+
+source_file="res://assets/Audio/GodGoku/Trueno_ tormenta.mp3"
+dest_files=["res://.godot/imported/Trueno_ tormenta.mp3-dd35e3cf000f5afb6a86d199ed5e7486.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

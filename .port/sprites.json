@@ -1,0 +1,4298 @@
+{
+ "res://assets/References/referencia_fondo.png": {
+  "unity": "Assets/References/referencia_fondo.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 50.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   1500,
+   1200
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -750.0,
+    -600.0
+   ],
+   "scale": 0.32
+  }
+ },
+ "res://assets/Sprites/AppIcon/cortina_catrina3_ICONO.png": {
+  "unity": "Assets/Sprites/AppIcon/cortina_catrina3_ICONO.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   512,
+   512
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -256.0,
+    -256.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/AppIcon/cortina_catrina3_ICONO_fondotransparente.png": {
+  "unity": "Assets/Sprites/AppIcon/cortina_catrina3_ICONO_fondotransparente.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   512,
+   512
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -256.0,
+    -256.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/AppIcon/ICONO_Android.png": {
+  "unity": "Assets/Sprites/AppIcon/ICONO_Android.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   512,
+   512
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -256.0,
+    -256.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/AppIcon/ICONO_Lite_Android.png": {
+  "unity": "Assets/Sprites/AppIcon/ICONO_Lite_Android.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   512,
+   512
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -256.0,
+    -256.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/cuadro_malla.png": {
+  "unity": "Assets/Sprites/cuadro_malla.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/cuadro_malla_player.png": {
+  "unity": "Assets/Sprites/cuadro_malla_player.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demon0001.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demon0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demon0002.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demon0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demon0003.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demon0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demonHit01.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demonHit01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demonStand01.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demonStand01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Demon/demonStand02.png": {
+  "unity": "Assets/Sprites/Daemons/Demon/demonStand02.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Gargoyle/gargola001.png": {
+  "unity": "Assets/Sprites/Daemons/Gargoyle/gargola001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Gargoyle/gargola002.png": {
+  "unity": "Assets/Sprites/Daemons/Gargoyle/gargola002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Gargoyle/gargola003.png": {
+  "unity": "Assets/Sprites/Daemons/Gargoyle/gargola003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Gargoyle/gargola004.png": {
+  "unity": "Assets/Sprites/Daemons/Gargoyle/gargola004.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Gargoyle/gargolaHit01.png": {
+  "unity": "Assets/Sprites/Daemons/Gargoyle/gargolaHit01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Saint/saint0001.png": {
+  "unity": "Assets/Sprites/Daemons/Saint/saint0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Saint/saint0002.png": {
+  "unity": "Assets/Sprites/Daemons/Saint/saint0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Saint/saint0003.png": {
+  "unity": "Assets/Sprites/Daemons/Saint/saint0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Daemons/Saint/saintUp001.png": {
+  "unity": "Assets/Sprites/Daemons/Saint/saintUp001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   40
+  ],
+  "pivot": [
+   0.5,
+   0.4
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -24.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Attack/deadAttack01.png": {
+  "unity": "Assets/Sprites/Dead/Attack/deadAttack01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   48,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -24.0,
+    -48
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Attack/deadAttack02.png": {
+  "unity": "Assets/Sprites/Dead/Attack/deadAttack02.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   48,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -24.0,
+    -48
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Attack/deadAttack03.png": {
+  "unity": "Assets/Sprites/Dead/Attack/deadAttack03.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   48,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -24.0,
+    -48
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Attack/deadAttack04.png": {
+  "unity": "Assets/Sprites/Dead/Attack/deadAttack04.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   64,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -32.0,
+    -48
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Attack/deadAttack05.png": {
+  "unity": "Assets/Sprites/Dead/Attack/deadAttack05.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   64,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -32.0,
+    -48
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Climbing/deadClimbing01NoScythe.png": {
+  "unity": "Assets/Sprites/Dead/Climbing/deadClimbing01NoScythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Climbing/deadClimbing02NoScythe.png": {
+  "unity": "Assets/Sprites/Dead/Climbing/deadClimbing02NoScythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/dead0002.png": {
+  "unity": "Assets/Sprites/Dead/dead0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/dead0003.png": {
+  "unity": "Assets/Sprites/Dead/dead0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/dead0004.png": {
+  "unity": "Assets/Sprites/Dead/dead0004.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/dead_falling0001.png": {
+  "unity": "Assets/Sprites/Dead/dead_falling0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/dead_falling0002.png": {
+  "unity": "Assets/Sprites/Dead/dead_falling0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   48
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -48.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadBN.png": {
+  "unity": "Assets/Sprites/Dead/deadBN.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -22.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/Dead/deadClimbing01.png": {
+  "unity": "Assets/Sprites/Dead/deadClimbing01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadClimbing02.png": {
+  "unity": "Assets/Sprites/Dead/deadClimbing02.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadIcon.png": {
+  "unity": "Assets/Sprites/Dead/deadIcon.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   44,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -22.0,
+    -22.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/Dead/deadStand01.png": {
+  "unity": "Assets/Sprites/Dead/deadStand01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadStand02.png": {
+  "unity": "Assets/Sprites/Dead/deadStand02.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadUnderRock01.png": {
+  "unity": "Assets/Sprites/Dead/deadUnderRock01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/deadWalking01.png": {
+  "unity": "Assets/Sprites/Dead/deadWalking01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -22.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/Dead/Scythe/scythe.png": {
+  "unity": "Assets/Sprites/Dead/Scythe/scythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   22,
+   40
+  ],
+  "pivot": [
+   0.5,
+   0.4
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -11.0,
+    -24.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Scythe/scythe32x32.png": {
+  "unity": "Assets/Sprites/Dead/Scythe/scythe32x32.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   18,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -9.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Standing/deadStand01NoScythe.png": {
+  "unity": "Assets/Sprites/Dead/Standing/deadStand01NoScythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Standing/deadStand02NoScythe.png": {
+  "unity": "Assets/Sprites/Dead/Standing/deadStand02NoScythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Under/deadUnderRock01NoScythe.png": {
+  "unity": "Assets/Sprites/Dead/Under/deadUnderRock01NoScythe.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking01.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking01b.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking01b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking02.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking02.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking02b.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking02b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking03.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking03.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking03b.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking03b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking04.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking04.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Dead/Walking/deadWalking04b.png": {
+  "unity": "Assets/Sprites/Dead/Walking/deadWalking04b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -44.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Bones/pileOfBonesB1.png": {
+  "unity": "Assets/Sprites/Decorators/Bones/pileOfBonesB1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Bones/pileOfBonesB2.png": {
+  "unity": "Assets/Sprites/Decorators/Bones/pileOfBonesB2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Bones/pileOfBonesB3.png": {
+  "unity": "Assets/Sprites/Decorators/Bones/pileOfBonesB3.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Candles/candle1.png": {
+  "unity": "Assets/Sprites/Decorators/Candles/candle1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Candles/candle2.png": {
+  "unity": "Assets/Sprites/Decorators/Candles/candle2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Candles/candle3.png": {
+  "unity": "Assets/Sprites/Decorators/Candles/candle3.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Marks/hailMark.png": {
+  "unity": "Assets/Sprites/Decorators/Marks/hailMark.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Decorators/Spiders/spiderweb001.png": {
+  "unity": "Assets/Sprites/Decorators/Spiders/spiderweb001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Doors/door_001.png": {
+  "unity": "Assets/Sprites/Doors/door_001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   30,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -15.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Doors/door_002.png": {
+  "unity": "Assets/Sprites/Doors/door_002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   30,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -15.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Doors/door_003.png": {
+  "unity": "Assets/Sprites/Doors/door_003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   30,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -15.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Doors/door_004.png": {
+  "unity": "Assets/Sprites/Doors/door_004.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   30,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -15.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/fondo0002_noir.png": {
+  "unity": "Assets/Sprites/fondo0002_noir.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/FondoCalaveras.png": {
+  "unity": "Assets/Sprites/FondoCalaveras.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   557,
+   292
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -278.5,
+    -146.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0005.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0005.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0007.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0007.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0007_E.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0007_E.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0007_N.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0007_N.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0007_O.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0007_O.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/fondo0007_S.png": {
+  "unity": "Assets/Sprites/Fondos/fondo0007_S.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_12346.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_369libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/FondoGris/fondo0009.png": {
+  "unity": "Assets/Sprites/Fondos/FondoGris/fondo0009.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/plataforma0001.png": {
+  "unity": "Assets/Sprites/Fondos/plataforma0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/plataforma0002.png": {
+  "unity": "Assets/Sprites/Fondos/plataforma0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/plataforma0002_34.png": {
+  "unity": "Assets/Sprites/Fondos/plataforma0002_34.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/plataforma0002_noir.png": {
+  "unity": "Assets/Sprites/Fondos/plataforma0002_noir.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/plataforma0003.png": {
+  "unity": "Assets/Sprites/Fondos/plataforma0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/sombrafondo 1.png": {
+  "unity": "Assets/Sprites/Fondos/sombrafondo 1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Fondos/sombrafondo.png": {
+  "unity": "Assets/Sprites/Fondos/sombrafondo.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/GodGoku/goku_god_en_nube0001.png": {
+  "unity": "Assets/Sprites/GodGoku/goku_god_en_nube0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   47,
+   57
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -23.5,
+    -28.5
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/HistoryMode/GraciasPorJugar_Lite.png": {
+  "unity": "Assets/Sprites/HistoryMode/GraciasPorJugar_Lite.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 180.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   640,
+   427
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -320.0,
+    -213.5
+   ],
+   "scale": 0.088889
+  }
+ },
+ "res://assets/Sprites/HistoryMode/Intro10_lite.png": {
+  "unity": "Assets/Sprites/HistoryMode/Intro10_lite.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 24.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   480,
+   240
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -240.0,
+    -120.0
+   ],
+   "scale": 0.666667
+  }
+ },
+ "res://assets/Sprites/HistoryMode/Intro20_lite.png": {
+  "unity": "Assets/Sprites/HistoryMode/Intro20_lite.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 24.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   487,
+   240
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -243.5,
+    -120.0
+   ],
+   "scale": 0.666667
+  }
+ },
+ "res://assets/Sprites/HistoryMode/Intro30.png": {
+  "unity": "Assets/Sprites/HistoryMode/Intro30.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   1872,
+   1039
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -936.0,
+    -519.5
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/HistoryMode/Intro30_lite.png": {
+  "unity": "Assets/Sprites/HistoryMode/Intro30_lite.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 12.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   227,
+   111
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -113.5,
+    -55.5
+   ],
+   "scale": 1.333333
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0002.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0003.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0003_noir.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0003_noir.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0004.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0004.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0005.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0005.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0006.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0006.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Ladders/escalera0007.png": {
+  "unity": "Assets/Sprites/Ladders/escalera0007.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/editorEraserButton.png": {
+  "unity": "Assets/Sprites/LevelEditor/editorEraserButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/EditorTile.png": {
+  "unity": "Assets/Sprites/LevelEditor/EditorTile.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/EditorTile2.png": {
+  "unity": "Assets/Sprites/LevelEditor/EditorTile2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/eraser.png": {
+  "unity": "Assets/Sprites/LevelEditor/eraser.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/eraser2.png": {
+  "unity": "Assets/Sprites/LevelEditor/eraser2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/LevelEditor/selector_editor.png": {
+  "unity": "Assets/Sprites/LevelEditor/selector_editor.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   38,
+   38
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -19.0,
+    -19.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Logo/logo.png": {
+  "unity": "Assets/Sprites/Logo/logo.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   745,
+   762
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -372.5,
+    -381.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/Sprites/Logo/logo4b.png": {
+  "unity": "Assets/Sprites/Logo/logo4b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 6.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   16,
+   8
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -8.0,
+    -4.0
+   ],
+   "scale": 2.666667
+  }
+ },
+ "res://assets/Sprites/Logo/logo4c.png": {
+  "unity": "Assets/Sprites/Logo/logo4c.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 6.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   16,
+   8
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -8.0,
+    -4.0
+   ],
+   "scale": 2.666667
+  }
+ },
+ "res://assets/Sprites/luzCelestial01.png": {
+  "unity": "Assets/Sprites/luzCelestial01.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   64,
+   64
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -32.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Rocks/roca0002.png": {
+  "unity": "Assets/Sprites/Rocks/roca0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Rocks/roca0003.png": {
+  "unity": "Assets/Sprites/Rocks/roca0003.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/selector.png": {
+  "unity": "Assets/Sprites/selector.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   80,
+   80
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -40.0,
+    -40.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Square.png": {
+  "unity": "Assets/Sprites/Square.png",
+  "textureType": 8,
+  "spriteMode": "polygon",
+  "ppu": 4.0,
+  "filter": "nearest",
+  "wrapU": 0,
+  "size": [
+   4,
+   4
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -2.0,
+    -2.0
+   ],
+   "scale": 4.0
+  }
+ },
+ "res://assets/Sprites/Terrain/terrain0002.png": {
+  "unity": "Assets/Sprites/Terrain/terrain0002.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Terrain/tierra0001.png": {
+  "unity": "Assets/Sprites/Terrain/tierra0001.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Terrain/tierra0001b 1.png": {
+  "unity": "Assets/Sprites/Terrain/tierra0001b 1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Terrain/tierra0001b.png": {
+  "unity": "Assets/Sprites/Terrain/tierra0001b.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Terrain/tierra0001c 1.png": {
+  "unity": "Assets/Sprites/Terrain/tierra0001c 1.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Terrain/tierra0001c.png": {
+  "unity": "Assets/Sprites/Terrain/tierra0001c.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina1_liteA.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina1_liteA.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina1_liteB.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina1_liteB.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina2_liteA.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina2_liteA.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina2_liteB.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina2_liteB.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina3_liteA.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina3_liteA.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina3_liteB.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina3_liteB.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina4_liteA.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina4_liteA.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina4_liteB.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina4_liteB.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina5_liteA.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina5_liteA.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/Sprites/Transitions/cortina_catrina5_liteB.png": {
+  "unity": "Assets/Sprites/Transitions/cortina_catrina5_liteB.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   320,
+   320
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -160.0,
+    -160.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/ArrowButton.png": {
+  "unity": "Assets/UI/Sprites/ArrowButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/arrows2.png": {
+  "unity": "Assets/UI/Sprites/arrows2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   64
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/Button.png": {
+  "unity": "Assets/UI/Sprites/Button.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/ChangePlayerButton.png": {
+  "unity": "Assets/UI/Sprites/ChangePlayerButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/ChangePlayerButton2.png": {
+  "unity": "Assets/UI/Sprites/ChangePlayerButton2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/CloseButton.png": {
+  "unity": "Assets/UI/Sprites/CloseButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/cursor.png": {
+  "unity": "Assets/UI/Sprites/cursor.png",
+  "textureType": 7,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   26,
+   26
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -13.0,
+    -13.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/cursor2.png": {
+  "unity": "Assets/UI/Sprites/cursor2.png",
+  "textureType": 7,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   26,
+   26
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -13.0,
+    -13.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/cursorSkull.png": {
+  "unity": "Assets/UI/Sprites/cursorSkull.png",
+  "textureType": 7,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   20,
+   20
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -10.0,
+    -10.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/cursorSkull2.png": {
+  "unity": "Assets/UI/Sprites/cursorSkull2.png",
+  "textureType": 7,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   34
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -17.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/cursorSkull3.png": {
+  "unity": "Assets/UI/Sprites/cursorSkull3.png",
+  "textureType": 7,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   64,
+   68
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -32.0,
+    -34.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/DPad Background.png": {
+  "unity": "Assets/UI/Sprites/DPad Background.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "linear",
+  "wrapU": 1,
+  "size": [
+   369,
+   183
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -184.5,
+    -91.5
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/DPad Thumb.png": {
+  "unity": "Assets/UI/Sprites/DPad Thumb.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   205,
+   205
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -102.5,
+    -102.5
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/editorDeleteButton.png": {
+  "unity": "Assets/UI/Sprites/editorDeleteButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorNextUserLevel.png": {
+  "unity": "Assets/UI/Sprites/editorNextUserLevel.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorPlayButton.png": {
+  "unity": "Assets/UI/Sprites/editorPlayButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorPlayButtonWide.png": {
+  "unity": "Assets/UI/Sprites/editorPlayButtonWide.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorPlayButtonWide2.png": {
+  "unity": "Assets/UI/Sprites/editorPlayButtonWide2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorPrevUserLevel.png": {
+  "unity": "Assets/UI/Sprites/editorPrevUserLevel.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorSaveButton.png": {
+  "unity": "Assets/UI/Sprites/editorSaveButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorSaveButtonWide.png": {
+  "unity": "Assets/UI/Sprites/editorSaveButtonWide.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/editorSaveButtonWide2.png": {
+  "unity": "Assets/UI/Sprites/editorSaveButtonWide2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   56,
+   28
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -28.0,
+    -14.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/EnterButton.png": {
+  "unity": "Assets/UI/Sprites/EnterButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/EnterButton2.png": {
+  "unity": "Assets/UI/Sprites/EnterButton2.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/keyboardkey.png": {
+  "unity": "Assets/UI/Sprites/keyboardkey.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 64.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   30,
+   30
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -15.0,
+    -15.0
+   ],
+   "scale": 0.25
+  }
+ },
+ "res://assets/UI/Sprites/keyEnter.png": {
+  "unity": "Assets/UI/Sprites/keyEnter.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 64.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   39,
+   55
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -19.5,
+    -27.5
+   ],
+   "scale": 0.25
+  }
+ },
+ "res://assets/UI/Sprites/KEYS2_C.png": {
+  "unity": "Assets/UI/Sprites/KEYS2_C.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/keys2_enter.png": {
+  "unity": "Assets/UI/Sprites/keys2_enter.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   64
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -32.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/KEYS2_Esc.png": {
+  "unity": "Assets/UI/Sprites/KEYS2_Esc.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/KEYS2_G.png": {
+  "unity": "Assets/UI/Sprites/KEYS2_G.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/KEYS2_R.png": {
+  "unity": "Assets/UI/Sprites/KEYS2_R.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   32
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -16.0
+   ],
+   "scale": 1.0
+  }
+ },
+ "res://assets/UI/Sprites/NextButton.png": {
+  "unity": "Assets/UI/Sprites/NextButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/ReloadButton.png": {
+  "unity": "Assets/UI/Sprites/ReloadButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/RevButton.png": {
+  "unity": "Assets/UI/Sprites/RevButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/RewindButton.png": {
+  "unity": "Assets/UI/Sprites/RewindButton.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 100.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   96,
+   96
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -48.0,
+    -48.0
+   ],
+   "scale": 0.16
+  }
+ },
+ "res://assets/UI/Sprites/thunderIcon.png": {
+  "unity": "Assets/UI/Sprites/thunderIcon.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   20,
+   20
+  ],
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -10.0,
+    -10.0
+   ],
+   "scale": 1.0
+  }
+ }
+}

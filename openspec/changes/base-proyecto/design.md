@@ -87,7 +87,7 @@ Alternativa descartada: una GDExtension de reproducción de trackers. Añade una
 ### D10. Pantalla
 - **Viewport base:** 1332×720 (exactamente 1.85:1), stretch `canvas_items` y aspecto `keep`. Las bandas negras las pone el propio stretch, como `AspectUtility`. `canvas_items` dibuja a la resolución real de la pantalla, igual que Unity sin Pixel Perfect Camera.
 - **Convención de cámara:** `Camera2D.zoom = 720 / (2 × orthographicSize × 16)`, es decir, 2,5 en las escenas de tamaño 9 y 4,5 en Logo. No se activa el snap a píxel, porque Unity tampoco lo hace.
-- **Ventana:** `window/size/mode = 3` (pantalla completa sin bordes, la equivalente a FullScreenWindow). Con la etiqueta `editor` (`window/size/mode.editor = 0`), ventana de 1332×720 para probar desde el editor.
+- **Ventana:** `window/size/mode = 3` (pantalla completa sin bordes, la equivalente a FullScreenWindow). Al lanzar el juego desde el editor (etiqueta `editor_runtime`), el autoload `VentanaDesarrollo` (sin equivalente en Unity) lo pasa a ventana de 1332×720 centrada para probar. Godot 4.8 no aplica las *overrides* `.editor`/`.editor_runtime` a este ajuste (comprobado), y por eso se hace en ejecución.
 - **Texturas:** `default_texture_filter = Nearest`. Las 7 texturas "por defecto" del informe se revisan una a una.
 - **Física:** `physics_ticks_per_second = 50`, `max_physics_steps_per_frame = 5` y gravedad `9,81 × 16 = 156,96` px/s².
 - **Capas:** las capas 2D con nombre en la posición Unity + 1 (Platforms 9, Ladders 10, Demons 11, Rocks 12, Terrain 13, Player 14…).
@@ -108,7 +108,7 @@ Scripts `extends SceneTree` en `res://tests/`, ejecutados con `--headless --scri
 
 ## Risks / Trade-offs
 
-- [`window/size/mode.editor` podría no aplicarse al juego lanzado desde el editor] → Verificarlo en la primera ejecución. Si no funciona, usar `--windowed` en *Debug > Customize Run Instances*.
+- [Al lanzar desde el editor, la ventana arranca a pantalla completa y cambia a ventana en el primer fotograma] → Solo afecta al desarrollo; las exportaciones no tienen la etiqueta `editor_runtime`.
 - [`rename_absolute` sobre un fichero existente puede fallar en Windows] → Plan B de borrar y renombrar (D7); probado en el test de persistencia.
 - [El render de libopenmpt puede diferir un poco del reproductor tracker de Unity (interpolación, punto de bucle)] → Comparar a oído el final arcade; ajustar `-filter`/interpolación de ffmpeg si se nota.
 - [Los `static var` no se reinician al recargar scripts en caliente desde el editor] → Solo afecta al desarrollo; reiniciar la ejecución.

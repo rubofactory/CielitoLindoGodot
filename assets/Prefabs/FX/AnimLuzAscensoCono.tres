@@ -1,0 +1,33 @@
+[gd_resource type="Animation" load_steps=1 format=3]
+
+[resource]
+resource_name = "AnimLuzAscensoCono"
+length = 0.75
+loop_mode = 1
+step = 0.016667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3, 0.316667, 0.333333, 0.35, 0.366667, 0.383333, 0.4, 0.416667, 0.433333, 0.45, 0.466667, 0.483333, 0.5, 0.516667, 0.533333, 0.55, 0.566667, 0.583333, 0.6, 0.616667, 0.633333, 0.65, 0.666667, 0.683333, 0.7, 0.716667, 0.733333, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5, 0.656006, 1.027991, 1.472, 1.844006, 2, 1.896, 1.647994, 1.352006, 1.104, 1, 1.103996, 1.352, 1.648006, 1.895996, 2, 1.895996, 1.648006, 1.352, 1.103996, 1, 1.056, 1.208004, 1.431995, 1.704, 2.000006, 2.399991, 2.92, 3.44001, 3.839994, 4, 3.961776, 3.854225, 3.688, 3.473773, 3.222228, 2.944, 2.649772, 2.350228, 2.056, 1.777772, 1.526227, 1.312, 1.145775, 1.038224, 1]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Destroy"
+}]
+}
