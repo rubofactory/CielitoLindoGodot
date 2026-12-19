@@ -1,2 +1,5 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# Datos copiados del original: se guardan byte a byte (finales de línea CRLF incluidos)
+assets/Resources/** -text
