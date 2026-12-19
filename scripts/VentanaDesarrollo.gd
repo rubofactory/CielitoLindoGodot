@@ -11,4 +11,4 @@ func _ready() -> void:
 		var tam := Vector2i(1332, 720)
 		DisplayServer.window_set_size(tam)
 		var pantalla := DisplayServer.screen_get_usable_rect()
-		DisplayServer.window_set_position(pantalla.position + (pantalla.size - tam) / 2)
+		DisplayServer.window_set_position(pantalla.position + Vector2i(Vector2(pantalla.size - tam) / 2.0))
