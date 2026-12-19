@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Temporales del port
+*.tmp
+/.port/tmp/

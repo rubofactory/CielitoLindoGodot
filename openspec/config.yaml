@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Este proyecto es un port fiel del juego Unity "Cielito Lindo" (D:\Dev\Unity\Unity Projects\CielitoLindo27PC) a Godot 4.8 (GL Compatibility).
+  El proyecto Unity es de solo lectura: ninguna tarea MUST crear, modificar ni borrar ficheros en él.
+  Todo el código MUST ser GDScript; no se usa C#.
+  El comportamiento de referencia es el del proyecto Unity: sus specs en openspec/specs/ del proyecto Unity son la fuente de verdad del comportamiento a reproducir.
+  Plataformas objetivo: PC Windows y Linux (Full y Lite). Los controles táctiles no se portan.
+  Mantener los nombres en español de scripts, variables y claves del original para poder trazarlos fichero a fichero.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,0 +1,5 @@
+Necesito una skill que analizando un juego hecho en unity en 2d para pc pueda portar ese juego para Godot, haciendo uso de GDscript, no de C#
+
+El objetivo de este proyecto es portar el juego cielito lindo con la mayor fidelidad posible el juego desarrollado con unity en: D:\Dev\Unity\Unity Projects\CielitoLindo27PC
+
+al proyecto de godot CielitoLindo_Godot
