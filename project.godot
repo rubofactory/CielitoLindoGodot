@@ -18,9 +18,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+GameManagerSingleton="*res://scripts/GameManager.gd"
+PersistenceManagerSingleton="*res://scripts/PersistenceManager.gd"
 VentanaDesarrollo="*res://scripts/VentanaDesarrollo.gd"
 FPSLimitter="*res://scripts/FPSLimitter.gd"
 UnityInput="*res://scripts/UnityInput.gd"
+CursorVisibility="*res://scripts/CursorVisibility.gd"
 
 [display]
 

@@ -54,8 +54,12 @@ Si `--script` con ruta absoluta falla, copia el `.gd` a una carpeta del proyecto
    textura por defecto (`nearest` si es pixel art), snap 2D a píxel si es pixel-perfect, InputMap,
    buses de audio (del `.mixer`), capas con nombre (2D physics/render) y feature tags para
    `#if` de compilación.
-4. **Recursos:** `copy_assets.py`, luego importar en Godot (`--import`). Fuentes y audio
-   no necesitan conversión. Lee `references/asset-conversion.md` para texturas, 9-slice, fuentes
+4. **Recursos:** `copy_assets.py`, luego importar en Godot (`--import`). Excluye con `--exclude`
+   las carpetas de paquetes de terceros que no son del juego (TextMesh Pro, extras de Tilemap,
+   plugins de editor). Si el proyecto Godot está en git con `eol=lf`, marca los datos copiados
+   (textos, CSV) como `-text` en `.gitattributes` para que no cambien sus finales de línea. Fuentes
+   y audio no necesitan conversión; los módulos tracker (`.mod/.xm/.it/.s3m`) se renderizan a OGG
+   con `ffmpeg` (libopenmpt). Lee `references/asset-conversion.md` para texturas, 9-slice, fuentes
    y audio.
 5. **Animaciones:** `convert_anims.py` y luego `validate_resources.gd`. Lee el informe: los
    ⚠ son trabajo manual. Las máquinas de estado del Animator se portan como código (un
