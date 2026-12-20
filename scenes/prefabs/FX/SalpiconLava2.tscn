@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ParticulasUnity.gd" id="1_oha8w"]
+
+[node name="SalpiconLava2" type="Node2D" unique_id=1473582582]
+light_mask = 0
+z_index = 900
+script = ExtResource("1_oha8w")
+duracion = 0.5
+ritmo = 40.0
+vida = 2.0
+velocidad = 10.0
+tamano = 0.2
+color = Color(0.9529, 0.6897, 0.102, 1)
+gravedad = 1.0
+anguloCono = 6.0
+rotacionForma = Vector2(-90, 0)

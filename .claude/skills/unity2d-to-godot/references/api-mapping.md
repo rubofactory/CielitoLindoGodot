@@ -96,7 +96,7 @@ PPU = píxeles por unidad del mundo. Ver `asset-conversion.md` para el detalle.
 
 | Unity | Godot |
 |---|---|
-| `Rigidbody2D` Dynamic | `RigidBody2D` |
+| `Rigidbody2D` Dynamic | `RigidBody2D` (o un integrador propio si no hay contactos: ver gotchas, Física) |
 | `Rigidbody2D` Kinematic movido por código | `CharacterBody2D` o `AnimatableBody2D` |
 | `Rigidbody2D` Static / collider sin rigidbody | `StaticBody2D` |
 | Collider con `isTrigger` | `Area2D` + `CollisionShape2D` |
@@ -191,6 +191,10 @@ PPU = píxeles por unidad del mundo. Ver `asset-conversion.md` para el detalle.
 | `try/catch` | no hay: comprueba códigos de error (`FileAccess.get_open_error()`) |
 | `delegate`/`event`/`UnityEvent` | `signal` + `connect` / `emit` |
 | `interface` | duck typing (`has_method`) o clase base |
+| `abstract class` / `abstract` / `virtual` / `override` | clase base con `class_name` y métodos vacíos que la subclase redefine (no hay `abstract` ni `override`: basta con declarar la misma función). `base.Metodo()` es `super()` dentro del método o `super.Metodo()` |
+| `protected virtual void Update()` en una jerarquía | la base implementa `_process` (señales comunes, como la de las corrutinas) y llama a un `Update()` que las subclases redefinen y que llama a `super()`: un `_process`/`_ready` redefinido en la subclase sustituye al de la base si no llama a `super()` |
+| `protected set` | `var` pública; el "setter protegido" es convención documentada |
+| `GetComponent<Base>()` sobre una jerarquía | `nodo is Base` / `nodo.has_method("Metodo")` |
 | `const` / `readonly` | `const` / `var` |
 | `Mathf.Clamp/Lerp/Abs/Floor` | `clamp/lerp/abs/floor` (`clampi`, `floori`... para int) |
 | `Mathf.RoundToInt` | ⚠ no es `roundi`: redondeo bancario |

@@ -1,25 +1,29 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Terrain/tierra0001.png" id="1_cdsgw"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/Terrain_lib.tres" id="2_d2v5r"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Terrain/tierra0001.png" id="1_nbwwb"]
+[ext_resource type="Script" path="res://scripts/TerrainBehaviour.gd" id="2_g2aye"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/TerrainExplosion2.tscn" id="3_b3cg8"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Terrain_lib.tres" id="4_k38ea"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbwwb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqh8c"]
 size = Vector2(32, 32)
 
-[node name="Terrain" type="Sprite2D" unique_id=1680280936]
+[node name="Terrain" type="Sprite2D" unique_id=617354968]
 light_mask = 32
 z_index = 400
-texture = ExtResource("1_cdsgw")
+texture = ExtResource("1_nbwwb")
 centered = false
 offset = Vector2(-16, -16)
+script = ExtResource("2_g2aye")
+explosionPrefab = ExtResource("3_b3cg8")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=793979297]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=806905698]
 collision_layer = 4096
 collision_mask = 4294967295
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1907112404]
-shape = SubResource("RectangleShape2D_nbwwb")
+[node name="BoxCollider2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=453032194]
+shape = SubResource("RectangleShape2D_kqh8c")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=344275291]
-libraries/ = ExtResource("2_d2v5r")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1537280542]
+libraries/ = ExtResource("4_k38ea")
 autoplay = &"Terrain"

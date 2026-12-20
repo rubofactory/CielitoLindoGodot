@@ -3,6 +3,9 @@
 ##   godot --path . --script res://tests/test_capturas_main.gd
 ## Guarda en user://capturas_main/: los niveles 1, 2, 100 y 200, el selector en el nivel 1 y en el 50 (con los
 ## niveles 1, 2 y 5 resueltos, para ver el fondo verde) y el panel de teclas en partida y en el selector.
+## Y, de elementos-de-nivel, la explosión del terreno, el salpicón de lava, un santo subiendo con la luz celestial y
+## una gárgola semitransparente, en niveles de usuario hechos a medida; mide además el tiempo por fotograma en el
+## nivel 200.
 ## Usa su propia carpeta de datos: no toca el progreso del jugador.
 extends SceneTree
 
@@ -75,7 +78,73 @@ func _initialize() -> void:
 	await captura("partida_panel_teclas")
 	GameManager.showPCControls = false
 
+	await _tiempoNivel200()
+	await _elementos()
+
 	await AyudaPruebas.cierra(self, main)
 	if fallos == 0:
 		print("test_capturas_main: OK")
 	quit(1 if fallos > 0 else 0)
+
+
+## Tiempo medio por fotograma en el nivel 200, con todos sus elementos, medido con el reloj (el monitor TIME_PROCESS
+## no se refresca en cada fotograma). Con ventana incluye el dibujado y la espera de la sincronía vertical
+func _tiempoNivel200() -> void:
+	await abre_main(200, GameManager.GameState.InGame)
+	var n := 100
+	await process_frame
+	var t0 := Time.get_ticks_usec()
+	for i in n:
+		await process_frame
+	print("nivel 200: %.2f ms por fotograma (media de %d, con dibujado)" % [(Time.get_ticks_usec() - t0) / float(n) / 1000.0, n])
+
+
+## Nivel de usuario con suelo en la fila 9 y las celdas dadas
+func _nivel(celdas: Dictionary) -> void:
+	var todas := celdas.duplicate()
+	for col in range(1, 14):
+		if not todas.has(Vector2i(col, 9)):
+			todas[Vector2i(col, 9)] = "P"
+	await AyudaPruebas.cargaNivel(self, "user://tests/capturas_main", 9, todas)
+	await AyudaPruebas.fotogramas(self, 20)
+
+
+func _golpeDerecha() -> void:
+	Input.action_press("RightArrow")
+	await process_frame
+	Input.action_release("RightArrow")
+
+
+func _hasta(cond: Callable, n: int) -> void:
+	for i in n:
+		if cond.call():
+			return
+		await process_frame
+
+
+func _elementos() -> void:
+	await abre_main(1, GameManager.GameState.InGame)
+	# Explosión del terreno, a los 0,4 s del golpe (las partículas crecen con la vida: al nacer miden 0)
+	await _nivel({Vector2i(4, 8): "PL", Vector2i(5, 8): "T", Vector2i(10, 8): "D"})
+	await _golpeDerecha()
+	await AyudaPruebas.fotogramas(self, 20)
+	await captura("terreno_explosion")
+	# La explosión no es del nivel (como en el original): sigue hasta que muere su última partícula
+	await _hasta(func(): return not main.get_children().any(func(n): return n is ParticulasUnity), 200)
+	# Salpicón de lava, 0,5 s después de que el demonio baje de y = 2,5
+	await _nivel({Vector2i(4, 8): "PL", Vector2i(5, 8): "D", Vector2i(10, 8): "D"})
+	await _golpeDerecha()
+	await _hasta(func(): return main.get_children().any(func(n): return n is ParticulasUnity and n.name.begins_with("SalpiconLava")), 200)
+	await AyudaPruebas.fotogramas(self, 25)
+	await captura("salpicon_lava")
+	# Santo subiendo con la luz celestial, 0,2 s después de que aparezca la luz
+	await _nivel({Vector2i(4, 8): "PL", Vector2i(5, 8): "S", Vector2i(10, 8): "D"})
+	await _golpeDerecha()
+	await _hasta(func(): return main.get_children().any(func(n): return n is PointLight2D and n.name.begins_with("LuzAscensoCono")), 200)
+	await AyudaPruebas.fotogramas(self, 10)
+	await captura("santo_luz_celestial")
+	# Gárgola semitransparente, esperando para subir tras romper el terreno de encima (y otra opaca al lado)
+	await _nivel({Vector2i(5, 8): "G", Vector2i(5, 7): "T", Vector2i(7, 8): "G", Vector2i(7, 7): "P", Vector2i(12, 8): "PL"})
+	AyudaPruebas.instanciaEn("T", 5, 7).call("Dissolve")
+	await AyudaPruebas.fotogramas(self, 15)
+	await captura("gargola_semitransparente")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Generated/Lights/luz_ascenso_cono.png" id="1_ft6ef"]
+[ext_resource type="Script" path="res://scripts/DestroyGameObject.gd" id="2_6mdq0"]
+[ext_resource type="AnimationLibrary" path="res://assets/Prefabs/FX/LuzAscensoCono_lib.tres" id="3_eugxd"]
+
+[node name="LuzAscensoCono" type="PointLight2D" unique_id=1846914324]
+color = Color(0.5312, 0.7826, 0.8868, 1)
+energy = 5.0
+range_item_cull_mask = 2022
+texture = ExtResource("1_ft6ef")
+texture_scale = 2.0
+script = ExtResource("2_6mdq0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=345299551]
+libraries/ = ExtResource("3_eugxd")
+autoplay = &"AnimLuzAscensoCono"

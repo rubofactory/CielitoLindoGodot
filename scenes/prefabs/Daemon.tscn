@@ -1,26 +1,33 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="1_kv2eh"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="2_a1a7e"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="1_6mkll"]
+[ext_resource type="Script" path="res://scripts/DemonBehaviour.gd" id="2_3c47c"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/SalpiconLava.tscn" id="3_sqgb6"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/SalpiconLava2.tscn" id="4_0ievo"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="5_qku0t"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1gve"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1quq7"]
 size = Vector2(32, 32)
 
-[node name="Daemon" type="Sprite2D" unique_id=1588999084]
+[node name="Daemon" type="Sprite2D" unique_id=1560249169]
 light_mask = 256
 z_index = 700
-texture = ExtResource("1_kv2eh")
+texture = ExtResource("1_6mkll")
 centered = false
 offset = Vector2(-16, -16)
+script = ExtResource("2_3c47c")
+salpiconLavaPrefab = ExtResource("3_sqgb6")
+salpiconLava2Prefab = ExtResource("4_0ievo")
+estadoDeGolpe = &"DemonHit"
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=211535871]
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=805275160]
 collision_layer = 1024
 collision_mask = 4294967295
 sync_to_physics = false
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1246468145]
-shape = SubResource("RectangleShape2D_g1gve")
+[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=915623839]
+shape = SubResource("RectangleShape2D_1quq7")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=774012264]
-libraries/ = ExtResource("2_a1a7e")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=136144572]
+libraries/ = ExtResource("5_qku0t")
 autoplay = &"DemonStand"

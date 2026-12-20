@@ -313,14 +313,17 @@ func _recolocarAMitadDePaso() -> void:
 # --- 3.2: recorrido del nivel 1 ---
 
 ## Nivel 1 del CSV: el jugador empieza en (4, 5), en un pasillo de dos celdas de alto entre las columnas 3 y 11,
-## con demonios en (6, 5) y (11, 5) y una roca en (8, 5). Sin los scripts de elementos-de-nivel, los demonios no
-## frenan y la roca no se mueve. Secuencia y tiempos derivados de las reglas del original: tras más de medio
+## con demonios en (6, 5) y (11, 5) y una roca en (8, 5). La prueba es del personaje: la roca y los demonios llevan
+## dobles que no se mueven ni reaccionan (la roca apunta los golpes; los demonios, con el doble sin propiedad hit, no
+## cuentan como vivos y no frenan), así el recorrido no depende de elementos-de-nivel. Secuencia y tiempos derivados
+## de las reglas del original: tras más de medio
 ## segundo quieto, izquierda hasta la pared (giro sin pausa); 0,2 s después, derecha (giro con pausa de 0,2 s)
 ## cruzando el demonio, y golpe a la roca, que deja al jugador quieto 0,25 s entre golpes.
 func _recorridoNivel1() -> void:
 	_sueltaTodo()
 	LevelManager.nivel = 1
 	LevelManager.cargaYDibujaNivel()
+	AyudaPruebas.ponDobles({"R": DoblesElementos.Roca, "D": DoblesElementos.SinComportamiento})
 	await physics_frame
 	await physics_frame
 	await process_frame
@@ -337,7 +340,7 @@ func _recorridoNivel1() -> void:
 	Input.action_press("RightArrow")
 	t = await hasta(func(): return en(pl, 4, 5) and pl.isStill)
 	entre(t, 0.38, 0.46, "nivel 1: giro con pausa y paso a (4, 5)")
-	# Sigue cruzando el demonio de (6, 5), que sin su script no frena
+	# Sigue cruzando el demonio de (6, 5), que sin comportamiento no frena
 	for c in [[5, 5], [6, 5], [7, 5]]:
 		t = await hasta(func(): return en(pl, c[0], c[1]) and pl.isStill)
 		entre(t, 0.16, 0.22, "nivel 1: a (%d, %d)" % [c[0], c[1]])

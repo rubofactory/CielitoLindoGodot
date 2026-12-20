@@ -13,10 +13,14 @@ const ESCENA_PROVISIONAL := "Arranque"
 
 ## Última escena pedida, tal como la pidió el código portado (para las pruebas)
 static var ultimaEscenaPedida: String = ""
+## Todas las escenas pedidas, en orden (para las pruebas: Arranque pide Main en el mismo fotograma en que carga, y
+## ultimaEscenaPedida ya no dice qué escena pidió el juego)
+static var escenasPedidas: Array[String] = []
 
 
 static func LoadScene(sceneName: String) -> void:
 	ultimaEscenaPedida = sceneName
+	escenasPedidas.append(sceneName)
 	var ruta := RutaDeEscena(sceneName)
 	if not ResourceLoader.exists(ruta):
 		push_warning("SceneManager: la escena %s aún no está portada; se carga %s" % [sceneName, ESCENA_PROVISIONAL])

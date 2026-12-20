@@ -1,20 +1,22 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Rocks/roca0003.png" id="1_usl3i"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Rocks/roca0003.png" id="1_mms1w"]
+[ext_resource type="Script" path="res://scripts/RockMovement.gd" id="2_3nnoj"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mms1w"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir5x5"]
 size = Vector2(32, 32)
 
-[node name="Rock" type="Sprite2D" unique_id=1056361875]
+[node name="Rock" type="Sprite2D" unique_id=476801954]
 light_mask = 32
 z_index = 400
-texture = ExtResource("1_usl3i")
+texture = ExtResource("1_mms1w")
 centered = false
 offset = Vector2(-16, -16)
+script = ExtResource("2_3nnoj")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1624799236]
+[node name="Area2D" type="Area2D" parent="." unique_id=477910857]
 collision_layer = 2048
 collision_mask = 4294967295
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="Area2D" unique_id=492001350]
-shape = SubResource("RectangleShape2D_mms1w")
+[node name="BoxCollider2D" type="CollisionShape2D" parent="Area2D" unique_id=15148974]
+shape = SubResource("RectangleShape2D_ir5x5")

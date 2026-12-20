@@ -92,6 +92,79 @@ func _correr() -> void:
 		_igual(pm.scythePrefab.resource_path, D + "scythe.tscn", "jugador: scythePrefab")
 	pm.free()
 
+	# Roca: RockMovement con las máscaras del volcado de Rock.prefab (elementos-de-nivel 2.1)
+	var rk: Node = _instancia("Rock")
+	_comprobar(rk is RockMovement, "roca: RockMovement")
+	if rk is RockMovement:
+		_igual(rk.rocksLayer, 2048, "roca: rocksLayer")
+		_igual(rk.terrainLayer, 4096, "roca: terrainLayer")
+		_igual(rk.playerLayer, 8192, "roca: playerLayer")
+		_igual(rk.demonsLayer, 1024, "roca: demonsLayer")
+	rk.free()
+
+	# Terreno: TerrainBehaviour con la explosión de Terrain.prefab (elementos-de-nivel 3.2)
+	var te: Node = _instancia("Terrain")
+	_comprobar(te is TerrainBehaviour, "terreno: TerrainBehaviour")
+	if te is TerrainBehaviour:
+		_comprobar(te.explosionPrefab != null and te.explosionPrefab.resource_path == "res://scenes/prefabs/FX/TerrainExplosion2.tscn",
+				"terreno: explosionPrefab")
+	te.free()
+
+	# Demonio: DemonBehaviour con los valores del volcado de Daemon.prefab (elementos-de-nivel 4.2)
+	var de: Node = _instancia("Daemon")
+	_comprobar(de is DemonBehaviour, "demonio: DemonBehaviour")
+	if de is DemonBehaviour:
+		_igual(de.rocksLayer, 2048, "demonio: rocksLayer")
+		_igual(de.terrainLayer, 4096, "demonio: terrainLayer")
+		_igual(de.playerLayer, 8192, "demonio: playerLayer")
+		_igual(de.demonsLayer, 1024, "demonio: demonsLayer")
+		_comprobar(de.salpiconLavaPrefab.resource_path == "res://scenes/prefabs/FX/SalpiconLava.tscn", "demonio: salpiconLavaPrefab")
+		_comprobar(de.salpiconLava2Prefab.resource_path == "res://scenes/prefabs/FX/SalpiconLava2.tscn", "demonio: salpiconLava2Prefab")
+		_igual(de.estadoDeGolpe, &"DemonHit", "demonio: estado de golpe")
+		_igual([de.segundosPausaGolpe, de.impulsoSalto, de.segundosAntesDeCaer, de.torqueGiro, de.impulsoCaida, de.segundosHastaDesactivar],
+				[0.1, 5.0, 0.2, 500.0, 15.0, 1.5], "demonio: tiempos e impulsos de la caída")
+		_igual([de.masa, de.amortiguacionLineal, de.amortiguacionAngular, de.escalaGravedad, de.restricciones, de.tamanoCaja],
+				[1.0, 0.0, 0.05, 1.0, 0, Vector2(2, 2)], "demonio: Rigidbody2D")
+	de.free()
+
+	# Gárgola: GargoyleBehaviour con los valores del volcado de Gargoyle.prefab (elementos-de-nivel 4.3)
+	var ga: Node = _instancia("Gargoyle")
+	_comprobar(ga is GargoyleBehaviour, "gárgola: GargoyleBehaviour")
+	if ga is GargoyleBehaviour:
+		_igual([ga.rocksLayer, ga.terrainLayer, ga.playerLayer, ga.demonsLayer], [2048, 4096, 8192, 1024], "gárgola: máscaras")
+		_comprobar(ga.salpiconLavaPrefab.resource_path == "res://scenes/prefabs/FX/SalpiconLava.tscn", "gárgola: salpiconLavaPrefab")
+		_comprobar(ga.salpiconLava2Prefab.resource_path == "res://scenes/prefabs/FX/SalpiconLava2.tscn", "gárgola: salpiconLava2Prefab")
+		_igual(ga.estadoDeGolpe, &"GargoyleHitted", "gárgola: estado de golpe")
+		_igual([ga.segundosPausaGolpe, ga.impulsoSalto, ga.segundosAntesDeCaer, ga.torqueGiro, ga.impulsoCaida, ga.segundosHastaDesactivar],
+				[0.1, 5.0, 0.2, 500.0, 15.0, 1.5], "gárgola: tiempos e impulsos de la caída")
+		_igual([ga.masa, ga.amortiguacionLineal, ga.amortiguacionAngular, ga.escalaGravedad, ga.restricciones, ga.tamanoCaja],
+				[1.0, 0.0, 0.05, 1.0, 0, Vector2(2, 2)], "gárgola: Rigidbody2D")
+	ga.free()
+
+	# Santo: SaintBehaviour con la luz y el Rigidbody2D de Saint.prefab (elementos-de-nivel 4.4)
+	var sa: Node = _instancia("Saint")
+	_comprobar(sa is SaintBehaviour, "santo: SaintBehaviour")
+	if sa is SaintBehaviour:
+		_comprobar(sa.luzCelestialPrefab != null and sa.luzCelestialPrefab.resource_path == "res://scenes/prefabs/FX/LuzAscensoCono.tscn",
+				"santo: luzCelestialPrefab")
+		_igual(sa.estadoDeGolpe, &"SaintHitted", "santo: estado de golpe")
+		_igual([sa.segundosPausaGolpe, sa.impulsoSubida, sa.alturaLuzCelestial, sa.alturaInstanciaLuz, sa.segundosHastaDesactivar],
+				[0.1, 16.0, 15.0, 25.0, 1.5], "santo: tiempos, impulso y alturas")
+		_igual([sa.masa, sa.amortiguacionLineal, sa.amortiguacionAngular, sa.escalaGravedad, sa.restricciones, sa.tamanoCaja],
+				[1.0, 0.0, 0.05, 0.0, 5, Vector2(2, 2)], "santo: Rigidbody2D (sin gravedad, X y giro congelados)")
+	sa.free()
+
+	# Luz celestial (LuzAscensoCono.prefab): PointLight2D en cono, con DestroyGameObject y su animación
+	var lz: Node = _instancia("FX/LuzAscensoCono")
+	_comprobar(lz is PointLight2D and lz is Node and lz.get_script() == load("res://scripts/DestroyGameObject.gd"), "luz: PointLight2D con DestroyGameObject")
+	if lz is PointLight2D:
+		_comprobar(lz.color.is_equal_approx(Color(0.5312, 0.7826, 0.8868)) and is_equal_approx(lz.energy, 5.0), "luz: color e intensidad")
+		_igual(lz.range_item_cull_mask, 2022, "luz: capas de orden que ilumina (todas menos Shadows y Doors)")
+		_igual(lz.texture.resource_path, "res://assets/Generated/Lights/luz_ascenso_cono.png", "luz: textura de cono")
+		var ap: AnimationPlayer = lz.get_node("AnimationPlayer")
+		_igual(ap.autoplay, "AnimLuzAscensoCono", "luz: animación")
+	lz.free()
+
 	# Guadaña (scythe.prefab): sin collider ni Animator, pivote del sprite y rot_z -152,88 (horario en Godot)
 	var gu: Sprite2D = _instancia("scythe")
 	_comprobar(is_equal_approx(gu.rotation_degrees, 152.8801), "guadaña: rotación del prefab (%s)" % gu.rotation_degrees)

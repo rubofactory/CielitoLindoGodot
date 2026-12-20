@@ -69,13 +69,38 @@ static func ponDobles(dobles: Dictionary) -> void:
 			instancia.set_script(dobles[codigo])
 
 
+## Instancia del nivel cargado con ese código del CSV ("R", "T", "D", "S", "G", "D1"...) en la celda (columna, fila)
+## del CSV, o null. Las instancias se colocan con 1 unidad de desplazamiento en Y (celdaAMundo(col, fila, 1)).
+static func instanciaEn(codigo: String, col: int, fila: int) -> Node2D:
+	var dto := LevelManager.levelDTO
+	var listas := {"R": dto.rocksInstancesList, "T": dto.terrainInstancesList, "D": dto.demonsInstancesList,
+			"S": dto.saintsInstancesList, "G": dto.gargoylesInstancesList, "D1": dto.doorsInstancesList}
+	var donde := LevelManager.celdaAMundo(col, fila, 1)
+	for n in listas[codigo]:
+		if is_instance_valid(n) and (n as Node2D).global_position.is_equal_approx(donde):
+			return n
+	return null
+
+
+## Espera n fotogramas de proceso
+static func fotogramas(arbol: SceneTree, n: int) -> void:
+	for i in n:
+		await arbol.process_frame
+
+
+## transform.position de Unity de un nodo (unidades de 16 px, Y hacia arriba)
+static func posUnity(n: Node2D) -> Vector2:
+	return Vector2(n.global_position.x / 16.0, -n.global_position.y / 16.0)
+
+
 ## Posición de un personaje en la celda (columna, fila) del CSV, en píxeles de Godot
 static func celda(col: int, fila: int) -> Vector2:
 	return LevelManager.celdaAMundo(col, fila, 0)
 
 
 ## Abre Main en partida en el nivel 1, en modo de depuración, con su propia carpeta de datos y las fuentes de
-## sonido que usa el personaje (interfaz, rocas, Muerte y puertas) sustituidas por espías. Devuelve Main.
+## sonido del personaje y de los elementos (interfaz, rocas, Muerte, puertas, terreno, demonios, gárgolas y santos)
+## sustituidas por espías. Devuelve Main.
 static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
 	carpetaDeDatos(nombre)
 	PlayerPrefs.Recargar("user://tests/%s/PlayerPrefs.cfg" % nombre)
@@ -90,7 +115,8 @@ static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
 	GameManager.currentLevelLeidoDelProgreso = true
 	GameManager.currentGameState = GameManager.GameState.InGame
 	await arbol.process_frame # AudioManager.instance se asigna en su _ready
-	for campo in ["UISource", "rockSource", "deathSource", "doorSource"]:
+	for campo in ["UISource", "rockSource", "deathSource", "doorSource", "terrainSource", "demonSource",
+			"gargoyleSource", "saintSource"]:
 		var espia := EspiaSonido.new()
 		espia.name = "Espia_" + campo
 		espia.fuente = campo

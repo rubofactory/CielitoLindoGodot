@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ParticulasUnity.gd" id="1_mq0fq"]
+
+[node name="TerrainExplosion2" type="Node2D" unique_id=226408167]
+light_mask = 0
+z_index = 900
+script = ExtResource("1_mq0fq")
+ritmo = 150.0
+vida = 0.6
+velocidad = 8.0
+tamano = 0.1
+color = Color(0.7412, 0.451, 0.2902, 1)
+anguloCono = 28.91
+radioCono = 0.0001
+curvaTamano = [[0.0, 0.0, 0.0, 1.0], [1.0, 1.0, 1.0, 0.0]]
+multiplicadorTamano = 3.2551

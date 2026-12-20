@@ -53,7 +53,7 @@ en Unity, así que el nodo que las dibuje debe tener `texture_filter = TEXTURE_F
 
 ## Personaje y puertas (movimiento-jugador)
 
-- Estado intermedio hasta `elementos-de-nivel`: el personaje golpea rocas, terreno, demonios, santos y gárgolas y les llama por nombre (`MoveToRight`/`MoveToLeft`, `Dissolve`, `GoToHeavenOrHell`) solo si tienen esa función. Ninguno la tiene aún, así que no reaccionan: las rocas no se mueven, el terreno no se deshace y los NPC no suben ni bajan. Un NPC cuenta como vivo (bloquea el paso y sirve de apoyo) si su raíz tiene la propiedad `hit` a false; sin script, no cuenta. `GodGoku`, la penalización de recarga del arcade y el contador de truenos se llaman solo si `LevelManager` tiene la función.
+- El personaje llama a los elementos por nombre (`MoveToRight`/`MoveToLeft`, `Dissolve`, `GoToHeavenOrHell`) solo si tienen esa función; desde `elementos-de-nivel` todos la tienen. Un NPC cuenta como vivo (bloquea el paso y sirve de apoyo) si su raíz tiene la propiedad `hit` a false; sin script, no cuenta. `GodGoku`, la penalización de recarga del arcade y el contador de truenos se llaman solo si `LevelManager` tiene la función.
 - Física (design D2):
   - Las consultas de rayos se hacen en `_process`, como en el `Update` del original. Un cuerpo cinemático movido a mano se ve en la física tras el siguiente paso, como en Unity con `autoSyncTransforms` apagado.
   - `RaycastAll` se imita repitiendo `intersect_ray` y excluyendo los colliders encontrados (hasta 8), con el collider propio excluido desde el principio.
@@ -66,3 +66,45 @@ en Unity, así que el nodo que las dibuje debe tener `texture_filter = TEXTURE_F
 - El bloqueo de 1,5 s de Q no llega a notarse en el juego: mientras se cierra el telón ningún personaje tiene el control.
 - Pruebas: `test_deteccion_jugador`, `test_movimiento_jugador`, `test_puertas`, `test_animacion_jugador`, `test_cambio_personaje` y `test_cambio_nivel` necesitan `--fixed-fps 50`. Los dobles de rocas, terreno y NPC están en `tests/dobles_elementos.gd`.
 - Revisión del usuario jugando con ventana los niveles 1 a 5 y el 200 (con co-jugador) frente a la versión Unity: el movimiento está bien, sin diferencias que corregir.
+
+## Elementos del nivel (elementos-de-nivel)
+
+- Rocas, demonios y gárgolas se mueven por transform en `_process`, portados línea a línea (`RockMovement`, `DemonBehaviour`, `GargoyleBehaviour`). Los rayos y la rejilla comparten `DeteccionRejilla` (las mismas consultas que el personaje). Las direcciones van en coordenadas de Unity: `DeteccionRejilla.ABAJO` es (0, −1); `Vector2.DOWN` de Godot es (0, 1), es decir, arriba en Unity.
+- Integrador propio de los NPC (`NPCBehaviour.pasoDeFisica`), en lugar del `Rigidbody2D`. Tras el golpe el original pasa el cuerpo a Dynamic y el collider a trigger, así que no hay contactos. Se integra a 50 Hz en el orden de Box2D:
+  - `v += h·(g·gravityScale + F/m)`; `ω += h·τ/I`;
+  - amortiguación `1/(1 + h·d)`;
+  - restricciones;
+  - `x += h·v`; `θ += h·ω`.
+
+  Inercia de la caja de 2 × 2: `m·(w² + h²)/12`. `AddForce(Impulse)` cambia la velocidad al momento y `AddTorque` se aplica en el paso siguiente. Masa, amortiguación, gravedad, restricciones y caja salen del volcado del prefab (el santo tiene gravedad 0 y la X y el giro congelados). Los límites de Box2D (100 u y 360° por paso) no se imitan: quedan muy por encima de lo que alcanzan los NPC. `test_fisica_npc` compara cada fotograma con los valores calculados a mano.
+- Esperas de los NPC: `_espera` se reanuda al empezar el `_process` del fotograma en que se cumple el tiempo. El personaje, en cambio, espera al fotograma siguiente. Así los impulsos llegan al mismo paso de física que en Unity, donde la corrutina se reanuda después de `Update` y antes de la física siguiente. `Invoke` es `invoca`, con la misma regla.
+- La animación de golpe (`IsHittedByDeath`) es el export `estadoDeGolpe` (`DemonHit`, `SaintHitted`, `GargoyleHitted`), que pone el generador. La transición de los tres controladores no tiene tiempo de salida ni duración. Al pasar a la capa de orden Default, el NPC también cambia `light_mask` a la de Default, porque las luces 2D iluminan por capa de orden.
+- Partículas con `ParticulasUnity` (un `Node2D` que dibuja cuadrados con `_draw`). Imita lo que usan los tres efectos:
+  - emisión por tiempo sin bucle;
+  - vida, velocidad, tamaño y color iniciales constantes;
+  - gravedad;
+  - tamaño a lo largo de la vida (curva de Hermite);
+  - forma cono con su rotación, proyectada al plano de la cámara;
+  - Stop Action Destroy.
+
+  En la explosión, el cono apunta a la cámara (+Z) y la velocidad proyectada va de 0 a `v·sen(α)` en cualquier dirección. En los salpicones (−90° en X) sale hacia arriba. Los valores salen del volcado JSON completo (`dump_asset.py --full --json`); el `.txt` recorta las líneas largas. `CPUParticles2D` no sirve: no hace depender la velocidad del ángulo dentro de un cono que mira a la cámara.
+- La explosión del terreno y los salpicones son hijos de Main y no se registran en el nivel, como en el original: sobreviven a un cambio de nivel hasta que muere su última partícula. La luz celestial sí se registra (`registraLuzCelestial`) y se borra al cambiar de nivel.
+- `LuzAscensoCono`: `PointLight2D` con una textura de cono generada en el modo `luces` de `construir_prefabs_main.gd`. Los ángulos interior y exterior son iguales (57,38°), así que tiene el borde duro. La animación de intensidad y el evento `Destroy` a 0,75 s son la conversión de `convert_anims.py` (`assets/Prefabs/FX/`).
+- Gárgola: como en el original, sigue semitransparente mientras sube la primera celda (`isWaiting` solo se borra al llegar). Se corrigió el escenario de la spec, que decía que se volvía opaca antes de subir.
+- No se portan porque nada los usa:
+  - `CelestialController.cs` y `LuzCelestial.prefab`;
+  - `LuzAscensoCelestial.prefab`;
+  - `TerrainExplosion.prefab` (el terreno usa `TerrainExplosion2`);
+  - `LuzSalpiconLava.prefab` y el campo `luzSalpiconLavaPrefab`: su `Instantiate` está comentado.
+
+  `killAllDaemons` solo lo llama un botón del inspector; se porta para las pruebas.
+- Queda para el cambio de GodGoku y el modo arcade: en `evaluaEstado`, la rama arcade (`extendTime`, `stopTimer`, `animateNumberOfThunders`) se llama solo si `LevelManager` tiene la función. Faltan también el temporizador, los truenos, el barrido de GodGoku (golpea con dirección −1) y el fin del arcade.
+- Mutaciones equivalentes encontradas al comprobar las pruebas (no cambian el comportamiento):
+  - roca: `stepsCounter >= steps` (cada empujón reinicia el contador);
+  - gárgola: `not isWaiting` en `puedeSerGolpeado` (`isWaiting` implica `isFlying`) y el `isWaiting = false` del principio de `ProcessMovement`;
+  - santo: una componente X del impulso, que anula la restricción.
+- `test_deteccion_jugador`: un enemigo cuenta a los lados del personaje si su instancia está viva (`_npcVivo`). Antes los demonios reales no tenían script.
+- `SceneManager.escenasPedidas` guarda todas las escenas pedidas, para las pruebas. Arranque pide Main en el mismo fotograma en que carga, así que `ultimaEscenaPedida` no basta para ver que se pidió `Ending10`.
+- Rendimiento: el nivel 200 tarda unos 3,6 ms por fotograma sin dibujado (2,1 ms son de los demonios) y 5,3 ms con ventana. El monitor `TIME_PROCESS` no se refresca en cada fotograma y da lecturas falsas: se mide con el reloj.
+- Pruebas (todas con `--fixed-fps 50`): `test_rocas`, `test_terreno`, `test_particulas`, `test_fisica_npc`, `test_demonios`, `test_gargolas`, `test_santos` y `test_victoria`. `test_capturas_main` también hace capturas de la explosión, el salpicón, el santo con la luz y la gárgola semitransparente.
+- Revisión del usuario de las capturas frente a la versión Unity: están bien, sin diferencias que corregir.

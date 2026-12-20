@@ -38,6 +38,7 @@ func _initialize() -> void:
 	await _dobles()
 	await _casosPorDireccion()
 	await _nivelesDelCsv()
+	await _auxiliarIgualQueElPersonaje()
 
 	await AyudaPruebas.cierra(self, main)
 	print("test_deteccion_jugador: %s" % ("OK" if fallos == 0 else "%d FALLOS" % fallos))
@@ -98,11 +99,11 @@ func _casosPorDireccion() -> void:
 		if d != "down":
 			esperado["downNearWall"] = true
 		await _caso("terreno " + d, celdasTerreno, {}, esperado, _objetoLateral(d, "Terrain", "T"))
-		# NPC sin script (estado hasta elementos-de-nivel): solo cuenta debajo, aunque a los lados se detecta
+		# NPC sin script (sin la propiedad hit): solo cuenta debajo, aunque a los lados se detecta
 		var celdasNpc := suelo.duplicate()
 		celdasNpc[otra] = "D"
 		esperado = {"downNearDemon": true} if d == "down" else {"downNearWall": true}
-		await _caso("demonio sin script " + d, celdasNpc, {}, esperado, _objetoLateral(d, "Demon", "D"))
+		await _caso("demonio sin script " + d, celdasNpc, {"D": DoblesElementos.SinComportamiento}, esperado, _objetoLateral(d, "Demon", "D"))
 		# NPC vivo (doble con hit false): cuenta en las cuatro direcciones
 		esperado = {d + "NearDemon": true}
 		if d != "down":
@@ -255,8 +256,8 @@ func _comparaConCsv(j: PlayerMovementCR, csv: Dictionary, celda: Vector2i, nombr
 		esperado[d + "NearRock"] = codigo == "R"
 		esperado[d + "NearTerrain"] = codigo == "T"
 		esperado[d + "NearPlayer"] = codigo == "PL" or codigo == "CP"
-		# Sin script de NPC (hasta elementos-de-nivel) solo cuenta debajo
-		esperado[d + "NearDemon"] = d == "down" and codigo in ["D", "S", "G"]
+		# Un NPC vivo (con la propiedad hit a false) cuenta en las cuatro direcciones; sin script, solo debajo
+		esperado[d + "NearDemon"] = codigo in ["D", "S", "G"] and (d == "down" or _npcVivo(codigo, v))
 		if d == "right" or d == "left":
 			var prefijo := "rigth" if d == "right" else "left"
 			for par in [["Rock", ["R"]], ["Terrain", ["T"]], ["Demon", ["D", "S", "G"]]]:
@@ -276,6 +277,12 @@ func _codigo(csv: Dictionary, celda: Vector2i, j: PlayerMovementCR) -> String:
 	if (c == "PL" and j == pl) or (c == "CP" and j == cp):
 		return ""
 	return c if c in ["P", "L", "R", "T", "D", "S", "G", "PL", "CP"] else ""
+
+
+## El elemento de la celda tiene script de NPC y no está golpeado
+func _npcVivo(codigo: String, celda: Vector2i) -> bool:
+	var n := AyudaPruebas.instanciaEn(codigo, celda.x, celda.y)
+	return n != null and "hit" in n and not n.get("hit")
 
 
 func _libre(csv: Dictionary, celda: Vector2i, j: PlayerMovementCR) -> bool:
@@ -313,3 +320,68 @@ func _celdasDelCsv(n: int) -> Dictionary:
 				r[c] = Vector2i(col, fila)
 		fila += 1
 	return r
+
+
+# --- elementos-de-nivel 1.1: DeteccionRejilla da lo mismo que el personaje ---
+
+## En el nivel 1, desde la celda inicial del jugador y sus vecinas libres, los rayos del personaje (Raycast,
+## RaycastTodos + ImpactoMasCercano) y los del auxiliar dan los mismos colliders y distancias; HasTile y
+## Mathf.Round también coinciden
+func _auxiliarIgualQueElPersonaje() -> void:
+	LevelManager.nivel = 1
+	LevelManager.cargaYDibujaNivel()
+	await physics_frame
+	await physics_frame
+	var det := DeteccionRejilla.new(pl, pl.propioCollider)
+	var csv := _celdasDelCsv(1)
+	var inicio: Vector2i = csv["PL"]
+	var origen: Vector2 = pl.global_position
+	var mascaras := [pl.rocksLayer, pl.terrainLayer, pl.demonsLayer, pl.playerLayer]
+	var todas: int = pl.rocksLayer | pl.terrainLayer | pl.demonsLayer | pl.playerLayer
+	var rayos := 0
+	for d in [Vector2i.ZERO] + DIRS.values():
+		var c: Vector2i = inicio + d
+		if d != Vector2i.ZERO and not _libre(csv, c, pl):
+			continue
+		pl.global_position = AyudaPruebas.celda(c.x, c.y)
+		await physics_frame
+		await physics_frame
+		pl.PhysicsCheck() # fija la posición que usan Raycast y RaycastTodos
+		var pos: Vector2 = pl.posicionPhysicsCheck
+		for off in [Vector2(0, 1.1), Vector2(1.1, 1), Vector2(-1.1, 1), Vector2(0, -0.1), Vector2(0.8, -0.1)]:
+			for dir in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+				var a1: Array = pl.RaycastTodos(off, dir, 2.2, todas)
+				var a2: Array = det.raycastTodos(pos + off, dir, 2.2, todas)
+				for m in mascaras:
+					var i1: Dictionary = pl.ImpactoMasCercano(a1, m)
+					var i2: Dictionary = det.impactoMasCercano(a2, m)
+					comprueba(i1.get("collider") == i2.get("collider") and is_equal_approx(i1.get("distance", 0.0), i2.get("distance", 0.0)),
+							"auxiliar: RaycastTodos desde %s %s %s capa %d" % [c, off, dir, m])
+				var r1: Dictionary = pl.Raycast(off, dir, 2.2, todas)
+				var r2: Dictionary = det.raycast(pos + off, dir, 2.2, todas)
+				comprueba(r1.get("collider") == r2.get("collider") and is_equal_approx(r1.get("distance", 0.0), r2.get("distance", 0.0)),
+						"auxiliar: Raycast desde %s %s %s" % [c, off, dir])
+				rayos += 1
+		for t in [pl.laddersTilemap, pl.platformTilemap]:
+			for dt in [Vector2(0, 1), Vector2(2, 1), Vector2(-2, 1), Vector2(0, -1), Vector2(0, 3), Vector2(1, 0), Vector2(0, 0)]:
+				comprueba(PlayerMovementCR.HasTile(t, pos + dt) == DeteccionRejilla.hasTile(t, pos + dt),
+						"auxiliar: HasTile en %s" % [pos + dt])
+	pl.global_position = origen
+	comprueba(rayos > 40, "auxiliar: se han comparado rayos (%d)" % rayos)
+	# Un rayo largo que cruza dos rocas y un terreno: todos los impactos y el más cercano de cada capa
+	await AyudaPruebas.cargaNivel(self, carpeta, 9, {Vector2i(2, 8): "PL", Vector2i(4, 8): "R", Vector2i(5, 8): "R",
+			Vector2i(6, 8): "T"})
+	pl.PhysicsCheck()
+	var desde: Vector2 = pl.posicionPhysicsCheck + Vector2(0, 1)
+	var b1: Array = pl.RaycastTodos(Vector2(0, 1), Vector2.RIGHT, 12.0, todas)
+	var b2: Array = det.raycastTodos(desde, Vector2.RIGHT, 12.0, todas)
+	comprueba(b2.size() == 3 and b1.size() == 3, "auxiliar: el rayo largo toca dos rocas y un terreno (%d, %d)" % [b1.size(), b2.size()])
+	for m in [pl.rocksLayer, pl.terrainLayer]:
+		var i1: Dictionary = pl.ImpactoMasCercano(b1, m)
+		var i2: Dictionary = det.impactoMasCercano(b2, m)
+		comprueba(not i2.is_empty() and i1.get("collider") == i2.get("collider") and is_equal_approx(i1["distance"], i2["distance"]),
+				"auxiliar: el más cercano de la capa %d en el rayo largo" % m)
+	var roca: Dictionary = det.impactoMasCercano(b2, pl.rocksLayer)
+	comprueba(not roca.is_empty() and is_equal_approx(roca["distance"], 3.0), "auxiliar: la roca más cercana está a 3 unidades")
+	for v in [0.5, 1.5, 2.5, -0.5, -1.5, 3.49, 7.0, 7.51, -2.5]:
+		comprueba(PlayerMovementCR._redondeaPar(v) == DeteccionRejilla.redondeaPar(v), "auxiliar: redondeo de %s" % v)

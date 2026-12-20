@@ -1,26 +1,33 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Gargoyle/gargola003.png" id="1_dt51f"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/Gargoyle_lib.tres" id="2_wlkty"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Gargoyle/gargola003.png" id="1_2b7xi"]
+[ext_resource type="Script" path="res://scripts/GargoyleBehaviour.gd" id="2_vifp1"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/SalpiconLava.tscn" id="3_yj2b5"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/SalpiconLava2.tscn" id="4_osihc"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Gargoyle_lib.tres" id="5_006o8"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvlvn"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ouh45"]
 size = Vector2(32, 32)
 
-[node name="Gargoyle" type="Sprite2D" unique_id=1872420399]
+[node name="Gargoyle" type="Sprite2D" unique_id=136353818]
 light_mask = 1024
 z_index = 900
-texture = ExtResource("1_dt51f")
+texture = ExtResource("1_2b7xi")
 centered = false
 offset = Vector2(-16, -16)
+script = ExtResource("2_vifp1")
+salpiconLavaPrefab = ExtResource("3_yj2b5")
+salpiconLava2Prefab = ExtResource("4_osihc")
+estadoDeGolpe = &"GargoyleHitted"
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=797104782]
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=837360135]
 collision_layer = 1024
 collision_mask = 4294967295
 sync_to_physics = false
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=244527912]
-shape = SubResource("RectangleShape2D_jvlvn")
+[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=655470996]
+shape = SubResource("RectangleShape2D_ouh45")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1022355147]
-libraries/ = ExtResource("2_wlkty")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1176421695]
+libraries/ = ExtResource("5_006o8")
 autoplay = &"GargoyleStand"

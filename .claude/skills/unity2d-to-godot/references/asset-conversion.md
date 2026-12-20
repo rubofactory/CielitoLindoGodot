@@ -57,7 +57,7 @@ padre tenga otro z_index para no sumar. Para orden por Y (`Transparency Sort Mod
 | Cinemachine Impulse | sacudida con `Tween` sobre `Camera2D.offset` |
 | AudioListener | nada (implícito) |
 | AudioSource | AudioStreamPlayer / AudioStreamPlayer2D |
-| ParticleSystem | GPUParticles2D o CPUParticles2D (**CPU** con renderer Compatibility si hay problemas); a mano |
+| ParticleSystem | GPUParticles2D o CPUParticles2D (**CPU** con renderer Compatibility si hay problemas); a mano. Si el efecto es sencillo pero depende de la forma 3D (cono hacia la cámara), un `Node2D` propio que simule los módulos usados y dibuje con `_draw` (ver gotchas, Render). Los valores, del volcado `--full --json`: el `.txt` recorta las líneas largas |
 | TrailRenderer / LineRenderer | Line2D (rastro: actualizar puntos por código) |
 | Light2D Global | nada si es blanca de intensidad 1 (con Sprite-Lit da lo mismo que sin luz); si no, CanvasModulate (color × intensidad) ⚠ |
 | Light2D Point/Spot | PointLight2D (necesita textura: gradiente radial `GradientTexture2D` fill radial) |

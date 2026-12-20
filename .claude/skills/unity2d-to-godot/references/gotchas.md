@@ -58,6 +58,10 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
   `visible`, `process_mode` y desactive las `CollisionShape2D` (`set_deferred("disabled", ...)`).
   Las corrutinas de Unity **se paran** al desactivar: en Godot no.
 
+- Un objeto liberado compara igual a `null` en Godot 4 (`obj == null` es true después de
+  `queue_free`/`free`). Para saber si "ya había aparecido y se ha borrado", guarda un indicador
+  aparte o usa `is_instance_valid`.
+
 ## Escenas y estado global
 
 - Una instancia no puede quitar un grupo que viene de su escena. Si dos instancias del mismo prefab
@@ -110,6 +114,27 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
   `OnTriggerEnter2D` contra el tilemap por consultas de celda (`local_to_map` + `get_cell_source_id`).
 - Juegos de rejilla: si el C# usa Tilemap.GetTile/WorldToCell para la lógica, en Godot usa
   `TileMapLayer.local_to_map/map_to_local/get_cell_*` con la conversión de Y de celdas.
+- **Direcciones**: si la lógica portada trabaja en unidades de Unity (Y hacia arriba), no uses
+  `Vector2.DOWN`/`Vector2.UP` de Godot para `Vector2.down`/`up`: están invertidos ((0, 1) es abajo
+  en Godot y arriba en Unity). Define constantes propias (`ABAJO := Vector2(0, -1)`) y convierte a
+  píxeles solo al consultar la física. Un rayo "hacia abajo" que sale hacia arriba suele chocar con
+  el propio objeto y el fallo parece de apoyos, no de signo.
+- **`Rigidbody2D` Dynamic sin contactos** (objeto que tras un golpe sale volando como trigger,
+  con impulsos, par y gravedad): mejor un integrador propio en `_physics_process` que un
+  `RigidBody2D`. El integrador de Godot Physics no es el de Box2D, y cambiar el tipo de cuerpo obliga
+  a reparentar el sprite. Orden de Box2D en cada paso `h`:
+  `v += h·(g·gravityScale + F/m)`; `ω += h·τ/I`; `v *= 1/(1 + h·linearDamping)`;
+  `ω *= 1/(1 + h·angularDamping)`; restricciones; `x += h·v`; `θ += h·ω`. Inercia de una caja:
+  `m·(w² + h²)/12` (con el centro de masas en el pivote). `AddForce(Impulse)` suma `impulso/m` a la
+  velocidad al momento; `AddForce`/`AddTorque` en modo fuerza se aplican en el paso siguiente y se
+  borran. El ángulo de Godot es el de Unity cambiado de signo. Los límites de Box2D (Max Translation
+  / Rotation Speed de Physics2DSettings, por paso) solo importan a velocidades muy altas. En el
+  volcado, los prefabs antiguos usan `m_LinearDrag`/`m_AngularDrag` en vez de `m_*Damping`.
+- **Corrutinas que aplican impulsos**: Unity reanuda `WaitForSeconds` después de `Update` del
+  fotograma en que se cumple el tiempo y antes del siguiente paso de física. Una espera que se
+  reanuda "al empezar el fotograma siguiente" aplica el impulso un paso de física tarde. Reanuda al
+  empezar el `_process` del mismo fotograma en que `time >= fin` (con un margen de 1e-6 por el
+  redondeo de la suma de los delta).
 
 ## Tiempo y animación
 
@@ -147,6 +172,28 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
   instances leaked" y "resources still in use". Llama a `stop()` sin mirar `playing`.
 
 ## Render
+
+- **`ParticleSystem` sencillo con un script propio**: cuando el efecto solo usa emisión por tiempo,
+  vida/velocidad/tamaño/color constantes, gravedad, tamaño a lo largo de la vida y Stop Action
+  Destroy, un `Node2D` que simule esos módulos y dibuje cuadrados con `_draw` es más fiel que
+  `CPUParticles2D`, sobre todo con formas 3D. Para el cono, haz la dirección en 3D y proyéctala al
+  plano de la cámara:
+  - radio `r = sqrt(rand)` (área uniforme);
+  - dirección `(r·tan(α)·cos φ, r·tan(α)·sin φ, 1)` normalizada, girada con `shape.rotation`
+    (Euler: X y después Y), descartando Z.
+
+  Un cono hacia +Z (la cámara) da un estallido con velocidades de 0 a `v·sen(α)` en todas las
+  direcciones, que `CPUParticles2D` no puede reproducir (lo vería como un anillo). Con rotación X de
+  −90° el cono apunta hacia arriba. Una malla de cubo en cámara ortográfica se ve como un cuadrado
+  del color inicial. La curva de tamaño es una `AnimationCurve`: Hermite con las pendientes de las
+  claves. Prueba con semilla fija (aplicada en el setter del export, porque `_ready` puede no haber
+  corrido si la prueba llama a `_process` a mano).
+- Los efectos y luces que el original instancia sin padre (`Instantiate(prefab, pos, rot)`)
+  sobreviven a un cambio de nivel si el nivel no los registra: no los borres al limpiarlo.
+- Monitores de `Performance` (`TIME_PROCESS`) no se refrescan en cada fotograma: para medir el
+  coste por fotograma usa `Time.get_ticks_usec()` alrededor de N fotogramas.
+- Light2D puntual con ángulo interior igual al exterior: el cono tiene el borde duro. Al generar
+  la textura, pon a 0 lo que quede fuera del ángulo.
 
 - Pixel-perfect: `rendering/2d/snap/snap_2d_transforms_to_pixel = true` y
   `snap_2d_vertices_to_pixel = true`; stretch `viewport` + escala entera para un aspecto idéntico al

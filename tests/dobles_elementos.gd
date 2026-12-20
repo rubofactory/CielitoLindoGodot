@@ -31,3 +31,9 @@ class Npc extends Sprite2D:
 
 	func GoToHeavenOrHell(direccion: int) -> void:
 		llamadas.append(["GoToHeavenOrHell", direccion])
+
+
+## Elemento sin comportamiento, como antes de elementos-de-nivel: no se mueve, no tiene funciones de golpe ni la
+## propiedad hit (un NPC con este doble no cuenta como vivo)
+class SinComportamiento extends Sprite2D:
+	pass

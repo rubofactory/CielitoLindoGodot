@@ -1,7 +1,8 @@
 ## Port de LevelManager.cs: carga, dibujo y borrado de los niveles de Main, selector de niveles, textos de la
 ## partida y transiciones con el telón (cambio main-escena-y-niveles; la lectura del CSV es de formato-niveles).
-## Sin la parte del modo arcade (temporizador, truenos, fin del arcade), GodGoku ni evaluaEstado, que llegan con
-## elementos-de-nivel: donde el original las llama, se llaman solo si ya existen (has_method).
+## El contador de enemigos y la victoria (restaUnDemonYEvaluaEstado, evaluaEstado) son de elementos-de-nivel.
+## Sin la parte del modo arcade (temporizador, truenos, fin del arcade) ni GodGoku, que llegan en un cambio
+## posterior: donde el original las llama, se llaman solo si ya existen (has_method).
 ## Como en C#, casi todo es estático y se usa desde otros scripts: LevelManager.siguienteNivel(), LevelManager.nivel...
 ## Coordenadas: las celdas de las funciones son las de Unity (y hacia arriba); _celda() las pasa a Godot.
 class_name LevelManager
@@ -687,6 +688,80 @@ static func actualizaTextoDemons() -> void:
 	if demonsText == null or not is_instance_valid(demonsText):
 		return
 	demonsText.text = I18n.Fields["Main.InGameCanvas.DemonsText.text.daemons"] + str(demonsAlive) #"Daemons: " + demonsAlive
+
+
+## Lo llama NPCBehaviour.desactivaYRestaDemon cuando un NPC golpeado sale de la pantalla
+static func restaUnDemonYEvaluaEstado() -> void:
+	demonsAlive -= 1
+	if GameManager.arcadeMode:
+		GameManager.arcadeModeDaemonsCounter += 1 #se muestra en GameOver y EndingArcadeMode
+	actualizaTextoDemons()
+	evaluaEstado()
+
+
+## Si no quedan enemigos, el nivel se ha completado: sonido, rótulo, nadie con el control y transición con el
+## telón al nivel siguiente (o al editor, en un nivel de usuario). El progreso no se escribe aquí: lo guarda la
+## carga del siguiente nivel (cargaNivelDesdeCsv). Devuelve levelInGameStatus (0 en curso, 1 completado)
+static func evaluaEstado() -> int:
+	if demonsAlive == 0:
+		if GameManager.arcadeMode:
+			if GameManager.gameOver:
+				levelInGameStatus = 0 #tras el game over el nivel no cuenta como completado
+				actualizaTextoEstado()
+				return levelInGameStatus
+			if instance.has_method("extendTime"):
+				instance.call("extendTime")
+			if instance.has_method("stopTimer"):
+				instance.call("stopTimer")
+			paraAnimacionTimer()
+			AudioManager.SetLevelMusicPitch(1.0) #sin esperar al siguiente tic del temporizador
+			AudioManager.PlayLevelUp()
+			GameManager.arcadeModeLevelsCounter += 1
+			#cada numberOfLevelsToObtainThunder niveles se gana un trueno (GodGoku)
+			if GameManager.arcadeModeLevelsCounter % GameManager.numberOfLevelsToObtainThunder == 0:
+				GameManager.arcadeModeThundersAvailable += 1
+				if instance.has_method("animateNumberOfThunders"):
+					instance.call("animateNumberOfThunders", 0.75, GameManager.arcadeModeThundersAvailable, Color.GREEN, 2.0)
+		else:
+			AudioManager.PlayLevelCompleted()
+		levelInGameStatus = 1
+		#activamos el texto de nivel completado
+		levelCompletedTextMeshRenderer.visible = true
+		if loadFromEditor:
+			levelCompletedTextTextMesh.text = I18n.Fields["Main.LevelCompletedText.levelCompleted"] #"¡Nivel completado!"
+		else:
+			levelCompletedTextTextMesh.text = I18n.Fields["Main.LevelCompletedText.levelCompleted.part1"] + str(nivel) \
+					+ I18n.Fields["Main.LevelCompletedText.levelCompleted.part2"] #"¡Nivel " + nivel + " completado!"
+
+		#quitamos el control al player
+		GameManager.setPlayerControlIDToNoControl()
+
+		if loadFromEditor:
+			#si es un nivel del editor volveremos al editor
+			instance.enterLevelCurtains("enterEditorFromLevelCR")
+		else:
+			#si es un nivel de juego normal: estado del nivel para la persistencia
+			#(el modo arcade no toca el progreso del modo historia)
+			if not GameManager.arcadeMode:
+				var levelStatus := LevelStatus.new()
+				levelStatus.levelState = LevelResolution.Resolved
+				levelStatusArray[nivel - 1] = levelStatus
+			instance.enterLevelCurtains("nextLevelCR")
+	else:
+		levelInGameStatus = 0
+	actualizaTextoEstado()
+	return levelInGameStatus
+
+
+## Golpea (dirección 1) a todos los demonios, gárgolas y santos del nivel. En el original solo lo llama un botón del
+## inspector; aquí lo usan las pruebas
+static func killAllDaemons() -> void:
+	if levelDTO == null:
+		return #si el nivel no tiene instancias no hacemos nada
+	for lista in [levelDTO.demonsInstancesList, levelDTO.gargoylesInstancesList, levelDTO.saintsInstancesList]:
+		for obj in lista:
+			if obj != null and is_instance_valid(obj) and obj.has_method("GoToHeavenOrHell"):
+				obj.call("GoToHeavenOrHell", 1)
 
 
 static func actualizaTextoEstado() -> void:

@@ -1,26 +1,33 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="1_edrnv"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="2_38gsh"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="1_7miyi"]
+[ext_resource type="Script" path="res://scripts/SaintBehaviour.gd" id="2_f4y1f"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FX/LuzAscensoCono.tscn" id="3_ttrlj"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="4_d4w4o"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7miyi"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qc0mk"]
 size = Vector2(32, 32)
 
-[node name="Saint" type="Sprite2D" unique_id=127475429]
+[node name="Saint" type="Sprite2D" unique_id=2142854433]
 light_mask = 1024
 z_index = 900
-texture = ExtResource("1_edrnv")
+texture = ExtResource("1_7miyi")
 centered = false
 offset = Vector2(-16, -16)
+script = ExtResource("2_f4y1f")
+luzCelestialPrefab = ExtResource("3_ttrlj")
+estadoDeGolpe = &"SaintHitted"
+escalaGravedad = 0.0
+restricciones = 5
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1999690993]
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1206572724]
 collision_layer = 1024
 collision_mask = 4294967295
 sync_to_physics = false
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1607336072]
-shape = SubResource("RectangleShape2D_7miyi")
+[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=517456653]
+shape = SubResource("RectangleShape2D_qc0mk")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=955699455]
-libraries/ = ExtResource("2_38gsh")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=703579058]
+libraries/ = ExtResource("4_d4w4o")
 autoplay = &"SaintStand"
