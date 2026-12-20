@@ -3,3 +3,6 @@
 
 # Datos copiados del original: se guardan byte a byte (finales de línea CRLF incluidos)
 assets/Resources/** -text
+
+# Ficheros de prueba que dependen de sus bytes exactos (BOM, CRLF)
+tests/datos/*.csv -text
