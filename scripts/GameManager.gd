@@ -101,9 +101,20 @@ func _ready() -> void:
 		queue_free()
 		return
 	current = self
+	get_tree().process_frame.connect(_sumaTiempo)
 	# Solo la primera instancia, así no se pisa lo que se haya cambiado con la tecla D
 	debugMode = OS.is_debug_build()
 	nivelMax = calculateNivelMax()
+
+
+## Time.time de Unity: segundos de juego al empezar el fotograma actual (suma de los delta, escalados por
+## Engine.time_scale). Se suma en process_frame, que llega antes del _process de todos los nodos.
+## Lo usan LevelManager.tiempo() y los bloqueos de pulsaciones repetidas
+static var time: float = 0.0
+
+
+func _sumaTiempo() -> void:
+	time += get_process_delta_time()
 
 
 ## Update

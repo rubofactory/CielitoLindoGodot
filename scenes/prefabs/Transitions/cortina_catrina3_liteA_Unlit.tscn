@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Transitions/cortina_catrina3_liteA.png" id="1_fiuaj"]
+
+[node name="cortina_catrina3_liteA_Unlit" type="Sprite2D" unique_id=1085686295]
+light_mask = 0
+z_index = 902
+texture = ExtResource("1_fiuaj")
+centered = false
+offset = Vector2(-160, -160)

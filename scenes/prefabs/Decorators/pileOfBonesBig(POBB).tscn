@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Decorators/Bones/pileOfBonesB1.png" id="1_of3ue"]
+
+[node name="pileOfBonesBig(POBB)" type="Sprite2D" unique_id=1954527192]
+light_mask = 2
+z_index = 1
+texture = ExtResource("1_of3ue")
+centered = false
+offset = Vector2(-16, -16)

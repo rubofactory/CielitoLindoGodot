@@ -1,6 +1,9 @@
-## Port de LevelManager.cs.
-## De momento contiene los enums globales que usa el progreso guardado (design base-proyecto D4) y la lectura
-## de niveles del CSV (cambio formato-niveles). El resto del script se porta con la jugabilidad de Main.
+## Port de LevelManager.cs: carga, dibujo y borrado de los niveles de Main, selector de niveles, textos de la
+## partida y transiciones con el telón (cambio main-escena-y-niveles; la lectura del CSV es de formato-niveles).
+## Sin la parte del modo arcade (temporizador, truenos, fin del arcade), GodGoku ni evaluaEstado, que llegan con
+## elementos-de-nivel: donde el original las llama, se llaman solo si ya existen (has_method).
+## Como en C#, casi todo es estático y se usa desde otros scripts: LevelManager.siguienteNivel(), LevelManager.nivel...
+## Coordenadas: las celdas de las funciones son las de Unity (y hacia arriba); _celda() las pasa a Godot.
 class_name LevelManager
 extends Node
 
@@ -15,14 +18,466 @@ enum LevelResolution {
 }
 
 const RUTA_NIVELES_PC: String = "res://assets/Resources/NivelesPC.csv"
+const PX: float = 16.0 # píxeles por unidad de Unity
 
-## datos del nivel cargado por cargaNivelDesdeCsv
+@export var MainCamera: Camera2D
+
+## Esta clase es un singleton (de escena: no persiste entre escenas)
+static var instance: LevelManager
+
+static var nivel: int = 1 #nivel actual
+
+@export var numberSelectPrefab: PackedScene #prefab del numero de nivel
+
+@export var selectorPrefab: PackedScene # prefab del recuadro selector de nivel
+var selector: Node2D #referencia al recuadro selector de nivel, resultante de la instancia del prefab
+
+var levelInput: GameInputManager #gestiona los inputs sobre la UI del selector de niveles
+
+## progreso de los niveles (índice = nivel - 1); lo carga Start. Máximo de 300, aunque el juego tendrá siempre menos
+static var levelStatusArray: Array = []
+
+static var terrainTilemap: TileMapLayer
+static var laddersTilemap: TileMapLayer
+static var platformTilemap: TileMapLayer
+static var backgroundTilemap: TileMapLayer
+
+@export_group("Tiles Construccion Nivel")
+## Tiles por su nombre de asset de Unity (metadato unity_tiles del TileSet; ver RuleTile.gd)
+@export var ladderTile: String = "Ladders2"
+@export var platformTile: String = "PlatformsRuleTileGrey"
+@export var backgroundTile: String = "Background_Grey"
+@export var backgroundGreenTile: String = "Background_Green"
+
+@export_group("Prefabs Construccion Nivel")
+@export var rockPrefab: PackedScene
+@export var terrainPrefab: PackedScene
+@export var doorPrefab: PackedScene
+@export var candlePrefab: PackedScene
+@export var mark1Prefab: PackedScene
+@export var spiderWebLeftPrefab: PackedScene
+@export var spiderWebRightPrefab: PackedScene
+@export var pileOfBonesBigPrefab: PackedScene
+@export var pileOfBonesSmallPrefab: PackedScene
+@export var pileOfBonesLeftPrefab: PackedScene
+@export var pileOfBonesRightPrefab: PackedScene
+@export var demonPrefab: PackedScene
+@export var saintPrefab: PackedScene
+@export var gargoylePrefab: PackedScene
+@export_group("")
+
+## Text de uGUI -> Label; Text.enabled -> visible
+static var levelText: Label #Texto que muestra el numero de nivel ingame
+static var demonsText: Label #Texto que muestra el nummero de demonios ingame
+static var selectLevelText: Label
+static var levelStatusText: Label
+
+#UI del modo arcade (la usa elementos-de-nivel): opcional
+static var timerText: Label #temporizador del modo arcade
+static var timerTextAnimator: AnimationPlayer #se activa al bajar de panicThreshold segundos
+static var addedTimeText: Label #rótulo temporal "+ 30" / "- 10"
+static var thunderImage: TextureRect #icono del trueno (GodGoku disponible)
+static var numberOfThundersText: Label #truenos disponibles, "x3"
+static var numberOfThundersTextAnimator: AnimationPlayer #solo se anima al ganar un trueno
+static var arcadeUIDisponible: bool #true si Main tiene todos los objetos de la UI del arcade
+
+static var levelInGameStatus: int = 0 #0 In progress, 1 Complete. Estado de nivel ingame
+
+## TextMesh "¡Nivel completado!": Node2D del GameObject; MeshRenderer.enabled -> visible del Label, TextMesh -> Label
+static var levelCompletedText: Node2D
+static var levelCompletedTextMeshRenderer: Label
+static var levelCompletedTextTextMesh: Label
+
+## datos del nivel cargado por cargaNivelDesdeCsv (Objeto de carga de datos desde fichero)
 static var levelDTO: LevelDTO
+
 ## NivelesPC.csv partido en líneas; se lee una vez por sesión
 static var lineasNivelesPC: PackedStringArray = PackedStringArray()
-## demonios y santos vivos en la pantalla; util para determinar si se ha completado el nivel.
-## Lo pone a 0 clearLevel (se porta con la jugabilidad), no la carga.
+
+#zona de juego de los tilemaps (celdas de Unity x 1-13, y 1-10), que clearLevel borra de una vez
+const zonaDeJuego: Rect2i = Rect2i(1, 1, 13, 10)
+## demonios y santos vivos en la pantalla; util para determinar si se ha completado el nivel
 static var demonsAlive: int = 0
+
+#bloqueo del selector para no lanzar n corutinas
+var selectorLock: bool = false
+#variables para controlar la pulsacion repetida del boton de enter o de salida "Q"
+var initialtime: float = 0
+var waitingSecondsInPulsations: float = 1.0
+
+var frameInterval: int = 4 #comprobamos cada 4 frames
+var _startHecho: bool = false # Start se ejecuta una vez, antes del primer Update
+
+## Fila superior del nivel en el grid: la fila r del csv se pinta en la celda y = filaSuperiorY - r
+const filaSuperiorY: int = 10
+
+#Personaje y co-personaje; se buscan por grupo la primera vez y se reutilizan en cada carga de nivel
+static var playerTransform: Node2D
+static var coPlayerTransform: Node2D
+
+static var loadFromEditor: bool = false
+
+
+static func _static_init() -> void:
+	levelStatusArray.resize(300)
+
+
+## True si el nivel cargado tiene co-jugador (celda CP). Si no lo tiene, el co-jugador se aparca fuera de pantalla
+static func levelHasCoPlayer() -> bool:
+	return levelDTO != null and levelDTO.coPlayer != null
+
+
+## Puertas (DR) instanciadas en el nivel cargado, o null si no hay nivel
+static func doorsInstances() -> Variant:
+	if levelDTO == null:
+		return null
+	return levelDTO.doorsInstancesList
+
+
+## Registra una luz celestial instanciada por un santo para que clearLevel la destruya al cambiar de nivel.
+## Si no hay nivel cargado, destruye la luz en el momento.
+static func registraLuzCelestial(luz: Node) -> void:
+	if levelDTO == null:
+		luz.queue_free()
+		return
+	levelDTO.celestialLightsInstancesList.append(luz)
+
+
+## Time.time de Unity: segundos de juego al empezar el fotograma (GameManager.time)
+static func tiempo() -> float:
+	return GameManager.time
+
+
+# --- Ciclo de vida ---
+
+## Awake; Start se llama diferido, cuando ya han hecho su Awake (_ready) el resto de nodos de la escena
+func _ready() -> void:
+	#Controlamos si ya existe otra instancia...
+	if instance != null and is_instance_valid(instance) and instance != self:
+		#...si existe nos destruimos y salimos: solo puede haber un LevelManager
+		queue_free()
+		return
+
+	instance = self
+
+	#Busca en la escena y carga los nodos que el LevelManager va a usar.
+	#Va después de la comprobación para que un duplicado no sobrescriba las referencias estáticas
+	findAndLoadReferencedGameObjects()
+
+	if GameManager.arcadeMode and not arcadeUIDisponible:
+		push_error("LevelManager: Main no tiene la UI del modo arcade; se juega en modo historia")
+		GameManager.arcadeMode = false
+	if GameManager.arcadeMode:
+		nivel = 1 #el arcade empieza siempre en el primer nivel
+		GameManager.gameOver = false
+	else:
+		nivel = GameManager.currentLevel
+	if GameManager.gamePlatform == GameManager.GamePlatform.PC:
+		GameManager.MobileInputCanvasEnabled(false)
+		showPCControlsInfo(true)
+	elif GameManager.gamePlatform == GameManager.GamePlatform.Mobile:
+		showPCControlsInfo(false)
+	Start.call_deferred()
+
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null
+
+
+static func showPCControlsInfo(show: bool) -> void:
+	if show:
+		if GameManager.currentGameState == GameManager.GameState.InGame:
+			if GameManager.players == 1:
+				GameManager.pcControlsInfo = GameManager.PCControlsInfo.InGameOnePlayer
+			elif GameManager.players == 2:
+				GameManager.pcControlsInfo = GameManager.PCControlsInfo.InGameWithCoPlayer
+		elif GameManager.currentGameState == GameManager.GameState.InLevelSelector:
+			GameManager.pcControlsInfo = GameManager.PCControlsInfo.InLevelSelector
+	else:
+		GameManager.pcControlsInfo = GameManager.PCControlsInfo.None
+
+
+## Busca en la escena y carga los nodos que el levelmanager va a usar. Si falta algún grupo (tag) en la escena,
+## buscaPorTag registra un error con su nombre.
+func findAndLoadReferencedGameObjects() -> void:
+	platformTilemap = buscaPorTag("PlatformsTileMap") as TileMapLayer
+	laddersTilemap = buscaPorTag("LaddersTileMap") as TileMapLayer
+	terrainTilemap = buscaPorTag("TerrainTileMap") as TileMapLayer
+	backgroundTilemap = buscaPorTag("BackgroundTileMap") as TileMapLayer
+	levelText = buscaPorTag("LevelText") as Label
+	demonsText = buscaPorTag("DemonsText") as Label
+
+	selectLevelText = buscaPorTag("SelectLevelText") as Label
+	selectLevelText.text = I18n.Fields["Main.InGameCanvas.SelectLevelText.text.chooseLevel"]
+
+	levelStatusText = buscaPorTag("LevelStatusText") as Label
+	levelCompletedText = buscaPorTag("LevelCompletedText") as Node2D
+	levelCompletedTextMeshRenderer = levelCompletedText.get_node("TextMesh/Label") as Label
+	levelCompletedTextTextMesh = levelCompletedTextMeshRenderer
+
+	#UI del modo arcade: opcional, para que Main funcione en modo historia aunque falte
+	timerText = buscaOpcionalPorTag("TimerText") as Label
+	timerTextAnimator = timerText.get_node_or_null("AnimationPlayer") as AnimationPlayer if timerText != null else null
+	addedTimeText = buscaOpcionalPorTag("AddedTimeText") as Label
+	numberOfThundersText = buscaOpcionalPorTag("NumberOfThundersText") as Label
+	numberOfThundersTextAnimator = numberOfThundersText.get_node_or_null("AnimationPlayer") as AnimationPlayer if numberOfThundersText != null else null
+	thunderImage = buscaOpcionalPorTag("ThunderImage") as TextureRect
+	arcadeUIDisponible = timerText != null and timerTextAnimator != null and addedTimeText != null \
+			and numberOfThundersText != null and numberOfThundersTextAnimator != null and thunderImage != null
+
+
+## GameObject.FindWithTag: el primer nodo activo del grupo (un GameObject inactivo no se encuentra;
+## en Godot, un nodo inactivo tiene el procesado desactivado, ver tools/construir_main.gd)
+static func _buscaActivoPorGrupo(tag: String) -> Node:
+	var arbol := Engine.get_main_loop() as SceneTree
+	for n in arbol.get_nodes_in_group(tag):
+		if n.can_process():
+			return n
+	return null
+
+
+## Como buscaPorTag, pero para objetos opcionales: si no hay objeto, avisa y devuelve null
+static func buscaOpcionalPorTag(tag: String) -> Node:
+	var encontrado := _buscaActivoPorGrupo(tag)
+	if encontrado == null:
+		push_warning("LevelManager: falta el objeto del modo arcade con el tag " + tag)
+	return encontrado
+
+
+## Busca un nodo por grupo (tag) y, si no lo encuentra, registra un error con el nombre del grupo.
+static func buscaPorTag(tag: String) -> Node:
+	var encontrado := _buscaActivoPorGrupo(tag)
+	if encontrado == null:
+		push_error("LevelManager: no hay ningún nodo con el tag " + tag + " en la escena")
+	return encontrado
+
+
+## Método unity start (antes del primer Update: lo llama el primero de _process o la llamada diferida de _ready)
+func Start() -> void:
+	if _startHecho:
+		return
+	_startHecho = true
+	#if UNITY_EDITOR: al lanzar Main directamente desde el editor de Godot (F6), sin pasar por Title ni Arranque
+	if OS.has_feature("editor_runtime"):
+		#currentLevel valdría 1 y, al cargar el nivel, se guardaría 1 como último nivel cargado.
+		#En ese caso seguimos en el último nivel guardado.
+		if not GameManager.currentLevelLeidoDelProgreso and not GameManager.arcadeMode:
+			GameManager.currentLevel = PersistenceManager.instance.ultimoNivelCargado()
+			GameManager.currentLevelLeidoDelProgreso = true
+			nivel = GameManager.currentLevel
+		#sin pasar por Title el estado sigue en InTitle: empezamos en partida para colocar la cámara y dar el control
+		if GameManager.currentGameState == GameManager.GameState.InTitle:
+			GameManager.currentGameState = GameManager.GameState.InGame
+
+	AudioManager.SetLevelMusicPitch(1.0) #puede venir de un game over con la música acelerada
+	if arcadeUIDisponible:
+		muestraUIArcade(false)
+
+	levelInput = GameInputManager.instance
+	if GameManager.currentGameState == GameManager.GameState.InGame:
+		#Posicionamos la cámara sobre el nivel a jugar
+		_colocaCamara(15, 12)
+		if GameManager.arcadeMode:
+			muestraUIArcade(true)
+	elif GameManager.currentGameState == GameManager.GameState.InLevelSelector:
+		#Posicionamos la cámara en el selector de niveles
+		_colocaCamara(15, _aUnity(getPosicionCursor(nivel)).y)
+	elif GameManager.currentGameState == GameManager.GameState.InLevelEditor:
+		#Posicionamos la cámara en el editor de niveles
+		_colocaCamara(16, 42)
+
+	openCurtainsFromTitle(40.0) # abrimos las cortinas desde la carga
+
+	#Cargamos los datos persistidos de los niveles
+	levelStatusArray = PersistenceManager.instance.CargarProgresoDeNiveles().levelStatusArray
+
+	#modo arcade: contadores a cero, 3 truenos y temporizador en marcha (llega con elementos-de-nivel)
+	if GameManager.arcadeMode:
+		GameManager.arcadeModeLevelsCounter = 0
+		GameManager.arcadeModeDaemonsCounter = 0
+		GameManager.arcadeModeThundersAvailable = 3 #3 truenos al empezar
+		if has_method("numberOfThundersSetNumber"):
+			call("numberOfThundersSetNumber", GameManager.arcadeModeThundersAvailable)
+		if has_method("startTimer"):
+			call("startTimer")
+
+	cargaYDibujaNivel()
+	dibujaSelectorDeNiveles()
+	posicionaCursor(nivel)
+
+	if GameManager.currentGameState == GameManager.GameState.InGame:
+		AudioManager.PlayLevelMusic()
+
+
+## Método unity Update
+func _process(_delta: float) -> void:
+	if not _startHecho:
+		Start()
+	#Procesamos las entradas del interfaz si estamos en el selector de niveles
+	if GameManager.currentGameState == GameManager.GameState.InLevelSelector:
+		ProcessSelectorMovement()
+		if Engine.get_process_frames() % frameInterval == 0: #código que se ejecuta cada N frames
+			levelText.visible = false
+			demonsText.visible = false
+			selectLevelText.visible = true
+	elif GameManager.currentGameState == GameManager.GameState.InGame:
+		if Engine.get_process_frames() % frameInterval == 0: #código que se ejecuta cada N frames
+			levelText.visible = true
+			demonsText.visible = true
+			selectLevelText.visible = false
+	elif GameManager.currentGameState == GameManager.GameState.InLevelEditor:
+		if Engine.get_process_frames() % frameInterval == 0: #código que se ejecuta cada N frames
+			levelText.visible = false
+			demonsText.visible = false
+			selectLevelText.visible = false
+		if levelInput.keyExit and (tiempo() > initialtime + waitingSecondsInPulsations):
+			initialtime = tiempo() #si hacemos alguna acción reseteamos el contador de tiempo de accion
+			ExitToTitle()
+			GameManager.currentMenuItem = GameManager.MenuItem.LevelEditor
+			GameManager.currentGameState = GameManager.GameState.InTitle
+
+
+static func ExitToTitle() -> void:
+	if GameManager.arcadeMode and instance.has_method("stopTimer"):
+		instance.call("stopTimer") #que no salte el game over mientras se cierran las cortinas
+	instance.closeCurtainsAndExit(40.0)
+
+
+# --- Selector de niveles: entrada ---
+
+## Procesamos las entradas y colocamos la cámara siguiendo el selector
+func ProcessSelectorMovement() -> void:
+	var nivelDePartida := nivel #nivelAnterior en el original: en GDScript taparía la función nivelAnterior()
+
+	if levelInput.keyExit and (tiempo() > initialtime + waitingSecondsInPulsations):
+		initialtime = tiempo() #si hacemos alguna acción reseteamos el contador de tiempo de accion
+		AudioManager.PlayMenuClip()
+		ExitToTitle()
+		GameManager.currentMenuItem = GameManager.MenuItem.SelectLevel
+		GameManager.currentGameState = GameManager.GameState.InTitle
+	if levelInput.keyRight and not selectorLock:
+		AudioManager.PlayMenuClip()
+		if nivel < GameManager.nivelMax:
+			nivel += 1
+			selectorLock = true
+			moveCursorCR(nivelDePartida, nivel)
+	if levelInput.keyLeft and not selectorLock:
+		AudioManager.PlayMenuClip()
+		if nivel > GameManager.nivelMin:
+			nivel -= 1
+			selectorLock = true
+			moveCursorCR(nivelDePartida, nivel)
+	if levelInput.keyUp and not selectorLock:
+		AudioManager.PlayMenuClip()
+		if nivel >= GameManager.nivelMin + 4:
+			nivel = nivel - 4 #la matriz es de 4 celdas de ancho
+			selectorLock = true
+			moveCursorCR(nivelDePartida, nivel)
+	if levelInput.keyDown and not selectorLock:
+		AudioManager.PlayMenuClip()
+		if nivel <= GameManager.nivelMax - 4:
+			nivel = nivel + 4
+			selectorLock = true
+			moveCursorCR(nivelDePartida, nivel)
+
+	if levelInput.keyEnter and (tiempo() > initialtime + waitingSecondsInPulsations):
+		initialtime = tiempo() #si hacemos alguna acción reseteamos el contador de tiempo de accion
+		AudioManager.PlayMenuClip()
+		instance.enterLevelCurtains("enterLevelFromSelectorCR")
+
+
+# --- Carga de niveles ---
+
+## Limpia el nivel actual, carga desde csv el nivel actual del manager, lo dibuja y establece el control en el mainplayer
+static func cargaYDibujaNivel() -> void:
+	loadFromEditor = false
+	clearLevel()
+	levelCompletedTextMeshRenderer.visible = false
+	levelInGameStatus = 0 # in progress
+	actualizaTextoEstado()
+	levelDTO = null #borramos los datos del nivel actual
+	cargaNivelDesdeCsv(nivel, false)
+	dibujaNivel()
+	levelText.text = I18n.Fields["Main.InGameCanvas.LevelText.text.level"] + str(nivel) #"Nivel: "+ nivel
+	GameManager.setPlayerControlIDToMainPlayer() #Establecemos el control en el mainPlayer
+
+
+static func cargaYDibujaNivelFromEditor(userLevel: int) -> void:
+	loadFromEditor = true
+	clearLevel()
+	levelCompletedTextMeshRenderer.visible = false
+	levelInGameStatus = 0 # in progress
+	actualizaTextoEstado()
+	levelDTO = null #borramos los datos del nivel actual
+	cargaNivelDesdeCsv(userLevel, true)
+	dibujaNivel()
+	levelText.text = I18n.Fields["Main.InGameCanvas.LevelText.text.userLevel"] + str(userLevel) #"Nivel: U" + userLevel
+	GameManager.setPlayerControlIDToMainPlayer() #Establecemos el control en el mainPlayer
+
+
+## Pasa el juego al siguiente nivel
+static func siguienteNivel() -> void:
+	if GameManager.arcadeMode:
+		#La rama del modo arcade (fin del arcade y temporizador) llega con elementos-de-nivel
+		push_warning("LevelManager.siguienteNivel: el modo arcade aún no está portado")
+		return
+	if nivel == GameManager.nivelMax:
+		#contamos en memoria: levelStatusArray ya incluye el nivel recién completado y el fichero aún no
+		if nivelesCompletadosEnMemoria() == GameManager.nivelMax:
+			if GameManager.gameLicense == GameManager.GameLicense.Pay:
+				SceneManager.LoadScene("Ending10")
+			elif GameManager.gameLicense == GameManager.GameLicense.Free:
+				SceneManager.LoadScene("Ending10Free")
+		else:
+			nivel = GameManager.nivelMin
+	else:
+		nivel += 1
+	instance.posicionaCursor(nivel)
+	cargaYDibujaNivel()
+
+
+## Cuenta los niveles del modo historia resueltos según el progreso en memoria (levelStatusArray),
+## que ya incluye el nivel recién completado; el fichero de progreso no lo guarda hasta cargar el siguiente
+static func nivelesCompletadosEnMemoria() -> int:
+	var completados := 0
+	for i in GameManager.nivelMax:
+		if levelStatusArray[i] != null and levelStatusArray[i].levelState == LevelResolution.Resolved:
+			completados += 1
+	return completados
+
+
+## Se usa para ser llamado desde un invoke
+func invokeSiguienteNivel() -> void:
+	siguienteNivel()
+
+
+## Avanza al siguiente nivel por completar
+static func siguienteNivelNoCompletado() -> void:
+	nivel = PersistenceManager.instance.primerNivelNoCompletado()
+	if nivel == -1: #-1: no queda ningún nivel sin completar
+		nivel = GameManager.nivelMin
+	instance.posicionaCursor(nivel)
+	if GameManager.arcadeMode and instance.has_method("startTimer"):
+		instance.call("startTimer")
+	cargaYDibujaNivel()
+
+
+## Se usa para ser llamado desde un invoke
+func invokeSiguienteNivelNoCompletado() -> void:
+	siguienteNivelNoCompletado()
+
+
+## Pasa al nivel anterior
+static func nivelAnterior() -> void:
+	if nivel == GameManager.nivelMin:
+		nivel = GameManager.nivelMax
+	else:
+		nivel -= 1
+	instance.posicionaCursor(nivel)
+	if GameManager.arcadeMode and instance.has_method("startTimer"):
+		instance.call("startTimer")
+	cargaYDibujaNivel()
 
 
 ## Con este metodo vamos a crear objetos de nivel, cargando los datos de un csv
@@ -117,10 +572,11 @@ static func cargaNivelDesdeCsv(nivelACargar: int, isUserLevel: bool) -> void:
 						pass # texto no parseado: la celda queda solo como fondo
 			lineaDentroDeNivel += 1
 	#fin del for
-	# Pendiente del cambio de jugabilidad (design formato-niveles D2): el original termina aquí guardando el
-	# último nivel cargado (PersistenceManager.instance.GuardarProgresoDeNiveles(levelStatusArray, nivelACargar)
-	# si no es nivel de usuario ni modo arcade) y llamando a actualizaTextoDemons(). Sin levelStatusArray
-	# cargado, guardar borraría el progreso.
+	#Establecemos el nivel a cargar como el último nivel cargado
+	if not isUserLevel and not GameManager.arcadeMode:
+		#Persistimos el progreso de niveles si no estamos en un nivel de usuario ni en el modo arcade
+		PersistenceManager.instance.GuardarProgresoDeNiveles(levelStatusArray, nivelACargar)
+	actualizaTextoDemons()
 
 
 ## int.TryParse con el estilo por defecto de .NET (NumberStyles.Integer): espacios delante y detrás, signo
@@ -157,3 +613,455 @@ static func _tryParseInt(s: String) -> Variant:
 ## Quita la marca BOM inicial, como TextAsset.text y File.ReadAllText.
 static func _quitaBOM(texto: String) -> String:
 	return texto.substr(1) if texto.begins_with("\uFEFF") else texto
+
+
+# --- Borrado y dibujo del nivel ---
+
+## Limpia el nivel actual
+static func clearLevel() -> void:
+	#limpiamos la zona de juego de los tilemaps de una vez (SetTilesBlock)
+	var zona := _bloque(zonaDeJuego)
+	RuleTile.SetTilesBlock(backgroundTilemap, zona, "")
+	RuleTile.SetTilesBlock(platformTilemap, zona, "")
+	RuleTile.SetTilesBlock(laddersTilemap, zona, "")
+	RuleTile.SetTilesBlock(terrainTilemap, zona, "")
+	if levelDTO == null:
+		return #si el nivel no tiene instancia no hacemos nada mas y retornamos aqui
+	#destruimos las instancias de los prefabs
+	destruyeInstancias(levelDTO.demonsInstancesList)
+	destruyeInstancias(levelDTO.gargoylesInstancesList)
+	destruyeInstancias(levelDTO.saintsInstancesList)
+	destruyeInstancias(levelDTO.terrainInstancesList)
+	destruyeInstancias(levelDTO.rocksInstancesList)
+	destruyeInstancias(levelDTO.doorsInstancesList)
+	destruyeInstancias(levelDTO.candlesInstancesList)
+	destruyeInstancias(levelDTO.mark1InstancesList)
+	destruyeInstancias(levelDTO.spiderWebLeftInstancesList)
+	destruyeInstancias(levelDTO.spiderWebRightInstancesList)
+	destruyeInstancias(levelDTO.pileOfBonesBigInstancesList)
+	destruyeInstancias(levelDTO.pileOfBonesSmallInstancesList)
+	destruyeInstancias(levelDTO.pileOfBonesLeftInstancesList)
+	destruyeInstancias(levelDTO.pileOfBonesRightInstancesList)
+	#luces celestiales de los santos que han subido al cielo; si no se destruyen se acumulan toda la sesión
+	destruyeInstancias(levelDTO.celestialLightsInstancesList)
+
+	#limpiamos las listas de objetos
+	vaciaLista(levelDTO.backgroundList)
+	vaciaLista(levelDTO.platformsList)
+	vaciaLista(levelDTO.laddersList)
+	vaciaLista(levelDTO.terrainsList)
+	vaciaLista(levelDTO.rocksList)
+	vaciaLista(levelDTO.demonsList)
+	vaciaLista(levelDTO.saintsList)
+	vaciaLista(levelDTO.gargoylesList)
+	vaciaLista(levelDTO.doorsList)
+	vaciaLista(levelDTO.candlesList)
+	vaciaLista(levelDTO.mark1List)
+	vaciaLista(levelDTO.spiderWebLeftList)
+	vaciaLista(levelDTO.spiderWebRightList)
+	vaciaLista(levelDTO.pileOfBonesBigList)
+	vaciaLista(levelDTO.pileOfBonesSmallList)
+	vaciaLista(levelDTO.pileOfBonesLeftList)
+	vaciaLista(levelDTO.pileOfBonesRightList)
+
+	#ponemos a cero el numero de demons
+	demonsAlive = 0
+	actualizaTextoDemons()
+
+
+## Destruye los nodos de la lista de instancias y la vacía (Destroy de Unity destruye al final del fotograma: queue_free)
+static func destruyeInstancias(instancias: Array[Node]) -> void:
+	for obj in instancias:
+		if is_instance_valid(obj): #puede estar ya destruido (por ejemplo, una luz celestial)
+			obj.queue_free()
+	instancias.clear()
+
+
+## Vacía una lista de elementos del nivel cargados del csv
+static func vaciaLista(elementos: Array[LevelElementDTO]) -> void:
+	elementos.clear()
+
+
+static func actualizaTextoDemons() -> void:
+	#sin escena (pruebas de formato-niveles) no hay texto: design D10
+	if demonsText == null or not is_instance_valid(demonsText):
+		return
+	demonsText.text = I18n.Fields["Main.InGameCanvas.DemonsText.text.daemons"] + str(demonsAlive) #"Daemons: " + demonsAlive
+
+
+static func actualizaTextoEstado() -> void:
+	if levelInGameStatus == 0:
+		levelStatusText.text = "Level Status: In progress"
+	elif levelInGameStatus == 1:
+		levelStatusText.text = "Level Status: Completed!"
+
+
+## A partir de lo que se ha cargado en el leveldto se hace la construccion gráfica tile
+## y los prefabs de las rocas, terreno y demons
+static func dibujaNivel() -> void:
+	pintaTiles(levelDTO.backgroundList, backgroundTilemap, instance.backgroundTile)
+	pintaTiles(levelDTO.platformsList, platformTilemap, instance.platformTile)
+	pintaTiles(levelDTO.laddersList, laddersTilemap, instance.ladderTile)
+
+	#el orden de instanciado se mantiene: afecta al orden de los _ready y de la jerarquía
+	instanciaElementos(levelDTO.rocksList, instance.rockPrefab, levelDTO.rocksInstancesList)
+	instanciaElementos(levelDTO.doorsList, instance.doorPrefab, levelDTO.doorsInstancesList)
+	instanciaElementos(levelDTO.candlesList, instance.candlePrefab, levelDTO.candlesInstancesList)
+	instanciaElementos(levelDTO.mark1List, instance.mark1Prefab, levelDTO.mark1InstancesList)
+	instanciaElementos(levelDTO.spiderWebLeftList, instance.spiderWebLeftPrefab, levelDTO.spiderWebLeftInstancesList)
+	instanciaElementos(levelDTO.spiderWebRightList, instance.spiderWebRightPrefab, levelDTO.spiderWebRightInstancesList)
+	instanciaElementos(levelDTO.pileOfBonesBigList, instance.pileOfBonesBigPrefab, levelDTO.pileOfBonesBigInstancesList)
+	instanciaElementos(levelDTO.pileOfBonesSmallList, instance.pileOfBonesSmallPrefab, levelDTO.pileOfBonesSmallInstancesList)
+	instanciaElementos(levelDTO.pileOfBonesLeftList, instance.pileOfBonesLeftPrefab, levelDTO.pileOfBonesLeftInstancesList)
+	instanciaElementos(levelDTO.pileOfBonesRightList, instance.pileOfBonesRightPrefab, levelDTO.pileOfBonesRightInstancesList)
+	instanciaElementos(levelDTO.terrainsList, instance.terrainPrefab, levelDTO.terrainInstancesList)
+	instanciaElementos(levelDTO.demonsList, instance.demonPrefab, levelDTO.demonsInstancesList)
+	instanciaElementos(levelDTO.gargoylesList, instance.gargoylePrefab, levelDTO.gargoylesInstancesList)
+	instanciaElementos(levelDTO.saintsList, instance.saintPrefab, levelDTO.saintsInstancesList)
+
+	if levelDTO.player != null:
+		playerTransform = colocaPersonaje(playerTransform, "Player", levelDTO.player.col, levelDTO.player.row)
+
+	#sin co-player en el nivel lo dejamos fuera de la pantalla, arriba a la izquierda
+	if levelDTO.coPlayer != null:
+		coPlayerTransform = colocaPersonaje(coPlayerTransform, "CoPlayer", levelDTO.coPlayer.col, levelDTO.coPlayer.row)
+	else:
+		coPlayerTransform = colocaPersonaje(coPlayerTransform, "CoPlayer", -2, -2) # fila -2 -> celda y = 10 + 2
+	#sin co-player en el nivel lo desactivamos: no ejecuta Update ni Animator ni entra en la física.
+	#Se coloca antes de activarlo para que no se vea un frame en la posición anterior
+	if coPlayerTransform != null:
+		_setActive(coPlayerTransform, levelDTO.coPlayer != null)
+
+
+## Convierte una celda del csv (columna, fila) en posición del mundo, con el desplazamiento de los prefabs
+## desplazamientoY: 1 para los prefabs del nivel, 0 para los personajes
+static func celdaAMundo(col: int, row: int, desplazamientoY: float) -> Vector2:
+	var posicion := _aUnity(CellToWorld(terrainTilemap, Vector2i(col, filaSuperiorY - row)))
+	return _aGodot(Vector2(posicion.x + 1, posicion.y + desplazamientoY))
+
+
+## Pinta el tile en el tilemap en cada elemento de la lista
+static func pintaTiles(elementos: Array[LevelElementDTO], tilemap: TileMapLayer, tile: String) -> void:
+	for elemento in elementos:
+		RuleTile.SetTile(tilemap, _celda(Vector2i(elemento.col, filaSuperiorY - elemento.row)), tile)
+
+
+## Instancia el prefab en cada elemento de la lista y lo guarda en la lista de instancias, que clearLevel usa para destruirlo
+static func instanciaElementos(elementos: Array[LevelElementDTO], prefab: PackedScene, instancias: Array[Node]) -> void:
+	for elemento in elementos:
+		instancias.append(Instantiate(prefab, celdaAMundo(elemento.col, elemento.row, 1)))
+
+
+## Mueve el personaje a la celda (columna, fila) del csv y reinicia su estado de movimiento, para que no siga
+## un paso o una caída del nivel anterior. Usa el nodo guardado y solo lo busca por grupo (tag) si aún no se
+## tiene o si ya no existe (por ejemplo, tras recargar la escena). Devuelve el nodo (el ref de C#).
+static func colocaPersonaje(personaje: Variant, tag: String, col: int, row: int) -> Node2D:
+	#sin tipo: puede llegar un nodo ya liberado (el de la carga anterior de Main), que se busca de nuevo
+	if personaje == null or not is_instance_valid(personaje):
+		var encontrado := _buscaActivoPorGrupo(tag) as Node2D
+		if encontrado == null:
+			push_warning("LevelManager: no hay ningún nodo con el tag " + tag)
+			return null
+		personaje = encontrado
+	personaje.global_position = celdaAMundo(col, row, 0)
+	if personaje.has_method("ReiniciaMovimiento"): #PlayerMovementCR llega con movimiento-jugador
+		personaje.call("ReiniciaMovimiento")
+	return personaje
+
+
+# --- Selector de niveles: rejilla y cursor ---
+
+func dibujaSelectorDeNiveles() -> void:
+	#dibujamos el background
+	var initialCellX := -6 #posicion de celda en el grid, no coordenada real
+	var initialCellY := -2 #posicion de celda en el grid, no coordenada real
+	var finalCellX := 21 #posicion de celda en el grid, no coordenada real
+	var finalCellY := -204 #posicion de celda en el grid, no coordenada real
+
+	#rellenamos el rectángulo de una vez con SetTilesBlock en lugar de un SetTile por celda
+	var anchoCeldas := finalCellX - initialCellX #27 celdas: x -6..20
+	var altoCeldas := initialCellY - finalCellY #202 celdas: y -203..-2
+	var zonaSelector := _bloque(Rect2i(initialCellX, finalCellY + 1, anchoCeldas, altoCeldas))
+	RuleTile.SetTilesBlock(backgroundTilemap, zonaSelector, instance.backgroundTile)
+	RuleTile.SetTilesBlock(platformTilemap, zonaSelector, instance.platformTile)
+	dibujaRecuadrosNiveles()
+
+
+func dibujaRecuadrosNiveles() -> void:
+	var initialCellX := 2
+	var initialCellY := -5
+	var finalCellX := 12 #posicion de celda en el grid, no coordenada real
+	var finalCellY := -200
+
+	var levelCounter := 1
+
+	var j := initialCellY
+	while j > finalCellY:
+		var i := initialCellX
+		while i <= finalCellX:
+			if levelCounter - 1 >= GameManager.nivelMax: # si no tenemos mas niveles nos saltamos el dibujado
+				i = i + 3
+				continue
+			RuleTile.SetTile(platformTilemap, _celda(Vector2i(i, j)), "")
+			RuleTile.SetTile(platformTilemap, _celda(Vector2i(i + 1, j)), "")
+			RuleTile.SetTile(platformTilemap, _celda(Vector2i(i, j - 1)), "")
+			RuleTile.SetTile(platformTilemap, _celda(Vector2i(i + 1, j - 1)), "")
+			var positionInWorld := CellToWorld(terrainTilemap, Vector2i(i + 1, j))
+			var levelNumberSelect := Instantiate(numberSelectPrefab, positionInWorld)
+			(levelNumberSelect.get_node("TextMesh/Label") as Label).text = str(levelCounter)
+			#pintamos de verde los niveles completados
+			#(completado = estado Resolved; un null o NotPlayed es un nivel sin completar)
+			if levelStatusArray[levelCounter - 1] != null \
+					and levelStatusArray[levelCounter - 1].levelState == LevelResolution.Resolved:
+				#si el nivel actual está completado ponemos el background en verde
+				RuleTile.SetTile(backgroundTilemap, _celda(Vector2i(i, j)), instance.backgroundGreenTile)
+				RuleTile.SetTile(backgroundTilemap, _celda(Vector2i(i + 1, j)), instance.backgroundGreenTile)
+				RuleTile.SetTile(backgroundTilemap, _celda(Vector2i(i, j - 1)), instance.backgroundGreenTile)
+				RuleTile.SetTile(backgroundTilemap, _celda(Vector2i(i + 1, j - 1)), instance.backgroundGreenTile)
+
+			#dibujamos el selector en el nivel actual
+			if levelCounter == nivel:
+				selector = Instantiate(selectorPrefab, positionInWorld)
+			levelCounter += 1
+			i = i + 3
+		j = j - 3
+
+
+## Posición del recuadro de un nivel en el selector (también la de la cámara al entrar en el selector)
+func getPosicionCursor(nivelArg: int) -> Vector2:
+	var positionInWorld := Vector2.ZERO
+	var initialCellX := 2
+	var initialCellY := -5
+	var finalCellX := 12 #posicion de celda en el grid, no coordenada real
+	var finalCellY := -200
+
+	var levelCounter := 1
+
+	var j := initialCellY
+	while j > finalCellY:
+		var i := initialCellX
+		while i <= finalCellX:
+			positionInWorld = CellToWorld(terrainTilemap, Vector2i(i + 1, j))
+			if levelCounter == nivelArg:
+				return positionInWorld
+			levelCounter += 1
+			i = i + 3
+		j = j - 3
+
+	return positionInWorld
+
+
+## Coloca el recuadro selector sobre el nivel indicado y, si se está en el selector de niveles, mueve la cámara con él
+func posicionaCursor(nivelArg: int) -> void:
+	#el recuadro solo se crea si nivel está entre 1 y nivelMax (ver dibujaRecuadrosNiveles)
+	if selector == null or not is_instance_valid(selector):
+		push_warning("LevelManager: no hay recuadro selector para el nivel " + str(nivelArg))
+		return
+	#getPosicionCursor sale del bucle al encontrar el nivel, en lugar de recorrer toda la rejilla
+	selector.global_position = getPosicionCursor(nivelArg)
+	if GameManager.currentGameState == GameManager.GameState.InLevelSelector:
+		_colocaCamara(15, _aUnity(selector.global_position).y)
+
+
+func moveCursorCR(nivelInicialArg: int, nivelFinalArg: int) -> void:
+	#variable para controlar que no se queda en algun caso dando vueltas infinitamente
+	var initialTime := tiempo()
+	var moveSecurityTime := 0.2 # segundos como máximo para llegar a la otra posicion
+	var finalTime := initialTime + moveSecurityTime
+
+	var movementVelocity := 50.0
+	if nivelInicialArg % 4 == 0:
+		movementVelocity = movementVelocity * 2
+
+	#posición final deseada (en unidades de Unity); el selector parte de donde esté ahora
+	var finalPosition := _aUnity(getPosicionCursor(nivelFinalArg))
+	#movemos el selector hacia ella hasta llegar (comparando su posición real) o hasta agotar moveSecurityTime
+	while _aUnity(selector.global_position).distance_to(finalPosition) > 0.2 and (tiempo() < finalTime):
+		var actual := _aUnity(selector.global_position)
+		#Vector3.MoveTowards; como depende del dibujado de frames usamos deltatime
+		selector.global_position = _aGodot(actual.move_toward(finalPosition, movementVelocity * get_process_delta_time()))
+		_colocaCamara(15, _aUnity(selector.global_position).y)
+		await get_tree().process_frame
+
+	selector.global_position = _aGodot(finalPosition)
+	if GameManager.currentGameState == GameManager.GameState.InLevelSelector:
+		_colocaCamara(15, _aUnity(selector.global_position).y)
+
+	selectorLock = false
+	await get_tree().process_frame
+
+
+# --- Transiciones con telón (D6) ---
+
+## Transición entre pantallas de Main: oculta los controles y el InGameCanvas, cierra las cortinas, lanza la
+## corrutina indicada por nombre (que carga el nivel o cambia de estado), abre las cortinas y vuelve a mostrar la UI.
+## Con nextLevelCR espera 2 s antes de cerrar, para que se vea el rótulo de nivel completado.
+func enterLevelCurtains(coroutineName: String) -> void:
+	if coroutineName == "nextLevelCR":
+		await get_tree().create_timer(2.0, false).timeout
+	else:
+		await get_tree().create_timer(0.5, false).timeout
+
+	#ocultamos controles
+	if GameManager.gamePlatform == GameManager.GamePlatform.Mobile:
+		GameManager.MobileInputCanvasEnabled(false)
+	elif GameManager.gamePlatform == GameManager.GamePlatform.PC:
+		showPCControlsInfo(false)
+
+	#ocultamos el inGameCanvas
+	GameManager.InGameCanvasEnabled(false)
+
+	await CurtainsManager.instance.closeCurtainsCR(CurtainsManager.defaultCurtainsSpeed)
+
+	call(coroutineName) #StartCoroutine(nombre): no se espera
+
+	#abrimos cortinas
+	await CurtainsManager.instance.openCurtainsCR(CurtainsManager.defaultCurtainsSpeed)
+
+	#Mostramos controles
+	if GameManager.gamePlatform == GameManager.GamePlatform.Mobile:
+		GameManager.MobileInputCanvasEnabled(true)
+	elif GameManager.gamePlatform == GameManager.GamePlatform.PC:
+		showPCControlsInfo(true)
+
+	#Mostramos el inGameCanvas
+	GameManager.InGameCanvasEnabled(true)
+
+
+func openCurtainsFromTitle(_stepX: float) -> void:
+	#ocultamos controles
+	if GameManager.gamePlatform == GameManager.GamePlatform.Mobile:
+		GameManager.MobileInputCanvasEnabled(false)
+	elif GameManager.gamePlatform == GameManager.GamePlatform.PC:
+		showPCControlsInfo(false)
+
+	#ocultamos el inGameCanvas
+	GameManager.InGameCanvasEnabled(false)
+
+	await CurtainsManager.instance.openCurtainsCR(CurtainsManager.defaultCurtainsSpeed)
+
+	#Mostramos controles
+	if GameManager.gamePlatform == GameManager.GamePlatform.Mobile:
+		GameManager.MobileInputCanvasEnabled(true)
+	elif GameManager.gamePlatform == GameManager.GamePlatform.PC:
+		showPCControlsInfo(true)
+
+	#Mostramos el inGameCanvas
+	GameManager.InGameCanvasEnabled(true)
+
+
+## Corrutina que cierra cortinas y sale de la escena
+func closeCurtainsAndExit(_stepX: float) -> void:
+	await CurtainsManager.instance.closeCurtainsCR(CurtainsManager.defaultCurtainsSpeed)
+
+	#salimos del nivel o del selector de niveles; el arcade no cambia el nivel del modo historia
+	if not GameManager.arcadeMode:
+		GameManager.currentLevel = LevelManager.nivel
+	GameManager.loadSceneFromGame = true
+	SceneManager.LoadScene("Title")
+
+
+func nextLevelCR() -> void:
+	siguienteNivel()
+	await get_tree().process_frame
+
+
+func enterLevelFromSelectorCR() -> void:
+	cargaYDibujaNivel()
+	GameManager.currentGameState = GameManager.GameState.InGame
+	#Posicionamos la cámara en la zona ingame
+	_colocaCamara(15, 12)
+	CurtainsManager.instance.initialize() #reposicionamos las cortinas siguiendo la camara
+
+	AudioManager.PlayLevelMusic()
+	await get_tree().process_frame
+
+
+func enterEditorFromLevelCR() -> void:
+	GameManager.currentGameState = GameManager.GameState.InLevelEditor
+	#Posicionamos la cámara en el editor de niveles
+	_colocaCamara(16, 42)
+	CurtainsManager.instance.initialize() #reposicionamos las cortinas siguiendo la camara
+
+	AudioManager.PlayTitleMusic()
+	await get_tree().process_frame
+
+
+func enterLevelFromEditorCR() -> void:
+	cargaYDibujaNivelFromEditor(GameManager.currentUserLevel)
+	GameManager.currentGameState = GameManager.GameState.InGame
+	#Posicionamos la cámara en la zona ingame
+	_colocaCamara(15, 12)
+	CurtainsManager.instance.initialize() #reposicionamos las cortinas siguiendo la camara
+
+	AudioManager.PlayLevelMusic()
+	await get_tree().process_frame
+
+
+# --- UI del modo arcade (solo su visibilidad: el temporizador y los truenos llegan con el modo arcade) ---
+
+static func muestraUIArcade(mostrar: bool) -> void:
+	timerText.visible = mostrar
+	thunderImage.visible = mostrar
+	numberOfThundersText.visible = mostrar
+	addedTimeText.visible = false #solo lo muestra showAddedTime
+	paraAnimacionTimer()
+	numberOfThundersTextAnimator.active = false #Animator.enabled = false
+	numberOfThundersText.scale = Vector2.ONE
+
+
+## Para la animación de pánico del temporizador y lo devuelve a su tamaño normal
+static func paraAnimacionTimer() -> void:
+	if timerTextAnimator == null:
+		return
+	timerTextAnimator.active = false
+	timerText.scale = Vector2.ONE #el Animator lo deja escalado al desactivarlo
+
+
+# --- Utilidades de Unity ---
+
+## Object.Instantiate(prefab, posición, Quaternion.identity) sin padre: en la raíz de la escena (la de Main)
+static func Instantiate(prefab: PackedScene, posicion: Vector2) -> Node2D:
+	var n := prefab.instantiate() as Node2D
+	n.position = posicion
+	instance.get_parent().add_child(n)
+	return n
+
+
+## GridLayout.CellToWorld: esquina inferior izquierda de la celda de Unity, en coordenadas globales de Godot
+static func CellToWorld(capa: TileMapLayer, celdaUnity: Vector2i) -> Vector2:
+	var tam := Vector2(capa.tile_set.tile_size)
+	var centro := capa.to_global(capa.map_to_local(_celda(celdaUnity)))
+	return centro + Vector2(-tam.x / 2.0, tam.y / 2.0)
+
+
+## Celda de Unity (y hacia arriba) -> celda de Godot
+static func _celda(c: Vector2i) -> Vector2i:
+	return Vector2i(c.x, -c.y - 1)
+
+
+## BoundsInt de Unity (x, y, ancho, alto) -> Rect2i de celdas de Godot
+static func _bloque(b: Rect2i) -> Rect2i:
+	return Rect2i(b.position.x, -b.position.y - b.size.y, b.size.x, b.size.y)
+
+
+## Posición de Godot (px, y hacia abajo) <-> unidades de Unity (y hacia arriba)
+static func _aUnity(p: Vector2) -> Vector2:
+	return Vector2(p.x / PX, -p.y / PX)
+
+
+static func _aGodot(p: Vector2) -> Vector2:
+	return Vector2(p.x * PX, -p.y * PX)
+
+
+## MainCamera.transform.SetPositionAndRotation(new Vector3(x, y, z), Quaternion.identity), en unidades de Unity
+func _colocaCamara(x: float, y: float) -> void:
+	MainCamera.global_position = _aGodot(Vector2(x, y))
+	MainCamera.rotation = 0
+
+
+## GameObject.SetActive: inactivo -> oculto y sin procesar (tampoco entra en la física)
+static func _setActive(n: Node, activo: bool) -> void:
+	if n is CanvasItem:
+		n.visible = activo
+	n.process_mode = Node.PROCESS_MODE_INHERIT if activo else Node.PROCESS_MODE_DISABLED

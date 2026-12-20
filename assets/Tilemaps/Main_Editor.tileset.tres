@@ -1,0 +1,31 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/LevelEditor/EditorTile2.png" id="1_w65pc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5ln2j"]
+texture = ExtResource("1_w65pc")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "EditorTile"
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "unity_tile"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_5ln2j")
+metadata/unity_tiles = {
+"EditorTile": {
+"kind": "Tile",
+"path": "Assets/Tilemaps/Tiles/Editor/EditorTile.asset",
+"source": 0,
+"sources": {
+"res://assets/Sprites/LevelEditor/EditorTile2.png": 0
+}
+}
+}
+metadata/tile_by_source = {
+0: "EditorTile"
+}
+metadata/sprite_sources = {
+"res://assets/Sprites/LevelEditor/EditorTile2.png": 0
+}

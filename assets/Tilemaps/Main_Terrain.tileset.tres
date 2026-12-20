@@ -1,0 +1,9 @@
+[gd_resource type="TileSet" format=3]
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "unity_tile"
+custom_data_layer_0/type = 4
+metadata/unity_tiles = {}
+metadata/tile_by_source = {}
+metadata/sprite_sources = {}

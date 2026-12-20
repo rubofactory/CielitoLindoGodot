@@ -26,8 +26,10 @@ proyecto Unity y `<G>` el proyecto Godot.
 | `dump_asset.py <escena/prefab> --index guid_index.json [-o f.txt] [--json] [--full]` | Árbol de GameObjects con componentes limpios, referencias resueltas (`asset:...`, `->Ruta (Componente)`), instancias de prefab con overrides. |
 | `copy_assets.py <U> <G> [--ppu 16] [--exclude glob]` | Copia texturas, audio, fuentes y datos a `<G>/assets/` con la misma estructura de carpetas; AtlasTexture por sub-sprite; `.csv` con `importer="keep"`; `.port/sprites.json` (pivote, PPU, offset Godot) y `.port/asset_map.json`. |
 | `convert_anims.py <U> <G> --index ... --report .port/animaciones.md [--renderer-path Sprite2D]` | `.anim` -> `Animation` `.tres` (sprites, transform, color, visibilidad, eventos -> pista de métodos, curvas horneadas); `.controller` -> `AnimationLibrary` + máquina de estados en el informe. |
-| `export_tilemaps.py <escena> <G> --index ...` | Tilemaps -> `.port/tilemaps/<escena>.json` (celdas ya en coordenadas Godot). |
-| `godot/build_tilemaps.gd` | (en Godot) JSON -> `TileSet` por tilemap + escena con `TileMapLayer`s. |
+| `export_tilemaps.py <escena> <G> --index ... [--extra-tile Tilemap=Assets/x.asset]` | Tilemaps -> `.port/tilemaps/<escena>.json` (celdas ya en coordenadas Godot, tile de origen de cada celda, catálogo de tiles con sus reglas). `--extra-tile` añade tiles que solo coloca el código. |
+| `export_ruletiles.py <x.asset>... --index ...` | `Tile`/`RuleTile` (2D Tilemap Extras) -> JSON: sprite, color, colisión y reglas de vecindad. Avisa de lo que `RuleTile.gd` no reproduce. Lo usa `export_tilemaps.py`. |
+| `godot/build_tilemaps.gd` | (en Godot) JSON -> `TileSet` por tilemap + escena con `TileMapLayer`s. Un origen por par (tile, sprite) y metadatos para `RuleTile.gd`. |
+| `godot/RuleTile.gd` | (en el juego) `SetTile`/`SetTilesBlock`/`GetTile` por nombre de tile de Unity sobre esas capas, con la evaluación de reglas y el refresco de vecinas de `RuleTile.cs`. Cópialo a `scripts/`. |
 | `godot/validate_resources.gd` | (en Godot) carga todos los `.tres`/`.tscn` de una carpeta y detecta referencias rotas. |
 
 Scripts de Godot, en modo headless (importa antes el proyecto una vez con `--import`):
@@ -75,7 +77,9 @@ Si `--script` con ruta absoluta falla, copia el `.gd` a una carpeta del proyecto
    editor de Unity) salvo que generen datos necesarios.
 8. **Escenas:** `dump_asset.py` de cada escena; reconstruye la jerarquía, instancia las escenas
    de prefab y aplica los overrides que muestra el volcado. Los tilemaps con
-   `export_tilemaps.py` + `build_tilemaps.gd`, y luego instancia el resultado en la escena.
+   `export_tilemaps.py` + `build_tilemaps.gd`, y luego instancia el resultado en la escena. Si el C#
+   coloca tiles (`SetTile`, `SetTilesBlock`) o hay `RuleTile`, copia `godot/RuleTile.gd` al proyecto y
+   pasa por él (ver `references/asset-conversion.md`, "Tiles con reglas").
 9. **Verificación** (por sistema, no al final): ejecuta el juego (MCP de Godot o
    `godot --path <G>`), revisa la salida de errores y compara con el original: capturas de las
    mismas pantallas, tiempos (duraciones de animación, temporizadores), controles, sonido y

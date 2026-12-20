@@ -1,0 +1,50 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0009.png" id="1_2fwto"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/fondo0005.png" id="2_pjgdq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jwdtn"]
+texture = ExtResource("1_2fwto")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/modulate = Color(0.19277036, 0.8584906, 0.10933607, 1)
+0:0/0/custom_data_0 = "Background_Green"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iy06i"]
+texture = ExtResource("2_pjgdq")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Background_Grey"
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "unity_tile"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_jwdtn")
+sources/1 = SubResource("TileSetAtlasSource_iy06i")
+metadata/unity_tiles = {
+"Background_Green": {
+"kind": "Tile",
+"path": "Assets/Tilemaps/Tiles/Background/Background_Green.asset",
+"source": 0,
+"sources": {
+"res://assets/Sprites/Fondos/FondoGris/fondo0009.png": 0
+}
+},
+"Background_Grey": {
+"kind": "Tile",
+"path": "Assets/Tilemaps/Tiles/Background/Background_Grey.asset",
+"source": 1,
+"sources": {
+"res://assets/Sprites/Fondos/fondo0005.png": 1
+}
+}
+}
+metadata/tile_by_source = {
+0: "Background_Green",
+1: "Background_Grey"
+}
+metadata/sprite_sources = {
+"res://assets/Sprites/Fondos/FondoGris/fondo0009.png": 0,
+"res://assets/Sprites/Fondos/fondo0005.png": 1
+}

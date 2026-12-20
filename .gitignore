@@ -5,3 +5,6 @@
 # Temporales del port
 *.tmp
 /.port/tmp/
+
+# Caché de Python de los scripts de la skill
+__pycache__/

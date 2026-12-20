@@ -1,0 +1,49 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/cuadro_malla.png" id="1_30j6p"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/cuadro_malla_player.png" id="2_v8ca0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m7dg6"]
+texture = ExtResource("1_30j6p")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "Ref"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co334"]
+texture = ExtResource("2_v8ca0")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "RefPlayer"
+
+[resource]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "unity_tile"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_m7dg6")
+sources/1 = SubResource("TileSetAtlasSource_co334")
+metadata/unity_tiles = {
+"Ref": {
+"kind": "Tile",
+"path": "Assets/Tilemaps/Tiles/Ref/Ref.asset",
+"source": 0,
+"sources": {
+"res://assets/Sprites/cuadro_malla.png": 0
+}
+},
+"RefPlayer": {
+"kind": "Tile",
+"path": "Assets/Tilemaps/Tiles/Ref/RefPlayer.asset",
+"source": 1,
+"sources": {
+"res://assets/Sprites/cuadro_malla_player.png": 1
+}
+}
+}
+metadata/tile_by_source = {
+0: "Ref",
+1: "RefPlayer"
+}
+metadata/sprite_sources = {
+"res://assets/Sprites/cuadro_malla.png": 0,
+"res://assets/Sprites/cuadro_malla_player.png": 1
+}

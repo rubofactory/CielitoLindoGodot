@@ -53,8 +53,15 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
 
 ## Escenas y estado global
 
-- `change_scene_to_file` es diferido: el código que sigue a la llamada se ejecuta en la escena
-  vieja. Igual que en Unity, pero no accedas a nodos de la nueva escena justo después.
+- Una instancia no puede quitar un grupo que viene de su escena. Si dos instancias del mismo prefab
+  llevan tags distintos en Unity (Player / CoPlayer), deja el prefab sin grupo y pon el grupo en
+  cada instancia.
+- Para guardar overrides de una instancia creada por código: `instantiate(GEN_EDIT_STATE_INSTANCE)`
+  y, para los de sus hijos, `set_editable_instance(instancia, true)` en la raíz de la escena.
+- `change_scene_to_file` saca la escena actual del árbol en el acto (se libera al final del
+  fotograma) y añade la nueva en el siguiente: el código que sigue a la llamada ya no está en el
+  árbol (`_exit_tree` ha corrido, los singletons pueden ser null). Para el comportamiento de
+  `SceneManager.LoadScene` de Unity, llámalo con `call_deferred` (ver "Tiempo y animación").
 - Los campos `static` de C# sobreviven a los cambios de escena: `static var` de GDScript y
   autoloads también. Los valores iniciales de estáticos se fijan una vez por ejecución.
 - `user://` depende de `application/config/name` (y de `use_custom_user_dir`): fíjalo pronto o
@@ -103,6 +110,21 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
   `seek(0)` si el Animator reiniciaba.
 - `m_LoopTime` con la última clave del sprite en `length`: Godot muestra la primera clave al
   dar la vuelta, como Unity.
+
+- `Time.time` no es `Time.get_ticks_msec()`: este es tiempo real y no se escala ni respeta pausas.
+  Para bloqueos de pulsaciones y esperas de juego suma el delta en un autoload conectado a
+  `process_frame` (llega antes de cualquier `_process`) y úsalo como `Time.time`.
+- `SceneManager.LoadScene` cambia de escena al final del fotograma: porta la llamada con
+  `change_scene_to_file.call_deferred(ruta)` (ver "Escenas y estado global").
+- Pruebas con tiempo simulado: `--fixed-fps N` con N igual a los ticks de física (o divisor) para
+  que el delta sea exacto; con otros valores el ajuste de jitter de la física lo altera.
+
+## Audio al salir
+
+- Un `AudioStreamPlayer` que sale del árbol deja sus reproducciones en pausa en el AudioServer y
+  `playing` pasa a false. Si al cerrar el juego se para solo `if playing`, la reproducción
+  (sobre todo la de un `AudioStreamPolyphonic`) queda sin liberar y Godot avisa de "ObjectDB
+  instances leaked" y "resources still in use". Llama a `stop()` sin mirar `playing`.
 
 ## Render
 

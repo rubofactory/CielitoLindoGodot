@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="1_edrnv"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="2_38gsh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7miyi"]
+size = Vector2(32, 32)
+
+[node name="Saint" type="Sprite2D" unique_id=127475429]
+light_mask = 1024
+z_index = 900
+texture = ExtResource("1_edrnv")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1999690993]
+collision_layer = 1024
+collision_mask = 4294967295
+sync_to_physics = false
+
+[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1607336072]
+shape = SubResource("RectangleShape2D_7miyi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=955699455]
+libraries/ = ExtResource("2_38gsh")
+autoplay = &"SaintStand"

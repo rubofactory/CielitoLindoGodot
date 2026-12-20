@@ -81,8 +81,9 @@ func Stop() -> void:
 	_turno += 1
 	_pendiente = false
 	_jugador_clip.stop()
-	if _jugador_disparos.playing:
-		_jugador_disparos.stop()
+	#sin mirar playing: fuera del árbol (al cerrar el juego) es false pero la reproducción sigue en pausa en el
+	#AudioServer y, sin stop, queda sin liberar al salir
+	_jugador_disparos.stop()
 	_disparos = null
 	_ids_disparos.clear()
 

@@ -5,8 +5,13 @@ Uso:
          [--index guid_index.json] [-o .port/tilemaps/Main.json]
 
 Por cada Tilemap: ruta del GameObject, posición en el mundo (px, Y hacia abajo), tamaño de celda
-(px), sorting layer/orden, capa, tag, si tiene colisión (y si es trigger), y sus celdas ya en
-coordenadas Godot (y_godot = -y_unity - 1) con sprite res://, flips y color.
+(px), sorting layer/orden, capa, tag, si tiene colisión (y si es trigger), si el material es Unlit,
+sus celdas ya en coordenadas Godot (y_godot = -y_unity - 1) con sprite res://, tile de origen, flips
+y color, y el catálogo de tiles ("tiles": ruta -> datos de export_ruletiles.read_tile) que usan sus
+celdas. Los tilemaps salen en el orden de la jerarquía.
+
+--extra-tile Tilemap=Assets/ruta.asset (repetible) añade al catálogo de ese tilemap un tile que no
+está en sus celdas pero que el código coloca (p. ej. un tile público de un script).
 
 Después, en Godot:
   godot --headless --path <proyecto> --script <skill>/scripts/godot/build_tilemaps.gd -- \\
@@ -26,6 +31,7 @@ from unity_yaml import (  # noqa: E402
     parse_unity_file, sprite_res_path, sprite_sheet_names, texture_meta,
 )
 from copy_assets import image_size, pivot_of  # noqa: E402
+from export_ruletiles import read_tile, tile_sprites  # noqa: E402
 
 
 def sprite_info(root, idx, ref, res_prefix):
@@ -48,6 +54,16 @@ def sprite_info(root, idx, ref, res_prefix):
             "ppu": ppu}
 
 
+def material_is_unlit(idx, ref) -> bool:
+    """True si el material no recibe luces 2D de URP: Sprite-Unlit-Default (u otro "Unlit") o el
+    Sprites-Default integrado (fileID 10754), que en el renderer 2D de URP se dibuja sin luz."""
+    if not is_ref(ref):
+        return False
+    if int(ref.get("fileID", 0)) == 10754:
+        return True
+    return "Unlit" in (idx.path(ref.get("guid", "")) or "")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("asset")
@@ -56,7 +72,12 @@ def main():
     ap.add_argument("--ppu", type=float, default=16)
     ap.add_argument("--index")
     ap.add_argument("-o", "--out")
+    ap.add_argument("--extra-tile", action="append", default=[], metavar="TILEMAP=Assets/x.asset")
     args = ap.parse_args()
+    extra_tiles: dict[str, list[str]] = {}
+    for e in args.extra_tile:
+        tm_name, _, rel = e.partition("=")
+        extra_tiles.setdefault(tm_name, []).append(rel)
 
     path = Path(args.asset).resolve()
     root = find_unity_root(path)
@@ -88,8 +109,21 @@ def main():
             cur = (ft.data.get("m_GameObject") or {}).get("fileID") if ft and not ft.stripped else 0
         return out
 
+    def hierarchy_key(go_id):
+        """Orden en la jerarquía: índice en los m_Children del padre, de la raíz hacia abajo."""
+        key = []
+        for g, t in reversed(chain(go_id)):
+            father = (t.data.get("m_Father") or {}).get("fileID") if t else 0
+            ft = model.by_id.get(father) if father else None
+            kids = [(c or {}).get("fileID") for c in (ft.data.get("m_Children") or [])] if ft else []
+            tid = t.file_id if t else 0
+            key.append(kids.index(tid) if tid in kids else len(kids))
+        return key
+
     result = {"source": path.relative_to(root).as_posix(), "ppu": args.ppu, "tilemaps": []}
     sprite_cache: dict[tuple, dict] = {}
+    tile_cache: dict[str, dict | None] = {}
+    ordered = []
     for d in model.docs:
         if d.class_id != 1839735485 or d.stripped:
             continue
@@ -156,9 +190,30 @@ def main():
                 cell_out["color"] = [float(c.get(k, 1)) for k in "rgba"]
             cells.append(cell_out)
 
+        # Catálogo de tiles: los de las celdas y los añadidos con --extra-tile
+        tm_name = str(god.data.get("m_Name")) if god else "?"
+        tile_paths = [idx.path(t["guid"]) for t in tiles_arr if is_ref(t) and t.get("guid")]
+        tile_paths += extra_tiles.get(tm_name, []) + extra_tiles.get(model.go_path(go), [])
+        tiles = {}
+        for rel in dict.fromkeys(p for p in tile_paths if p):
+            if rel not in tile_cache:
+                tile_cache[rel] = read_tile(root, idx, rel, res_prefix, keep_refs=True)
+            t = tile_cache[rel]
+            if not t:
+                continue
+            for res in tile_sprites(t):
+                ref = t["_refs"].get(res)
+                key = (ref.get("guid"), int(ref.get("fileID", 0))) if ref else None
+                if key and key not in sprite_cache:
+                    sprite_cache[key] = sprite_info(root, idx, ref, res_prefix) or {}
+                if key and sprite_cache[key].get("res"):
+                    used_sprites[res] = sprite_cache[key]
+            tiles[rel] = {k: v for k, v in t.items() if k != "_refs"}
+        unlit = any(material_is_unlit(idx, m) for m in (renderer.data.get("m_Materials") or [])) if renderer else False
+
         ppu = args.ppu
-        result["tilemaps"].append({
-            "name": str(god.data.get("m_Name")) if god else "?",
+        ordered.append((hierarchy_key(go), {
+            "name": tm_name,
             "path": model.go_path(go),
             "active": bool(god.data.get("m_IsActive", 1)) if god else True,
             "tag": god.data.get("m_TagString") if god else None,
@@ -173,9 +228,16 @@ def main():
             "sorting_order": renderer.data.get("m_SortingOrder", 0) if renderer else 0,
             "collision": bool(collider),
             "trigger": trigger,
+            "unlit": unlit,
             "sprites": used_sprites,
+            "tiles": tiles,
             "cells": cells,
-        })
+        }))
+    ordered.sort(key=lambda e: e[0])
+    result["tilemaps"] = [t for _k, t in ordered]
+    for name in extra_tiles:
+        if not any(name in (t["name"], t["path"]) for t in result["tilemaps"]):
+            print(f"AVISO --extra-tile: no hay ningún tilemap {name}", file=sys.stderr)
 
     out = Path(args.out) if args.out else godot / ".port" / "tilemaps" / (path.stem + ".json")
     if not out.is_absolute():

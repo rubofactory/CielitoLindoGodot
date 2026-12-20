@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="1_rk3t3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xg1fy"]
+font = ExtResource("1_rk3t3")
+font_size = 40
+
+[node name="LevelNumberSelect" type="Node2D" unique_id=157888220]
+z_index = 900
+scale = Vector2(0.5449, 0.5449)
+
+[node name="TextMesh" type="Node2D" parent="." unique_id=654300592]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="TextMesh" unique_id=1895779274]
+light_mask = 0
+offset_left = -240.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 40.0
+text = "123"
+label_settings = SubResource("LabelSettings_xg1fy")
+horizontal_alignment = 1
+vertical_alignment = 1

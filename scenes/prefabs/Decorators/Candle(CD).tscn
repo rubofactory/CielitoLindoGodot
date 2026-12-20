@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Decorators/Candles/candle1.png" id="1_d3k3u"]
+[ext_resource type="Texture2D" path="res://assets/Generated/Lights/candle_point.png" id="2_tably"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Candle_lib.tres" id="3_qx7rb"]
+
+[node name="Candle(CD)" type="Node2D" unique_id=1723469131]
+
+[node name="CandleSprite" type="Sprite2D" parent="." unique_id=1656885852]
+light_mask = 4
+z_index = 100
+texture = ExtResource("1_d3k3u")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=877876946]
+position = Vector2(0, -8)
+color = Color(0.8774, 0.7699, 0.0869, 1)
+energy = 1.2
+range_item_cull_mask = 2
+texture = ExtResource("2_tably")
+texture_scale = 2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1751395656]
+libraries/ = ExtResource("3_qx7rb")
+autoplay = &"CandleGroup"

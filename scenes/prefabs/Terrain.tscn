@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Terrain/tierra0001.png" id="1_cdsgw"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Terrain_lib.tres" id="2_d2v5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbwwb"]
+size = Vector2(32, 32)
+
+[node name="Terrain" type="Sprite2D" unique_id=1680280936]
+light_mask = 32
+z_index = 400
+texture = ExtResource("1_cdsgw")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=793979297]
+collision_layer = 4096
+collision_mask = 4294967295
+
+[node name="BoxCollider2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1907112404]
+shape = SubResource("RectangleShape2D_nbwwb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=344275291]
+libraries/ = ExtResource("2_d2v5r")
+autoplay = &"Terrain"

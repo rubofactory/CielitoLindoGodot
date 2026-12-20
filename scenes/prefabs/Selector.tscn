@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/selector.png" id="1_yn0cr"]
+
+[node name="Selector" type="Sprite2D" unique_id=251806518]
+light_mask = 0
+z_index = 900
+texture = ExtResource("1_yn0cr")
+centered = false
+offset = Vector2(-40, -40)

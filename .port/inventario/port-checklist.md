@@ -14,23 +14,23 @@
 - [ ] `Scenes/Intro30.unity`
 - [ ] `Scenes/Language.unity`
 - [ ] `Scenes/Logo.unity`
-- [ ] `Scenes/Main.unity`
+- [ ] `Scenes/Main.unity` — parcial: estructura, tilemaps, cámara, luces, lienzos y telón; sin la jugabilidad de jugador y elementos ni el editor de niveles (main-escena-y-niveles)
 - [ ] `Scenes/Options.unity`
 - [ ] `Scenes/Testing.unity`
 - [ ] `Scenes/Title.unity`
 
 ## Prefabs
 
-- [ ] `Prefabs/Daemon.prefab`
-- [ ] `Prefabs/Decorators/Candle(CD).prefab`
-- [ ] `Prefabs/Decorators/HailMark(M1).prefab`
-- [ ] `Prefabs/Decorators/pileOfBonesBig(POBB).prefab`
-- [ ] `Prefabs/Decorators/pileOfBonesLeft(POBL).prefab`
-- [ ] `Prefabs/Decorators/pileOfBonesRight(POBR).prefab`
-- [ ] `Prefabs/Decorators/pileOfBonesSmall(POBS).prefab`
-- [ ] `Prefabs/Decorators/spiderwebLeft(SPWL).prefab`
-- [ ] `Prefabs/Decorators/spiderwebRight(SPWR).prefab`
-- [ ] `Prefabs/Door.prefab`
+- [ ] `Prefabs/Daemon.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/Candle(CD).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/HailMark(M1).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/pileOfBonesBig(POBB).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/pileOfBonesLeft(POBL).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/pileOfBonesRight(POBR).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/pileOfBonesSmall(POBS).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/spiderwebLeft(SPWL).prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Decorators/spiderwebRight(SPWR).prefab` — (main-escena-y-niveles)
+- [ ] `Prefabs/Door.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
 - [ ] `Prefabs/FondoCalaveras.prefab`
 - [ ] `Prefabs/FX/LuzAscensoCelestial.prefab`
 - [ ] `Prefabs/FX/LuzAscensoCono.prefab`
@@ -38,7 +38,7 @@
 - [ ] `Prefabs/FX/SalpiconLava2.prefab`
 - [ ] `Prefabs/FX/TerrainExplosion.prefab`
 - [ ] `Prefabs/FX/TerrainExplosion2.prefab`
-- [ ] `Prefabs/Gargoyle.prefab`
+- [ ] `Prefabs/Gargoyle.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
 - [ ] `Prefabs/GodGoku.prefab`
 - [ ] `Prefabs/Ladder.prefab`
 - [ ] `Prefabs/LevelEditor/CoPlayerBrush.prefab`
@@ -53,25 +53,25 @@
 - [ ] `Prefabs/LevelEditor/SaintBrush.prefab`
 - [ ] `Prefabs/LevelEditor/SelectorEditor.prefab`
 - [ ] `Prefabs/LevelEditor/TerrainBrush.prefab`
-- [ ] `Prefabs/LevelNumberSelect.prefab`
+- [x] `Prefabs/LevelNumberSelect.prefab` — (main-escena-y-niveles)
 - [ ] `Prefabs/LuzCelestial.prefab`
 - [ ] `Prefabs/LuzSalpiconLava.prefab`
-- [ ] `Prefabs/Player.prefab`
-- [ ] `Prefabs/Rock.prefab`
-- [ ] `Prefabs/Saint.prefab`
+- [ ] `Prefabs/Player.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [ ] `Prefabs/Rock.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [ ] `Prefabs/Saint.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
 - [ ] `Prefabs/scythe.prefab`
-- [ ] `Prefabs/Selector.prefab`
-- [ ] `Prefabs/Terrain.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina1_liteA_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina1_liteB_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina2_liteA_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina2_liteB_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina3_liteA_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina3_liteB_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina4_liteA_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina4_liteB_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina5_liteA_Unlit.prefab`
-- [ ] `Prefabs/Transitions/cortina_catrina5_liteB_Unlit.prefab`
+- [x] `Prefabs/Selector.prefab` — (main-escena-y-niveles)
+- [ ] `Prefabs/Terrain.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina1_liteA_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina1_liteB_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina2_liteA_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina2_liteB_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina3_liteA_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina3_liteB_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina4_liteA_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina4_liteB_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina5_liteA_Unlit.prefab` — (main-escena-y-niveles)
+- [x] `Prefabs/Transitions/cortina_catrina5_liteB_Unlit.prefab` — (main-escena-y-niveles)
 - [ ] `Tilemaps/Palettes/Background.prefab`
 - [ ] `Tilemaps/Palettes/Editor.prefab`
 - [ ] `Tilemaps/Palettes/Ladders.prefab`
@@ -86,7 +86,7 @@
 
 ## Scripts (de mayor a menor)
 
-- [ ] `Scripts/LevelManager.cs` (1833 líneas) — parcial: `enum LevelRanking` y `LevelResolution` (base-proyecto); `cargaNivelDesdeCsv` sin el guardado final ni `actualizaTextoDemons`, `levelDTO`, `demonsAlive`, `lineasNivelesPC` (formato-niveles)
+- [ ] `Scripts/LevelManager.cs` (1833 líneas) — parcial: carga y dibujo de niveles, navegación, selector, transiciones con telón, salida al título y visibilidad de la UI del arcade; falta el modo arcade (temporizador y truenos), GodGoku y `evaluaEstado` (formato-niveles, main-escena-y-niveles)
 - [ ] `Scripts/PlayerMovementCR.cs` (1276 líneas)
 - [ ] `Scripts/LevelEditorManager.cs` (675 líneas) — parcial: `Brush`, `levelElements`, `generateLevelCSVString`, `MakeTextFile`, `SaveCurrentUserLevel` y la parte de datos de `CargaCeldasDesdeCsv` (`LeeCeldasDesdeCsv`, `LeeLineas`) (formato-niveles)
 - [ ] `Scripts/RockMovement.cs` (604 líneas)
@@ -94,7 +94,7 @@
 - [x] `Scripts/AudioManager.cs` (540 líneas)
 - [ ] `Scripts/Editor/BuildWindows.cs` (529 líneas) (editor: normalmente no se porta)
 - [ ] `Addons/Tilemap/Brushes/GameObject Brush/Scripts/Editor/GameObjectBrush.cs` (491 líneas) (editor: normalmente no se porta)
-- [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/RuleTile.cs` (397 líneas)
+- [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/RuleTile.cs` (397 líneas) — parcial: las reglas de vecinos que usan los tiles del juego, en `scripts/RuleTile.gd` (main-escena-y-niveles)
 - [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/Editor/RuleTileEditor.cs` (365 líneas) (editor: normalmente no se porta)
 - [ ] `Addons/Tilemap/GridInformation/Scripts/GridInformation.cs` (357 líneas)
 - [ ] `Addons/Tilemap/Tiles/Rule Override Tile/Scripts/Editor/RuleOverrideTileEditor.cs` (351 líneas) (editor: normalmente no se porta)
@@ -105,11 +105,11 @@
 - [ ] `Scripts/GargoyleBehaviour.cs` (254 líneas)
 - [ ] `Scripts/DemonBehaviour.cs` (245 líneas)
 - [ ] `Scripts/EditorButton.cs` (243 líneas)
-- [ ] `Scripts/CurtainsManager.cs` (222 líneas)
+- [x] `Scripts/CurtainsManager.cs` (222 líneas) — (main-escena-y-niveles)
 - [ ] `Addons/Tilemap/Tiles/Terrain Tile/Scripts/TerrainTile.cs` (221 líneas)
-- [ ] `Scripts/GameInputManager.cs` (212 líneas) — parcial: solo `enum PlayerControlID` (base-proyecto)
+- [x] `Scripts/GameInputManager.cs` (212 líneas) — sin la entrada táctil, que no se porta (main-escena-y-niveles)
 - [ ] `Addons/Tilemap/Brushes/Line Brush/Scripts/Editor/LineBrush.cs` (211 líneas) (editor: normalmente no se porta)
-- [ ] `Scripts/UIManager.cs` (211 líneas)
+- [x] `Scripts/UIManager.cs` (211 líneas) — (main-escena-y-niveles)
 - [ ] `Scripts/Thumbstick.cs` (209 líneas)
 - [ ] `Addons/Tilemap/Brushes/Group Brush/Scripts/Editor/GroupBrush.cs` (183 líneas) (editor: normalmente no se porta)
 - [ ] `Addons/Tilemap/Tiles/Hexagonal Rule Tile/HexagonalRuleTile.cs` (154 líneas)
@@ -132,7 +132,7 @@
 - [ ] `Scripts/CelestialController.cs` (85 líneas)
 - [ ] `Scripts/BorrarProgresoListener.cs` (84 líneas)
 - [ ] `Addons/Tilemap/Brushes/Coordinate Brush/Scripts/Editor/CoordinateBrush.cs` (81 líneas) (editor: normalmente no se porta)
-- [ ] `Scripts/FPS.cs` (81 líneas)
+- [x] `Scripts/FPS.cs` (81 líneas) — (main-escena-y-niveles)
 - [ ] `Addons/Tilemap/Tiles/Weighted Random Tile/WeightedRandomTile.cs` (79 líneas)
 - [ ] `Addons/Tilemap/Brushes/Tint Brush/Scripts/Editor/TintBrush.cs` (75 líneas) (editor: normalmente no se porta)
 - [ ] `Scripts/ResolutionSettings.cs` (73 líneas)
@@ -142,10 +142,10 @@
 - [ ] `Scripts/StoryTextI18n.cs` (64 líneas)
 - [ ] `Scripts/LogoMaskFade.cs` (63 líneas)
 - [x] `Scripts/CursorVisibility.cs` (60 líneas)
-- [ ] `Scripts/EscapeGotoTitle.cs` (57 líneas)
+- [x] `Scripts/EscapeGotoTitle.cs` (57 líneas) — (main-escena-y-niveles)
 - [ ] `Scripts/ResolutionMenuItemText.cs` (54 líneas)
 - [ ] `Scripts/LevelNumber.cs` (53 líneas)
-- [x] `Scripts/DTOs/LevelDTO.cs` (50 líneas) — sin las listas de instancias, que llegan con la jugabilidad
+- [x] `Scripts/DTOs/LevelDTO.cs` (50 líneas) — con las listas de instancias (main-escena-y-niveles)
 - [ ] `Scripts/Editor/LevelManagerEditor.cs` (46 líneas) (editor: normalmente no se porta)
 - [x] `Scripts/FPSLimitter.cs` (46 líneas)
 - [ ] `Scripts/EscapeGotoScene.cs` (44 líneas)
@@ -158,8 +158,8 @@
 - [ ] `Scripts/DisableInLiteVersion.cs` (27 líneas)
 - [ ] `Scripts/MenuItemI18n.cs` (26 líneas)
 - [ ] `Scripts/PlayAudioForScene.cs` (26 líneas)
-- [ ] `Scripts/UITextI18n.cs` (26 líneas)
-- [ ] `Scripts/ColorController.cs` (25 líneas)
+- [x] `Scripts/UITextI18n.cs` (26 líneas) — (main-escena-y-niveles)
+- [x] `Scripts/ColorController.cs` (25 líneas) — (main-escena-y-niveles)
 - [ ] `Scripts/I18n/I18nTextTranslator.cs` (24 líneas)
 - [ ] `Scripts/ApplicationQUIT.cs` (23 líneas)
 - [ ] `Scripts/DebugMode.cs` (23 líneas)

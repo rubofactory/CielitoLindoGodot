@@ -99,6 +99,19 @@ func _ready() -> void:
 	doorSource = _crearFuente("doorSource", doorGroup)
 
 
+## El AudioManager (autoload) solo sale del árbol al cerrar el juego. Si en ese momento algo suena, Godot avisa
+## de recursos sin liberar: el servidor de audio suelta las reproducciones paradas en su hilo, un poco después.
+## Se paran todas las fuentes y se le da ese momento: con 50 ms aún fallaba 1 de cada 10 salidas, con 200 ms ninguna
+## de 30 (no es del original: Unity no tiene este aviso)
+func _exit_tree() -> void:
+	if instance != self:
+		return
+	for n in get_children():
+		if n is AudioSource:
+			n.Stop()
+	OS.delay_msec(200)
+
+
 func _crearFuente(nombre: String, bus: StringName) -> AudioSource:
 	var fuente := AudioSource.new()
 	fuente.name = nombre

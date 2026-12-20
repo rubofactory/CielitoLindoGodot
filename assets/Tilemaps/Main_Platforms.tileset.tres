@@ -1,0 +1,244 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008.png" id="1_k7yna"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png" id="2_ep5sc"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png" id="3_bs08e"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png" id="4_pv1un"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png" id="5_qhyoq"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png" id="6_ffggj"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png" id="7_v6aqq"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png" id="8_m5nku"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png" id="9_ukk1p"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png" id="10_54yiw"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png" id="11_6yupc"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png" id="12_kcx5j"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png" id="13_b63ws"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png" id="14_o2rbj"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png" id="15_8h0fo"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png" id="16_4fxwb"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_quhoq"]
+texture = ExtResource("1_k7yna")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_53q3c"]
+texture = ExtResource("2_ep5sc")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_juk83"]
+texture = ExtResource("3_bs08e")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0p6l0"]
+texture = ExtResource("4_pv1un")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ds5r2"]
+texture = ExtResource("5_qhyoq")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bw28q"]
+texture = ExtResource("6_ffggj")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ad1e"]
+texture = ExtResource("7_v6aqq")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h75df"]
+texture = ExtResource("8_m5nku")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bqtav"]
+texture = ExtResource("9_ukk1p")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvm7w"]
+texture = ExtResource("10_54yiw")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m3inh"]
+texture = ExtResource("11_6yupc")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_upiuc"]
+texture = ExtResource("12_kcx5j")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_31j8l"]
+texture = ExtResource("13_b63ws")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gq2pc"]
+texture = ExtResource("14_o2rbj")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_df11v"]
+texture = ExtResource("15_8h0fo")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q50pt"]
+texture = ExtResource("16_4fxwb")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = "PlatformsRuleTileGrey"
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 256
+physics_layer_0/collision_mask = 0
+custom_data_layer_0/name = "unity_tile"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_quhoq")
+sources/1 = SubResource("TileSetAtlasSource_53q3c")
+sources/2 = SubResource("TileSetAtlasSource_bqtav")
+sources/3 = SubResource("TileSetAtlasSource_kvm7w")
+sources/4 = SubResource("TileSetAtlasSource_m3inh")
+sources/5 = SubResource("TileSetAtlasSource_upiuc")
+sources/6 = SubResource("TileSetAtlasSource_31j8l")
+sources/7 = SubResource("TileSetAtlasSource_gq2pc")
+sources/8 = SubResource("TileSetAtlasSource_df11v")
+sources/9 = SubResource("TileSetAtlasSource_q50pt")
+sources/10 = SubResource("TileSetAtlasSource_juk83")
+sources/11 = SubResource("TileSetAtlasSource_0p6l0")
+sources/12 = SubResource("TileSetAtlasSource_ds5r2")
+sources/13 = SubResource("TileSetAtlasSource_bw28q")
+sources/14 = SubResource("TileSetAtlasSource_0ad1e")
+sources/15 = SubResource("TileSetAtlasSource_h75df")
+metadata/unity_tiles = {
+"PlatformsRuleTileGrey": {
+"default": 0,
+"kind": "RuleTile",
+"path": "Assets/Tilemaps/Tiles/Platforms/PlatformsRuleTileGrey.asset",
+"rules": [{
+"neighbors": [0.0, 2.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0],
+"source": 3
+}, {
+"neighbors": [0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 1.0, 0.0],
+"source": 5
+}, {
+"neighbors": [0.0, 1.0, 0.0, 1.0, 2.0, 0.0, 1.0, 0.0],
+"source": 10
+}, {
+"neighbors": [0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0],
+"source": 15
+}, {
+"neighbors": [0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 2.0, 0.0],
+"source": 2
+}, {
+"neighbors": [0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 1.0, 0.0],
+"source": 1
+}, {
+"neighbors": [0.0, 2.0, 0.0, 2.0, 1.0, 0.0, 1.0, 0.0],
+"source": 4
+}, {
+"neighbors": [0.0, 2.0, 0.0, 1.0, 2.0, 0.0, 1.0, 0.0],
+"source": 6
+}, {
+"neighbors": [0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 2.0, 0.0],
+"source": 13
+}, {
+"neighbors": [0.0, 1.0, 0.0, 1.0, 2.0, 0.0, 2.0, 0.0],
+"source": 14
+}, {
+"neighbors": [0.0, 2.0, 0.0, 2.0, 1.0, 0.0, 2.0, 0.0],
+"source": 7
+}, {
+"neighbors": [0.0, 2.0, 0.0, 1.0, 2.0, 0.0, 2.0, 0.0],
+"source": 8
+}, {
+"neighbors": [0.0, 1.0, 0.0, 2.0, 2.0, 0.0, 2.0, 0.0],
+"source": 11
+}, {
+"neighbors": [0.0, 2.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0],
+"source": 9
+}, {
+"neighbors": [0.0, 1.0, 0.0, 2.0, 2.0, 0.0, 1.0, 0.0],
+"source": 12
+}],
+"sources": {
+"res://assets/Sprites/Fondos/FondoGris/fondo0008.png": 0,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png": 1,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png": 2,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png": 3,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png": 4,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png": 5,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png": 6,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png": 7,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png": 8,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png": 9,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png": 10,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png": 11,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png": 12,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png": 13,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png": 14,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png": 15
+}
+}
+}
+metadata/tile_by_source = {
+0: "PlatformsRuleTileGrey",
+1: "PlatformsRuleTileGrey",
+2: "PlatformsRuleTileGrey",
+3: "PlatformsRuleTileGrey",
+4: "PlatformsRuleTileGrey",
+5: "PlatformsRuleTileGrey",
+6: "PlatformsRuleTileGrey",
+7: "PlatformsRuleTileGrey",
+8: "PlatformsRuleTileGrey",
+9: "PlatformsRuleTileGrey",
+10: "PlatformsRuleTileGrey",
+11: "PlatformsRuleTileGrey",
+12: "PlatformsRuleTileGrey",
+13: "PlatformsRuleTileGrey",
+14: "PlatformsRuleTileGrey",
+15: "PlatformsRuleTileGrey"
+}
+metadata/sprite_sources = {
+"res://assets/Sprites/Fondos/FondoGris/fondo0008.png": 0,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png": 1,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png": 2,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png": 3,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png": 4,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png": 5,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png": 6,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png": 7,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png": 8,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png": 9,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png": 10,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png": 11,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png": 12,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png": 13,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png": 14,
+"res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png": 15
+}
