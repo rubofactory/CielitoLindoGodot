@@ -86,9 +86,9 @@
 
 ## Scripts (de mayor a menor)
 
-- [ ] `Scripts/LevelManager.cs` (1833 líneas) — parcial: solo `enum LevelRanking` y `LevelResolution` (base-proyecto)
+- [ ] `Scripts/LevelManager.cs` (1833 líneas) — parcial: `enum LevelRanking` y `LevelResolution` (base-proyecto); `cargaNivelDesdeCsv` sin el guardado final ni `actualizaTextoDemons`, `levelDTO`, `demonsAlive`, `lineasNivelesPC` (formato-niveles)
 - [ ] `Scripts/PlayerMovementCR.cs` (1276 líneas)
-- [ ] `Scripts/LevelEditorManager.cs` (675 líneas)
+- [ ] `Scripts/LevelEditorManager.cs` (675 líneas) — parcial: `Brush`, `levelElements`, `generateLevelCSVString`, `MakeTextFile`, `SaveCurrentUserLevel` y la parte de datos de `CargaCeldasDesdeCsv` (`LeeCeldasDesdeCsv`, `LeeLineas`) (formato-niveles)
 - [ ] `Scripts/RockMovement.cs` (604 líneas)
 - [ ] `Scripts/MenuItemRoll.cs` (586 líneas)
 - [x] `Scripts/AudioManager.cs` (540 líneas)
@@ -128,7 +128,7 @@
 - [ ] `Addons/Tilemap/Tiles/Animated Tile/Scripts/AnimatedTile.cs` (98 líneas)
 - [ ] `Addons/Tilemap/Brushes/Prefab Brush/Scripts/Editor/PrefabBrush.cs` (94 líneas) (editor: normalmente no se porta)
 - [ ] `Scripts/HistoryModeInput.cs` (89 líneas)
-- [ ] `Scripts/EditorTileMap.cs` (87 líneas)
+- [ ] `Scripts/EditorTileMap.cs` (87 líneas) — parcial: `EditorElement` y `EditorElementType` en `scripts/EditorElement.gd` (formato-niveles)
 - [ ] `Scripts/CelestialController.cs` (85 líneas)
 - [ ] `Scripts/BorrarProgresoListener.cs` (84 líneas)
 - [ ] `Addons/Tilemap/Brushes/Coordinate Brush/Scripts/Editor/CoordinateBrush.cs` (81 líneas) (editor: normalmente no se porta)
@@ -145,7 +145,7 @@
 - [ ] `Scripts/EscapeGotoTitle.cs` (57 líneas)
 - [ ] `Scripts/ResolutionMenuItemText.cs` (54 líneas)
 - [ ] `Scripts/LevelNumber.cs` (53 líneas)
-- [ ] `Scripts/DTOs/LevelDTO.cs` (50 líneas)
+- [x] `Scripts/DTOs/LevelDTO.cs` (50 líneas) — sin las listas de instancias, que llegan con la jugabilidad
 - [ ] `Scripts/Editor/LevelManagerEditor.cs` (46 líneas) (editor: normalmente no se porta)
 - [x] `Scripts/FPSLimitter.cs` (46 líneas)
 - [ ] `Scripts/EscapeGotoScene.cs` (44 líneas)
@@ -172,4 +172,4 @@
 - [ ] `Addons/Tilemap/Tiles/Rule Tile/Scripts/Editor/CustomRuleTileMenu.cs` (19 líneas) (editor: normalmente no se porta)
 - [ ] `Scripts/Editor/PersistenceManagerEditor.cs` (18 líneas) (editor: normalmente no se porta)
 - [ ] `Addons/Tilemap/Tiles/Isometric Rule Tile/IsometricRuleTile.cs` (17 líneas)
-- [ ] `Scripts/DTOs/LevelElementDTO.cs` (16 líneas)
+- [x] `Scripts/DTOs/LevelElementDTO.cs` (16 líneas)

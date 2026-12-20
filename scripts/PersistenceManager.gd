@@ -16,6 +16,8 @@ const ArchivoJson: String = "levelsStatusPC.json"
 ## Esta clase es un singleton y el resto de scripts acceden a su funcionalidad por instance.
 static var instance: PersistenceManager
 
+## carpeta de datos del port (Application.persistentDataPath): progreso y niveles de usuario U{n}.csv
+var carpetaDatos: String
 ## rutas completas, calculadas en _init (Awake)
 var rutaJson: String
 var rutaJsonTemporal: String
@@ -45,6 +47,7 @@ static func CarpetaDeUnity() -> String:
 
 ## Fija las carpetas de trabajo (las pruebas usan carpetas propias).
 func ConfigurarCarpetas(carpeta: String, carpetaDeUnity: String) -> void:
+	carpetaDatos = carpeta
 	rutaJson = carpeta.path_join(ArchivoJson)
 	rutaJsonTemporal = rutaJson + ".tmp"
 	carpetaUnity = carpetaDeUnity
@@ -58,20 +61,24 @@ func GuardarProgresoDeNiveles(levelStatusArray: Array, lastLevelLoaded: int) -> 
 	_escribirAtomico(datos.a_json().to_utf8_buffer())
 
 
-func _escribirAtomico(contenido: PackedByteArray) -> bool:
-	var f := FileAccess.open(rutaJsonTemporal, FileAccess.WRITE)
+## Escribe contenido en ruta (por defecto, el progreso) a través de ruta + ".tmp".
+func _escribirAtomico(contenido: PackedByteArray, ruta: String = "") -> bool:
+	if ruta == "":
+		ruta = rutaJson
+	var rutaTemporal := ruta + ".tmp"
+	var f := FileAccess.open(rutaTemporal, FileAccess.WRITE)
 	if f == null:
-		push_warning("PersistenceManager: no se pudo guardar el progreso. %s" % error_string(FileAccess.get_open_error()))
+		push_warning("PersistenceManager: no se pudo guardar %s. %s" % [ruta.get_file(), error_string(FileAccess.get_open_error())])
 		return false
 	f.store_buffer(contenido)
 	f.close()
 
-	var final := ProjectSettings.globalize_path(rutaJson)
-	var temporal := ProjectSettings.globalize_path(rutaJsonTemporal)
-	if not FileAccess.file_exists(rutaJson):
+	var final := ProjectSettings.globalize_path(ruta)
+	var temporal := ProjectSettings.globalize_path(rutaTemporal)
+	if not FileAccess.file_exists(ruta):
 		var err := DirAccess.rename_absolute(temporal, final)
 		if err != OK:
-			push_warning("PersistenceManager: no se pudo guardar el progreso. %s" % error_string(err))
+			push_warning("PersistenceManager: no se pudo guardar %s. %s" % [ruta.get_file(), error_string(err)])
 			return false
 		return true
 
@@ -82,7 +89,7 @@ func _escribirAtomico(contenido: PackedByteArray) -> bool:
 		DirAccess.remove_absolute(final)
 		var err := DirAccess.rename_absolute(temporal, final)
 		if err != OK:
-			push_warning("PersistenceManager: no se pudo guardar el progreso. %s" % error_string(err))
+			push_warning("PersistenceManager: no se pudo guardar %s. %s" % [ruta.get_file(), error_string(err)])
 			return false
 	return true
 
@@ -167,6 +174,35 @@ func numeroDeNivelesCompletados() -> int:
 		if levelStatusArray[i] != null and levelStatusArray[i].levelState == LevelManager.LevelResolution.Resolved:
 			numeroNivelesCompletados += 1
 	return numeroNivelesCompletados
+
+
+## Ruta del nivel de usuario U{n}.csv en la carpeta de datos del port (design formato-niveles D5).
+## Si el port no lo tiene y la carpeta de la versión Unity sí, antes lo copia (sin modificar el original),
+## también si está vacío: en Unity un U{n}.csv vacío existe y se abre como nivel vacío sin error.
+## El guardado no la necesita para importar: usa la ruta y sobrescribe.
+func RutaNivelDeUsuario(n: int) -> String:
+	var ruta := carpetaDatos.path_join("U%d.csv" % n)
+	if not FileAccess.file_exists(ruta):
+		ImportarNivelDeUsuarioDeUnity(n)
+	return ruta
+
+
+## Si existe el U{n}.csv de la versión Unity, lo copia a la carpeta del port. Devuelve true si se ha importado.
+func ImportarNivelDeUsuarioDeUnity(n: int) -> bool:
+	if carpetaUnity == "":
+		return false
+	var nombre := "U%d.csv" % n
+	var origen := carpetaUnity.path_join(nombre)
+	if not FileAccess.file_exists(origen):
+		return false
+	var bytes := FileAccess.get_file_as_bytes(origen)
+	if bytes.is_empty() and FileAccess.get_open_error() != OK:
+		push_warning("PersistenceManager: no se pudo leer el nivel de usuario de la versión Unity en %s" % origen)
+		return false
+	if _escribirAtomico(bytes, carpetaDatos.path_join(nombre)):
+		print("PersistenceManager: nivel de usuario importado de la versión Unity (%s)" % origen)
+		return true
+	return false
 
 
 ## Último nivel cargado según el fichero de progreso.
