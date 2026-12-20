@@ -59,7 +59,7 @@ Notas: `<U>` = `D:\Dev\Unity\Unity Projects\CielitoLindo27PC` (solo lectura), `<
 
 ## 9. Integración
 
-- [ ] 9.1 Registrar los autoloads en este orden: `GameManagerSingleton`, `PersistenceManagerSingleton`, `AudioManagerSingleton`, `UnityInput`, `FPSLimitter`, `CursorVisibility`; verificar que el proyecto arranca sin errores (`<GD> --headless --path <G> --quit-after 120` sin errores en la salida) y que el MCP de Godot ejecuta el proyecto y devuelve su salida
+- [x] 9.1 Registrar los autoloads en este orden: `GameManagerSingleton`, `PersistenceManagerSingleton`, `AudioManagerSingleton`, `UnityInput`, `FPSLimitter`, `CursorVisibility`; verificar que el proyecto arranca sin errores (`<GD> --headless --path <G> --quit-after 120` sin errores en la salida) y que el MCP de Godot ejecuta el proyecto y devuelve su salida
 - [x] 9.2 Ejecutar todos los `tests/*.gd` en headless y verificar código de salida 0 en todos
 - [x] 9.3 Marcar en `.port/inventario/port-checklist.md` los scripts portados (`GameManager`, `PersistenceManager`, `AudioManager`, `I18n`, `FPSLimitter`, `CursorVisibility`) y hacer commit
 
