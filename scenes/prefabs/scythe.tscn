@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Dead/Scythe/scythe.png" id="1_4fmym"]
+
+[node name="scythe" type="Sprite2D" unique_id=1665177695]
+light_mask = 1024
+z_index = 900
+rotation = 2.668261
+texture = ExtResource("1_4fmym")
+centered = false
+offset = Vector2(-11, -24)

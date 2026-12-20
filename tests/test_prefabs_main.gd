@@ -6,6 +6,7 @@ extends SceneTree
 
 const D := "res://scenes/prefabs/"
 # Índices de sorting layer del original: Background 0, Platforms 1, Doors 3, Terrain 4, Demons 7, Player 8, Default 9
+# (la guadaña, scythe, es de movimiento-jugador)
 var _fallos := 0
 
 
@@ -24,6 +25,7 @@ func _correr() -> void:
 		["Gargoyle", "Sprites/Daemons/Gargoyle/gargola003.png", 900, 1 << 10, 10, "AnimatableBody2D", Vector2(2, 2), Vector2.ZERO, "GargoyleStand"],
 		["Player", "Sprites/Dead/dead0004.png", 800, 1 << 9, 13, "AnimatableBody2D", Vector2(2, 2), Vector2(0, 1), "Stand"],
 		["Selector", "Sprites/selector.png", 900, 0, -1, "", Vector2.ZERO, Vector2.ZERO, ""],
+		["scythe", "Sprites/Dead/Scythe/scythe.png", 900, 1 << 10, -1, "", Vector2.ZERO, Vector2.ZERO, ""],
 	]
 	for c in casos:
 		_probarSprite(c)
@@ -75,7 +77,27 @@ func _correr() -> void:
 	p.free()
 	var dr: Node = _instancia("Door")
 	_comprobar(dr.is_in_group("Door"), "puerta: tag Door")
+	_comprobar(dr is DoorBehaviour, "puerta: DoorBehaviour")
 	dr.free()
+
+	# Jugador: PlayerMovementCR con los valores del volcado de Player.prefab (movimiento-jugador 1.2)
+	var pm: Node = _instancia("Player")
+	_comprobar(pm is PlayerMovementCR, "jugador: PlayerMovementCR")
+	if pm is PlayerMovementCR:
+		_igual(pm.rocksLayer, 2048, "jugador: rocksLayer")
+		_igual(pm.terrainLayer, 4096, "jugador: terrainLayer")
+		_igual(pm.demonsLayer, 1024, "jugador: demonsLayer")
+		_igual(pm.playerLayer, 8192, "jugador: playerLayer")
+		_igual(pm.playerControlID, GameInputManager.PlayerControlID.MainPlayer, "jugador: playerControlID")
+		_igual(pm.scythePrefab.resource_path, D + "scythe.tscn", "jugador: scythePrefab")
+	pm.free()
+
+	# Guadaña (scythe.prefab): sin collider ni Animator, pivote del sprite y rot_z -152,88 (horario en Godot)
+	var gu: Sprite2D = _instancia("scythe")
+	_comprobar(is_equal_approx(gu.rotation_degrees, 152.8801), "guadaña: rotación del prefab (%s)" % gu.rotation_degrees)
+	_igual(gu.offset, Vector2(-11, -24), "guadaña: pivote (0,5; 0,4) de un sprite de 22 x 40 px")
+	_igual(gu.scale, Vector2.ONE, "guadaña: escala")
+	gu.free()
 
 	# Número del selector: TextMesh tamaño 40, escala 0,5449, centrado
 	var num: Node2D = _instancia("LevelNumberSelect")

@@ -764,8 +764,7 @@ static func colocaPersonaje(personaje: Variant, tag: String, col: int, row: int)
 			return null
 		personaje = encontrado
 	personaje.global_position = celdaAMundo(col, row, 0)
-	if personaje.has_method("ReiniciaMovimiento"): #PlayerMovementCR llega con movimiento-jugador
-		personaje.call("ReiniciaMovimiento")
+	(personaje as PlayerMovementCR).ReiniciaMovimiento()
 	return personaje
 
 

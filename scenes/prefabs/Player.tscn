@@ -1,32 +1,36 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Sprites/Dead/dead0004.png" id="1_8anb8"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/Player_lib.tres" id="2_dnu5j"]
-[ext_resource type="Script" path="res://scripts/ColorController.gd" id="3_2ad00"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Dead/dead0004.png" id="1_2ad00"]
+[ext_resource type="Script" path="res://scripts/PlayerMovementCR.gd" id="2_xd804"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/scythe.tscn" id="3_aiawt"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Player_lib.tres" id="4_yk21n"]
+[ext_resource type="Script" path="res://scripts/ColorController.gd" id="5_dhcaw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xd804"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8bo3"]
 size = Vector2(32, 32)
 
-[node name="Player" type="Sprite2D" unique_id=1364180186]
+[node name="Player" type="Sprite2D" unique_id=367810393]
 light_mask = 512
 z_index = 800
-texture = ExtResource("1_8anb8")
+texture = ExtResource("1_2ad00")
 centered = false
 offset = Vector2(-16, -44)
+script = ExtResource("2_xd804")
+scythePrefab = ExtResource("3_aiawt")
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1610086801]
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1632909371]
 collision_layer = 8192
 collision_mask = 4294967295
 sync_to_physics = false
 
-[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1079530518]
+[node name="BoxCollider2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=646007419]
 position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_xd804")
+shape = SubResource("RectangleShape2D_u8bo3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1344848129]
-libraries/ = ExtResource("2_dnu5j")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1883095198]
+libraries/ = ExtResource("4_yk21n")
 autoplay = &"Stand"
 
-[node name="ColorController" type="Node" parent="." unique_id=754991250]
-script = ExtResource("3_2ad00")
+[node name="ColorController" type="Node" parent="." unique_id=1693079264]
+script = ExtResource("5_dhcaw")
 enabled = false

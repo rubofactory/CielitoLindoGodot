@@ -60,7 +60,7 @@ PPU = píxeles por unidad del mundo. Ver `asset-conversion.md` para el detalle.
 | Unity | Godot |
 |---|---|
 | `StartCoroutine(F())` + `IEnumerator F()` | `F()` declarada como función con `await`; llámala sin `await` para que corra "en paralelo" |
-| `yield return null` | `await get_tree().process_frame` |
+| `yield return null` | `await get_tree().process_frame`; en corrutinas de un nodo que se desactiva o se libera, mejor una señal propia emitida al empezar su `_process` (ver gotchas, "Vida de los objetos") |
 | `yield return new WaitForSeconds(t)` | `await get_tree().create_timer(t).timeout` ⚠ (escala de tiempo) |
 | `WaitForSecondsRealtime(t)` | `create_timer(t, true, false, true)` (ignore_time_scale) |
 | `WaitForFixedUpdate` | `await get_tree().physics_frame` |
@@ -105,6 +105,7 @@ PPU = píxeles por unidad del mundo. Ver `asset-conversion.md` para el detalle.
 | `OnTriggerEnter2D(c)` / `Exit` | `Area2D.body_entered` / `area_entered` / `body_exited` |
 | `OnCollisionEnter2D` | `RigidBody2D` con `contact_monitor` + `body_entered`; o `get_slide_collision()` en CharacterBody2D |
 | `Physics2D.Raycast(o, dir, dist, mask)` | `get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(o, o + dir * dist, mask))` ⚠ dirección Y, máscara, triggers |
+| `Physics2D.Raycast` con `ContactFilter2D` / `RaycastAll` (todos los impactos) | repetir `intersect_ray` añadiendo a `exclude` el RID de cada collider encontrado, con un máximo; la distancia es `from.distance_to(hit.position)` |
 | `Physics2D.OverlapBox/Circle/Point` | `intersect_shape` / `intersect_point` |
 | `LayerMask` (bit n = capa n) | `collision_mask`: misma posición de bit (capa Unity n = capa Godot n+1 en el inspector) |
 | `Physics2D.gravity` | `physics/2d/default_gravity` (px/s²: `9.81 * PPU`) y `default_gravity_vector` |
@@ -151,6 +152,9 @@ PPU = píxeles por unidad del mundo. Ver `asset-conversion.md` para el detalle.
 |---|---|
 | `Animator` + controller | `AnimationPlayer` (+ `AnimationLibrary` generada) y la máquina de estados en código, o `AnimationTree` |
 | `animator.SetTrigger/SetBool/SetFloat` | variables en el script + función que decide el estado y llama `play()` |
+| Transiciones del controller (sin exit time, duración 0) | tabla constante `{estado: [[destino, condiciones], ...]}` en el orden del controller; evaluar una vez por fotograma tras el código que pone los parámetros: primero `AnyState`, luego el estado actual; como mucho una transición por fotograma; el trigger lo consume la transición que lo usa |
+| `AnyState` con `CanTransitionToSelf` | se evalúa antes que el estado actual; si el destino es el mismo estado, `stop()` + `play()` para reiniciar el clip |
+| Reinicio del Animator al reactivar el objeto | en `NOTIFICATION_ENABLED`, volver al estado por defecto con los parámetros por defecto |
 | `animator.Play("S")` | `anim_player.play("S")` |
 | `animator.speed` | `speed_scale` |
 | Eventos de animación | pista de métodos (la genera `convert_anims.py`) |

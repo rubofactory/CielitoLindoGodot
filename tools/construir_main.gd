@@ -11,7 +11,8 @@
 ## - TextMesh -> Node2D con la escala de Unity + Node2D "TextMesh" + Label (como LevelNumberSelect).
 ## - Lightning -> Node2D con PointLight2D (texturas generadas por construir_prefabs_main.gd -- luces).
 ## - LevelManager -> Node con LevelManager.gd y las referencias de su componente (prefabs, tiles, cámara).
-## - Player y CoPlayer -> instancias de scenes/prefabs/Player.tscn con sus overrides.
+## - Player y CoPlayer -> instancias de scenes/prefabs/Player.tscn con sus overrides, incluidos los de
+##   PlayerMovementCR (playerControlID, target, laddersTilemap y platformTilemap; movimiento-jugador).
 ## - LevelEditor -> solo marcadores Node2D vacíos (el editor se porta en otro cambio).
 ## - No se portan: Global Light 2D (blanca e intensidad 1: neutra, D5), referencia_fondo (imagen de referencia
 ##   inactiva), EventSystem, Mobile Input Canvas (solo PC) y GodGoku (llega con elementos-de-nivel).
@@ -55,6 +56,8 @@ func _init() -> void:
 	_nodoScript("EscapeGotoTitle", "res://scripts/EscapeGotoTitle.gd")
 	_jugador("CoPlayer")
 	_jugador("Player")
+	_referenciasJugador("CoPlayer")
+	_referenciasJugador("Player")
 
 	_ponOwner(_raiz, _raiz)
 	var ps := PackedScene.new()
@@ -390,6 +393,25 @@ func _jugador(nombre: String) -> void:
 		p.get_node("ColorController").set("enabled", int(ov["Player (MonoBehaviour) :: m_Enabled"]) == 1)
 	_raiz.add_child(p)
 	_raiz.set_editable_instance(p, true) # para guardar los overrides de los hijos (forma y ColorController)
+
+
+## Overrides de PlayerMovementCR: "->Player » Player" es el nodo Player; "->Grid/Ladders (Tilemap)", Grid/Ladders.
+## Se ponen con las dos instancias ya en la escena, porque cada una apunta a la otra.
+func _referenciasJugador(nombre: String) -> void:
+	var ov := _overrides(_go(nombre))
+	var p := _raiz.get_node(nombre)
+	p.set("playerControlID", int(ov.get("Player (MonoBehaviour) :: playerControlID", 0)))
+	for campo in ["target", "laddersTilemap", "platformTilemap"]:
+		var clave: String = "Player (MonoBehaviour) :: " + campo
+		if not ov.has(clave):
+			_error("%s sin override de %s" % [nombre, campo])
+			continue
+		var ruta := String(ov[clave]).trim_prefix("->").split(" » ")[0].split(" (")[0]
+		var destino := _raiz.get_node_or_null(ruta)
+		if destino == null:
+			_error("%s.%s apunta a %s, que no está en la escena" % [nombre, campo, ruta])
+			continue
+		p.set(campo, destino)
 
 
 # --- Animación ---

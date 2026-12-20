@@ -156,6 +156,18 @@ func _initialize() -> void:
 	comprueba(not p.get_node("ColorController").enabled and cp.get_node("ColorController").enabled, "ColorController solo en CoPlayer")
 	comprueba(cp.self_modulate.is_equal_approx(Color(1, 0.92156863, 0.015686275, 1)), "CoPlayer teñido de amarillo")
 	comprueba(p.self_modulate == Color.WHITE, "Player sin tinte")
+	# PlayerMovementCR con los overrides del volcado (movimiento-jugador 1.2): cada uno apunta al otro
+	var gridJugadores := main.get_node("Grid")
+	for par in [[p, cp, GameInputManager.PlayerControlID.MainPlayer], [cp, p, GameInputManager.PlayerControlID.CoPlayer]]:
+		var j: PlayerMovementCR = par[0]
+		comprueba(j is PlayerMovementCR, j.name + ": PlayerMovementCR")
+		comprueba(j.target == par[1], "%s: target %s" % [j.name, j.target])
+		comprueba(j.playerControlID == par[2], "%s: playerControlID %s" % [j.name, j.playerControlID])
+		comprueba(j.laddersTilemap == gridJugadores.get_node("Ladders"), j.name + ": laddersTilemap")
+		comprueba(j.platformTilemap == gridJugadores.get_node("Platforms"), j.name + ": platformTilemap")
+		comprueba(j.scythePrefab != null and j.scythePrefab.resource_path.ends_with("scythe.tscn"), j.name + ": scythePrefab")
+		comprueba(j.rocksLayer == 2048 and j.terrainLayer == 4096 and j.demonsLayer == 1024 and j.playerLayer == 8192,
+				j.name + ": máscaras de capa")
 
 	# Scripts de los managers
 	comprueba(main.get_node("GameInputManager") == GameInputManager.instance, "GameInputManager.instance")

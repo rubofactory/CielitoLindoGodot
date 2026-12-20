@@ -44,8 +44,15 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
 - Un objeto destruido sigue en los grupos y en `get_children()` hasta que se libera: si el C#
   contaba objetos justo después de `Destroy` (p. ej. enemigos restantes), cuenta igual que él.
 - Referencias a nodos liberados: usa `is_instance_valid(n)` donde el C# hacía `if (obj != null)`.
-- `await` en un nodo que se libera mientras espera: la función no continúa (o da error). Comprueba
-  `is_inside_tree()` tras los `await` largos si el nodo puede morir.
+- `await` en un nodo que se libera mientras espera: si la señal es de otro objeto (`process_frame`,
+  `create_timer`), al llegar da "Resumed function after await, but script is gone". Patrón: el nodo
+  declara `signal _fotograma`, la emite al empezar su `_process` y sus corrutinas hacen
+  `await _fotograma`; las esperas de tiempo son un bucle sobre esa señal contra el `Time.time` del
+  juego. Si el nodo se libera, la señal muere con él y la corrutina no se reanuda; si se desactiva
+  (`PROCESS_MODE_DISABLED`), se queda parada, como en Unity.
+- Para cortar esas corrutinas al desactivar (Unity las para del todo, no las pausa): un contador
+  `_generacion` que sube en `NOTIFICATION_DISABLED`; cada corrutina lo guarda al empezar y termina
+  si ha cambiado tras un `await`.
 - **`SetActive(false)`** desactiva render, scripts (sin Update), colisiones y corrutinas del objeto
   e hijos; `visible = false` solo oculta. Encapsula en una función `set_active(nodo, b)` que haga
   `visible`, `process_mode` y desactive las `CollisionShape2D` (`set_deferred("disabled", ...)`).
@@ -88,9 +95,17 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
   en Godot `intersect_ray` también, salvo que excluyas el RID (`exclude`). `hit_from_inside = true`
   para imitarlo con formas que contienen el origen.
 - `queriesHitTriggers` -> `collide_with_areas = true` en la consulta.
-- Las consultas al `direct_space_state` deben hacerse en `_physics_process` (o tras
-  `await get_tree().physics_frame`); los cuerpos movidos en el mismo frame no se reflejan hasta el
-  siguiente paso de física (en Unity, salvo `Physics2D.SyncTransforms`/`autoSyncTransforms`, igual).
+- Las consultas al `direct_space_state` funcionan también en `_process` con la física en el hilo
+  principal (por defecto): si el original hacía los rayos en `Update`, déjalos en `_process`. Los
+  cuerpos movidos a mano (cinemáticos sin `sync_to_physics`) no se reflejan hasta el siguiente paso de
+  física, igual que en Unity con `autoSyncTransforms` apagado.
+- `Area2D` tarda **dos** pasos de física en informar de un cuerpo movido a mano (Unity, uno): las
+  señales de solape se vacían al empezar el paso siguiente. Si la lógica es "¿está dentro ahora?"
+  (`OnTriggerStay2D`), pregunta con `area.overlaps_body(cuerpo)` cada fotograma; en las pruebas,
+  espera 4 fotogramas tras mover algo antes de comprobar un solape.
+- `Area2D` no informa de `StaticBody2D` ni de `TileMapLayer`; en Unity un trigger tampoco reacciona
+  con colliders estáticos sin `Rigidbody2D`. Cuenta solo `AnimatableBody2D`, `CharacterBody2D`,
+  `RigidBody2D` y otras áreas.
 - Tilemaps con `TilemapCollider2D` trigger: Godot no tiene tilemaps-trigger. Sustituye
   `OnTriggerEnter2D` contra el tilemap por consultas de celda (`local_to_map` + `get_cell_source_id`).
 - Juegos de rejilla: si el C# usa Tilemap.GetTile/WorldToCell para la lógica, en Godot usa
@@ -103,6 +118,11 @@ Lista de comprobación al portar cada script. Cada punto: qué pasa y qué hacer
 - Unity ejecuta las corrutinas tras `Update`; los `await` de Godot se reanudan en el siguiente
   `process_frame` en el orden en que se emitió la señal: diferencias de 1 frame son normales; si
   importan (encadenar efectos exactos), usa un contador de frames explícito.
+- Un nodo procesado antes que otro en el árbol puede cambiar en su `_process` un estado global (p. ej.
+  quién tiene el control) que el segundo lee en el mismo fotograma con la misma entrada: la acción se
+  hace dos veces. En Unity dependía del orden de `Update`, no definido; en Godot es fijo. Si pasa,
+  guarda el `Engine.get_process_frames()` de la acción en una variable estática y no la repitas en
+  ese fotograma.
 - Animator: una transición con `Has Exit Time` espera a que el clip llegue a `exitTime`
   (normalizado); `Transition Duration` > 0 mezcla poses (en sprites suele dar igual: cambia
   al final). Los triggers se consumen al usarse.

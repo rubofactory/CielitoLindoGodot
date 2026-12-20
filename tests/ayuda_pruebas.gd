@@ -34,3 +34,102 @@ static func cierra(arbol: SceneTree, main: Node) -> void:
 	if is_instance_valid(CurtainsManager.instance):
 		CurtainsManager.instance.free()
 	await paraSonidos(arbol)
+
+
+## Coloca personajes y elementos en celdas dadas de un nivel vacío (movimiento-jugador 1.3). Escribe el nivel de
+## usuario U{n}.csv en la carpeta de datos de la prueba y lo carga en Main como desde el editor
+## (cargaYDibujaNivelFromEditor), así R lo recarga igual.
+## celdas: Vector2i(columna 1-13, fila 0-9 de arriba abajo) -> código del CSV ("P", "L", "R", "T", "D", "PL"...).
+## dobles: código ("R", "T", "D", "S", "G") -> script de DoblesElementos que se pone en cada instancia de ese tipo.
+## Espera dos pasos de física, para que la física vea los cuerpos en su sitio.
+static func cargaNivel(arbol: SceneTree, carpeta: String, n: int, celdas: Dictionary, dobles: Dictionary = {}) -> void:
+	var texto := ""
+	for fila in 10:
+		var linea := str(n)
+		for col in range(1, 14):
+			linea += "," + String(celdas.get(Vector2i(col, fila), ""))
+		texto += linea + ",\n"
+	var f := FileAccess.open(carpeta.path_join("U%d.csv" % n), FileAccess.WRITE)
+	f.store_string(texto)
+	f.close()
+	GameManager.currentUserLevel = n
+	LevelManager.cargaYDibujaNivelFromEditor(n)
+	ponDobles(dobles)
+	await arbol.physics_frame
+	await arbol.physics_frame
+
+
+## Pone los dobles de DoblesElementos en las instancias del nivel cargado (código del CSV -> script)
+static func ponDobles(dobles: Dictionary) -> void:
+	var dto := LevelManager.levelDTO
+	var listas := {"R": dto.rocksInstancesList, "T": dto.terrainInstancesList, "D": dto.demonsInstancesList,
+			"S": dto.saintsInstancesList, "G": dto.gargoylesInstancesList}
+	for codigo in dobles:
+		for instancia in listas[codigo]:
+			instancia.set_script(dobles[codigo])
+
+
+## Posición de un personaje en la celda (columna, fila) del CSV, en píxeles de Godot
+static func celda(col: int, fila: int) -> Vector2:
+	return LevelManager.celdaAMundo(col, fila, 0)
+
+
+## Abre Main en partida en el nivel 1, en modo de depuración, con su propia carpeta de datos y las fuentes de
+## sonido que usa el personaje (interfaz, rocas, Muerte y puertas) sustituidas por espías. Devuelve Main.
+static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
+	carpetaDeDatos(nombre)
+	PlayerPrefs.Recargar("user://tests/%s/PlayerPrefs.cfg" % nombre)
+	I18n.idiomaDelSistemaForzado = "es"
+	I18n.LoadLanguage()
+	GameManager.arcadeMode = false
+	GameManager.debugMode = true
+	GameManager.players = 1
+	GameManager.gameLicense = GameManager.GameLicense.Pay
+	GameManager.nivelMax = GameManager.calculateNivelMax()
+	GameManager.currentLevel = 1
+	GameManager.currentLevelLeidoDelProgreso = true
+	GameManager.currentGameState = GameManager.GameState.InGame
+	await arbol.process_frame # AudioManager.instance se asigna en su _ready
+	for campo in ["UISource", "rockSource", "deathSource", "doorSource"]:
+		var espia := EspiaSonido.new()
+		espia.name = "Espia_" + campo
+		espia.fuente = campo
+		AudioManager.instance.add_child(espia)
+		AudioManager.instance.set(campo, espia)
+	EspiaSonido.registro.clear()
+	var main: Node2D = load("res://scenes/Main.tscn").instantiate()
+	arbol.root.add_child(main)
+	arbol.current_scene = main
+	await arbol.process_frame
+	await arbol.process_frame
+	return main
+
+
+## Fuente de sonido que solo apunta lo que se le pide (Play y PlayOneShot), sin sonar: nada queda en el servidor
+## de audio. Todos los espías apuntan en el mismo registro, en orden: [fuente, nombre del clip, método, tono]
+class EspiaSonido extends AudioSource:
+	static var registro: Array = []
+	var fuente: String
+
+	func PlayOneShot(unClip: AudioStream, _volumeScale: float = 1.0) -> void:
+		registro.append([fuente, _nombre(unClip), "PlayOneShot", pitch])
+
+	func Play() -> void:
+		registro.append([fuente, _nombre(clip), "Play", pitch])
+
+	static func _nombre(c: AudioStream) -> String:
+		return c.resource_path.get_file().get_basename() if c != null else ""
+
+
+## Clips apuntados por los espías desde el último olvidaSonidos, en orden
+static func sonidos() -> Array:
+	return EspiaSonido.registro.map(func(r): return r[1])
+
+
+## Entradas completas del registro ([fuente, clip, método, tono]) desde el último olvidaSonidos
+static func registroDeSonidos() -> Array:
+	return EspiaSonido.registro.duplicate()
+
+
+static func olvidaSonidos() -> void:
+	EspiaSonido.registro.clear()

@@ -13,7 +13,8 @@
 ## - Rigidbody2D Kinematic o sin Rigidbody2D -> cuerpo hijo con el collider: Area2D si es trigger,
 ##   AnimatableBody2D si es Kinematic, StaticBody2D si no hay Rigidbody2D. Ninguno es Dynamic.
 ## - Capa Unity n -> collision_layer bit n; la matriz de colisiones del original es todas con todas.
-## - Sin scripts de comportamiento: los añaden movimiento-jugador y elementos-de-nivel.
+## - Scripts de comportamiento: PlayerMovementCR en Player y DoorBehaviour en Door (movimiento-jugador).
+##   Los de rocas, terreno y NPC los añade elementos-de-nivel.
 extends SceneTree
 
 const SALIDA := "res://scenes/prefabs/"
@@ -48,6 +49,7 @@ func _init() -> void:
 	_guardar(t, "Terrain")
 
 	var d := _sprite("Door", "Sprites/Doors/door_001.png", "Doors", 0)
+	d.set_script(load("res://scripts/DoorBehaviour.gd"))
 	d.add_to_group("Door", true)
 	_cuerpo(d, "area", 0, Vector2(1, 1))
 	_anim(d, "res://assets/Animations/Door_lib.tres", "DoorClosed")
@@ -93,8 +95,22 @@ func _init() -> void:
 	_anim(g, "res://assets/Animations/Gargoyle_lib.tres", "GargoyleStand")
 	_guardar(g, "Gargoyle")
 
+	# --- Guadaña que vuela hasta el otro personaje al cambiar el control (movimiento-jugador) ---
+	var gu := _sprite("scythe", "Sprites/Dead/Scythe/scythe.png", "Default", 0)
+	# rot_z -152,88 del prefab: en Godot el giro positivo es horario. throwScythe la instancia con rotación 0
+	gu.rotation_degrees = 152.8801
+	_guardar(gu, "scythe")
+
 	# --- Jugador (el segundo jugador es una instancia de esta escena en Main) ---
 	var p := _sprite("Player", "Sprites/Dead/dead0004.png", "Player", 0)
+	p.set_script(load("res://scripts/PlayerMovementCR.gd"))
+	# Valores del volcado de Player.prefab: máscaras de capa de los rayos y prefab de la guadaña
+	p.set("rocksLayer", 1 << 11)
+	p.set("terrainLayer", 1 << 12)
+	p.set("demonsLayer", 1 << 10)
+	p.set("playerLayer", 1 << 13)
+	p.set("playerControlID", 0)
+	p.set("scythePrefab", load(SALIDA + "scythe.tscn"))
 	# Sin grupo: la etiqueta (Player o CoPlayer) la pone cada instancia en Main, porque en Godot una instancia
 	# no puede quitar un grupo heredado de su escena y el CoPlayer acabaría también en el grupo Player
 	_cuerpo(p, "animatable", 13, Vector2(2, 2), Vector2(0, 1))

@@ -30,7 +30,7 @@
 - [x] `Prefabs/Decorators/pileOfBonesSmall(POBS).prefab` — (main-escena-y-niveles)
 - [x] `Prefabs/Decorators/spiderwebLeft(SPWL).prefab` — (main-escena-y-niveles)
 - [x] `Prefabs/Decorators/spiderwebRight(SPWR).prefab` — (main-escena-y-niveles)
-- [ ] `Prefabs/Door.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [x] `Prefabs/Door.prefab` — escena, sprites, animaciones, colisiones (main-escena-y-niveles) y `DoorBehaviour` (movimiento-jugador)
 - [ ] `Prefabs/FondoCalaveras.prefab`
 - [ ] `Prefabs/FX/LuzAscensoCelestial.prefab`
 - [ ] `Prefabs/FX/LuzAscensoCono.prefab`
@@ -56,10 +56,10 @@
 - [x] `Prefabs/LevelNumberSelect.prefab` — (main-escena-y-niveles)
 - [ ] `Prefabs/LuzCelestial.prefab`
 - [ ] `Prefabs/LuzSalpiconLava.prefab`
-- [ ] `Prefabs/Player.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
+- [x] `Prefabs/Player.prefab` — escena, sprites, animaciones, colisiones (main-escena-y-niveles) y `PlayerMovementCR` (movimiento-jugador)
 - [ ] `Prefabs/Rock.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
 - [ ] `Prefabs/Saint.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
-- [ ] `Prefabs/scythe.prefab`
+- [x] `Prefabs/scythe.prefab` — `scenes/prefabs/scythe.tscn` (movimiento-jugador)
 - [x] `Prefabs/Selector.prefab` — (main-escena-y-niveles)
 - [ ] `Prefabs/Terrain.prefab` — parcial: escena, sprites, animaciones y colisiones; el comportamiento llega con movimiento-jugador y elementos-de-nivel (main-escena-y-niveles)
 - [x] `Prefabs/Transitions/cortina_catrina1_liteA_Unlit.prefab` — (main-escena-y-niveles)
@@ -87,7 +87,7 @@
 ## Scripts (de mayor a menor)
 
 - [ ] `Scripts/LevelManager.cs` (1833 líneas) — parcial: carga y dibujo de niveles, navegación, selector, transiciones con telón, salida al título y visibilidad de la UI del arcade; falta el modo arcade (temporizador y truenos), GodGoku y `evaluaEstado` (formato-niveles, main-escena-y-niveles)
-- [ ] `Scripts/PlayerMovementCR.cs` (1276 líneas)
+- [x] `Scripts/PlayerMovementCR.cs` (1276 líneas) — `scripts/PlayerMovementCR.gd` (movimiento-jugador)
 - [ ] `Scripts/LevelEditorManager.cs` (675 líneas) — parcial: `Brush`, `levelElements`, `generateLevelCSVString`, `MakeTextFile`, `SaveCurrentUserLevel` y la parte de datos de `CargaCeldasDesdeCsv` (`LeeCeldasDesdeCsv`, `LeeLineas`) (formato-niveles)
 - [ ] `Scripts/RockMovement.cs` (604 líneas)
 - [ ] `Scripts/MenuItemRoll.cs` (586 líneas)
@@ -137,7 +137,7 @@
 - [ ] `Addons/Tilemap/Brushes/Tint Brush/Scripts/Editor/TintBrush.cs` (75 líneas) (editor: normalmente no se porta)
 - [ ] `Scripts/ResolutionSettings.cs` (73 líneas)
 - [ ] `Addons/Tilemap/Tiles/Random Tile/Scripts/RandomTile.cs` (70 líneas)
-- [ ] `Scripts/DoorBehaviour.cs` (67 líneas)
+- [x] `Scripts/DoorBehaviour.cs` (67 líneas) — `scripts/DoorBehaviour.gd` (movimiento-jugador)
 - [ ] `Scripts/MenuItemPCBehaviour.cs` (67 líneas)
 - [ ] `Scripts/StoryTextI18n.cs` (64 líneas)
 - [ ] `Scripts/LogoMaskFade.cs` (63 líneas)
