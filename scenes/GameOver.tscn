@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_1ye5n"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="2_5dsns"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="3_xlh57"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="4_kjj73"]
+[ext_resource type="Script" path="res://scripts/UpdateCounters.gd" id="5_otmnh"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="6_k2h4m"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="7_n47bu"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="8_spr6i"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="9_6yffd"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="10_jsyru"]
+[ext_resource type="Script" path="res://scripts/PlayAudioForGameOverScene.gd" id="11_4h8ls"]
+[ext_resource type="Script" path="res://scripts/OpenCourtainsOnSceneLoad.gd" id="12_m0y6l"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="13_x0efx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ya815"]
+line_spacing = -1.0
+font = ExtResource("2_5dsns")
+font_size = 110
+
+[sub_resource type="LabelSettings" id="LabelSettings_kthvs"]
+line_spacing = -1.0
+font = ExtResource("2_5dsns")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_c6ex5"]
+line_spacing = -1.0
+font = ExtResource("2_5dsns")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cnr6c"]
+line_spacing = -1.0
+font = ExtResource("2_5dsns")
+font_size = 48
+
+[node name="GameOver" type="Node2D" unique_id=707437895]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1215287141 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_1ye5n")
+backgroundColor = Color(0.3962, 0, 0.0093, 1)
+
+[node name="GameOverText" type="Node2D" parent="." unique_id=63148352]
+z_index = 900
+position = Vector2(0, -48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="GameOverText" unique_id=2073794884]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="GameOverText/TextMesh" unique_id=1070591429]
+light_mask = 0
+offset_left = -660.0
+offset_top = -110.0
+offset_right = 660.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_ya815")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="GameOverText" unique_id=1341738522]
+script = ExtResource("3_xlh57")
+I18nKey = "GameOver.GameOverText.text"
+
+[node name="LevelsCompletedText" type="Node2D" parent="." unique_id=827344660]
+z_index = 900
+position = Vector2(0, 16)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="LevelsCompletedText" unique_id=20744877]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelsCompletedText/TextMesh" unique_id=1141271428]
+light_mask = 0
+offset_left = -288.0
+offset_top = -48.0
+offset_right = 288.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Niveles completados: 0"
+label_settings = SubResource("LabelSettings_kthvs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackText" type="Node2D" parent="." unique_id=972798471]
+z_index = 900
+position = Vector2(0, 104.64)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=2117603362]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=1189436737]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Volver -"
+label_settings = SubResource("LabelSettings_c6ex5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=1535020489]
+script = ExtResource("3_xlh57")
+I18nKey = "GameOver.BackText.text"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=1074398477]
+script = ExtResource("4_kjj73")
+speed = 0.08
+growFactor = 1.1
+menuItem = 19
+
+[node name="DaemonsText" type="Node2D" parent="." unique_id=1375874641]
+z_index = 900
+position = Vector2(0, 48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="DaemonsText" unique_id=1522355055]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="DaemonsText/TextMesh" unique_id=961809345]
+light_mask = 0
+offset_left = -288.0
+offset_top = -48.0
+offset_right = 288.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Daemons: 0"
+label_settings = SubResource("LabelSettings_cnr6c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpdateCounters" type="Node2D" parent="." unique_id=1846871586]
+
+[node name="UpdateCounters" type="Node" parent="UpdateCounters" unique_id=743034256 node_paths=PackedStringArray("levelsCompletedText", "daemonsText")]
+script = ExtResource("5_otmnh")
+levelsCompletedText = NodePath("../../LevelsCompletedText")
+daemonsText = NodePath("../../DaemonsText")
+
+[node name="FondoCalaveras" parent="." unique_id=126233477 instance=ExtResource("6_k2h4m")]
+scale = Vector2(1.28, 1.28)
+
+[node name="Saint" type="Sprite2D" parent="." unique_id=1845618505]
+light_mask = 0
+z_index = 900
+position = Vector2(160, -48)
+texture = ExtResource("7_n47bu")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=1180131737]
+libraries/ = ExtResource("8_spr6i")
+autoplay = &"SaintStand"
+
+[node name="Daemon" type="Sprite2D" parent="." unique_id=254062796]
+light_mask = 0
+z_index = 700
+position = Vector2(-160, -48)
+texture = ExtResource("9_6yffd")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=2101157188]
+libraries/ = ExtResource("10_jsyru")
+autoplay = &"DemonStand"
+
+[node name="BackGroundMusic" type="Node2D" parent="." unique_id=1506237812]
+
+[node name="PlayAudioForGameOverScene" type="Node" parent="BackGroundMusic" unique_id=214985275]
+script = ExtResource("11_4h8ls")
+
+[node name="OpenCourtainsOnSceneLoad" type="Node" parent="BackGroundMusic" unique_id=1615235485]
+script = ExtResource("12_m0y6l")
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=869952599]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1084902253]
+script = ExtResource("13_x0efx")
+destinationScene = "Title"
+selectedMenuItem = 18

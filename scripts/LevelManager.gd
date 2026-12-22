@@ -1,8 +1,7 @@
 ## Port de LevelManager.cs: carga, dibujo y borrado de los niveles de Main, selector de niveles, textos de la
 ## partida y transiciones con el telón (cambio main-escena-y-niveles; la lectura del CSV es de formato-niveles).
 ## El contador de enemigos y la victoria (restaUnDemonYEvaluaEstado, evaluaEstado) son de elementos-de-nivel.
-## Sin la parte del modo arcade (temporizador, truenos, fin del arcade) ni GodGoku, que llegan en un cambio
-## posterior: donde el original las llama, se llaman solo si ya existen (has_method).
+## El modo arcade (temporizador, truenos, game over y fin del arcade) y GodGoku son de modo-arcade-y-finales.
 ## Como en C#, casi todo es estático y se usa desde otros scripts: LevelManager.siguienteNivel(), LevelManager.nivel...
 ## Coordenadas: las celdas de las funciones son las de Unity (y hacia arriba); _celda() las pasa a Godot.
 class_name LevelManager
@@ -22,6 +21,14 @@ const RUTA_NIVELES_PC: String = "res://assets/Resources/NivelesPC.csv"
 const PX: float = 16.0 # píxeles por unidad de Unity
 
 @export var MainCamera: Camera2D
+
+## GodGoku (Sprite2D en la capa que no recibe la luz global, design D3 de modo-arcade-y-finales)
+@export var godGoku: Node2D
+## Distancia horizontal, en unidades de mundo, a la que GodGoku golpea a un NPC mientras cruza la pantalla
+## de derecha a izquierda: el NPC cae cuando GodGoku está a esta distancia o menos a su derecha, o ya lo ha pasado.
+@export var godGokuKillDistance: float = 4.0
+## Global Light 2D -> CanvasModulate (D3): solo cambia durante el cruce de GodGoku
+@export var globalLight: CanvasModulate
 
 ## Esta clase es un singleton (de escena: no persiste entre escenas)
 static var instance: LevelManager
@@ -73,7 +80,7 @@ static var demonsText: Label #Texto que muestra el nummero de demonios ingame
 static var selectLevelText: Label
 static var levelStatusText: Label
 
-#UI del modo arcade (la usa elementos-de-nivel): opcional
+#UI del modo arcade: opcional; si falta algún objeto (arcadeUIDisponible), el arcade se juega en modo historia
 static var timerText: Label #temporizador del modo arcade
 static var timerTextAnimator: AnimationPlayer #se activa al bajar de panicThreshold segundos
 static var addedTimeText: Label #rótulo temporal "+ 30" / "- 10"
@@ -293,15 +300,13 @@ func Start() -> void:
 	#Cargamos los datos persistidos de los niveles
 	levelStatusArray = PersistenceManager.instance.CargarProgresoDeNiveles().levelStatusArray
 
-	#modo arcade: contadores a cero, 3 truenos y temporizador en marcha (llega con elementos-de-nivel)
+	#modo arcade: contadores a cero, 3 truenos y temporizador en marcha
 	if GameManager.arcadeMode:
 		GameManager.arcadeModeLevelsCounter = 0
 		GameManager.arcadeModeDaemonsCounter = 0
 		GameManager.arcadeModeThundersAvailable = 3 #3 truenos al empezar
-		if has_method("numberOfThundersSetNumber"):
-			call("numberOfThundersSetNumber", GameManager.arcadeModeThundersAvailable)
-		if has_method("startTimer"):
-			call("startTimer")
+		numberOfThundersSetNumber(GameManager.arcadeModeThundersAvailable)
+		startTimer()
 
 	cargaYDibujaNivel()
 	dibujaSelectorDeNiveles()
@@ -340,8 +345,8 @@ func _process(_delta: float) -> void:
 
 
 static func ExitToTitle() -> void:
-	if GameManager.arcadeMode and instance.has_method("stopTimer"):
-		instance.call("stopTimer") #que no salte el game over mientras se cierran las cortinas
+	if GameManager.arcadeMode:
+		instance.stopTimer() #que no salte el game over mientras se cierran las cortinas
 	instance.closeCurtainsAndExit(40.0)
 
 
@@ -420,8 +425,13 @@ static func cargaYDibujaNivelFromEditor(userLevel: int) -> void:
 ## Pasa el juego al siguiente nivel
 static func siguienteNivel() -> void:
 	if GameManager.arcadeMode:
-		#La rama del modo arcade (fin del arcade y temporizador) llega con elementos-de-nivel
-		push_warning("LevelManager.siguienteNivel: el modo arcade aún no está portado")
+		#nivelMax ya tiene en cuenta la licencia: en la versión Lite el arcade termina en nivelMaxInFreeMode
+		if nivel == GameManager.nivelMax:
+			cargaEscenaFinArcade("EndingArcadeMode")
+			return #no cargamos un nivel que se destruiría con la escena
+		nivel += 1
+		instance.startTimer()
+		cargaYDibujaNivel()
 		return
 	if nivel == GameManager.nivelMax:
 		#contamos en memoria: levelStatusArray ya incluye el nivel recién completado y el fichero aún no
@@ -459,8 +469,8 @@ static func siguienteNivelNoCompletado() -> void:
 	if nivel == -1: #-1: no queda ningún nivel sin completar
 		nivel = GameManager.nivelMin
 	instance.posicionaCursor(nivel)
-	if GameManager.arcadeMode and instance.has_method("startTimer"):
-		instance.call("startTimer")
+	if GameManager.arcadeMode:
+		instance.startTimer()
 	cargaYDibujaNivel()
 
 
@@ -476,8 +486,8 @@ static func nivelAnterior() -> void:
 	else:
 		nivel -= 1
 	instance.posicionaCursor(nivel)
-	if GameManager.arcadeMode and instance.has_method("startTimer"):
-		instance.call("startTimer")
+	if GameManager.arcadeMode:
+		instance.startTimer()
 	cargaYDibujaNivel()
 
 
@@ -709,10 +719,8 @@ static func evaluaEstado() -> int:
 				levelInGameStatus = 0 #tras el game over el nivel no cuenta como completado
 				actualizaTextoEstado()
 				return levelInGameStatus
-			if instance.has_method("extendTime"):
-				instance.call("extendTime")
-			if instance.has_method("stopTimer"):
-				instance.call("stopTimer")
+			instance.extendTime()
+			instance.stopTimer()
 			paraAnimacionTimer()
 			AudioManager.SetLevelMusicPitch(1.0) #sin esperar al siguiente tic del temporizador
 			AudioManager.PlayLevelUp()
@@ -720,8 +728,7 @@ static func evaluaEstado() -> int:
 			#cada numberOfLevelsToObtainThunder niveles se gana un trueno (GodGoku)
 			if GameManager.arcadeModeLevelsCounter % GameManager.numberOfLevelsToObtainThunder == 0:
 				GameManager.arcadeModeThundersAvailable += 1
-				if instance.has_method("animateNumberOfThunders"):
-					instance.call("animateNumberOfThunders", 0.75, GameManager.arcadeModeThundersAvailable, Color.GREEN, 2.0)
+				instance.animateNumberOfThunders(0.75, GameManager.arcadeModeThundersAvailable, Color.GREEN, 2.0)
 		else:
 			AudioManager.PlayLevelCompleted()
 		levelInGameStatus = 1
@@ -751,6 +758,85 @@ static func evaluaEstado() -> int:
 		levelInGameStatus = 0
 	actualizaTextoEstado()
 	return levelInGameStatus
+
+
+## Huevo de pascua con GodGoku cruzando la pantalla de derecha a izquierda y cargándose todos los NPC
+## (demonios, gárgolas y santos) a medida que pasa junto a ellos, según godGokuKillDistance.
+static func GodGoku() -> void:
+	AudioManager.PlayGodGoku()
+	# moveGodGoku debe arrancar primero: coloca a GodGoku en su posición inicial antes de que el barrido lea su X
+	instance.moveGodGoku(16.0, true) #StartCoroutine: no se esperan
+	instance.godGokuSweepCR()
+
+
+## Cruce de GodGoku a la altura de la cámara, de +30 a -30 unidades de ella, a incrementoX unidades por segundo.
+## Con strobe, la luz global (CanvasModulate, design D3) toma cada fotograma una intensidad al azar entre 0 y 1,5.
+func moveGodGoku(incrementoX: float, strobe: bool) -> void:
+	var camara := _aUnity(MainCamera.global_position)
+	var initialPosX := camara.x + 30
+	var finalPosX := camara.x - 30
+	var posY := camara.y
+	#buscamos los componentes una sola vez, no en cada frame del cruce
+	var estela := godGoku.get_node("Trail/TrailRenderer") as EstelaUnity #GetComponentInChildren<TrailRenderer>
+	var luzGlobal: CanvasModulate = globalLight if strobe else null
+	estela.enabled = true
+	var positionX := initialPosX
+	while positionX >= finalPosX:
+		godGoku.global_position = _aGodot(Vector2(positionX, posY))
+		if strobe:
+			var intensidad := randf_range(0.0, 1.5)
+			luzGlobal.color = Color(intensidad, intensidad, intensidad)
+		await get_tree().process_frame
+		positionX = positionX - incrementoX * get_process_delta_time()
+	if strobe:
+		luzGlobal.color = Color.WHITE # intensidad normal de la luz
+
+	#esperamos un poco y le ponemos en la posicion inicial,
+	#con la estela desactivada para que no se vea el recorrido de la cola (se reactiva al empezar el siguiente cruce)
+	await get_tree().create_timer(1.0, false).timeout
+	estela.enabled = false
+	godGoku.global_position = _aGodot(Vector2(initialPosX, posY))
+	await get_tree().process_frame
+
+
+## Barrido de GodGoku: cada frame golpea (hacia la izquierda) a los NPC del nivel junto a los que ya ha pasado
+## GodGoku, es decir, cuando su X más a la izquierda alcanzada es menor o igual que la X del NPC más
+## godGokuKillDistance. Usa la X mínima y no la actual porque al terminar moveGodGoku devuelve a GodGoku a la
+## derecha; así los NPC que rechazaron el golpe (gárgolas esperando o volando) se siguen intentando hasta que
+## caen. Termina cuando no quedan pendientes o cuando cambia el nivel.
+func godGokuSweepCR() -> void:
+	var nivelBarrido := levelDTO #si cambia, el nivel se ha limpiado o recargado y paramos
+	if nivelBarrido == null:
+		return
+
+	var pendientes: Array[NPCBehaviour] = []
+	addPendientes(pendientes, nivelBarrido.demonsInstancesList)
+	addPendientes(pendientes, nivelBarrido.gargoylesInstancesList)
+	addPendientes(pendientes, nivelBarrido.saintsInstancesList)
+
+	var minGodGokuX := INF #posición más a la izquierda que ha alcanzado GodGoku en este barrido
+	while pendientes.size() > 0 and levelDTO == nivelBarrido:
+		minGodGokuX = minf(minGodGokuX, _aUnity(godGoku.global_position).x)
+		for i in range(pendientes.size() - 1, -1, -1):
+			var npc := pendientes[i]
+			#destruido, desactivado (ya murió) o ya golpeado por otra vía: no queda nada que hacer con él
+			if not is_instance_valid(npc) or not npc.is_inside_tree() or not npc.can_process() or npc.hit:
+				pendientes.remove_at(i)
+				continue
+			if minGodGokuX <= _aUnity(npc.global_position).x + godGokuKillDistance:
+				npc.GoToHeavenOrHell(-1) #GodGoku va de derecha a izquierda
+				if npc.hit:
+					pendientes.remove_at(i) #si lo rechaza (gárgola volando) se reintenta el próximo frame
+		await get_tree().process_frame
+
+
+## Añade a pendientes el NPCBehaviour de cada instancia de la lista, si lo tiene
+static func addPendientes(pendientes: Array[NPCBehaviour], instancias: Array) -> void:
+	if instancias == null:
+		return
+	for obj in instancias:
+		if obj != null and is_instance_valid(obj) and obj is NPCBehaviour:
+			pendientes.append(obj)
 
 
 ## Golpea (dirección 1) a todos los demonios, gárgolas y santos del nivel. En el original solo lo llama un botón del
@@ -1072,8 +1158,27 @@ func enterLevelFromEditorCR() -> void:
 	await get_tree().process_frame
 
 
-# --- UI del modo arcade (solo su visibilidad: el temporizador y los truenos llegan con el modo arcade) ---
+# --- Modo arcade ---
 
+#segundos que quedan en el modo arcade; empieza en 30 (el LevelManager se recrea al cargar Main)
+var currentTimeInSeconds: int = 30
+#timeExtension y penaltyTimeInReload no coinciden con sus rótulos ("+ 30" y "- 10") a propósito: es un ajuste de juego
+var timeExtension: int = 31 #segundos que se suman al completar un nivel
+var penaltyTimeInReload: int = 9 #segundos que se restan al recargar el nivel
+var panicThreshold: int = 10 #desde aquí se acelera la música y se anima el marcador
+
+#textos "m:ss" ya creados, indexados por segundos: el temporizador no crea cadenas nuevas cada segundo.
+#Acotado a 99:59 para que no crezca sin límite
+static var textosTemporizador: PackedStringArray = []
+
+## Invoke/CancelInvoke de updateTimer (design D1): Timer de un disparo de 1 s, hijo de este nodo
+var _timerArcade: Timer
+## StartCoroutine/StopCoroutine de showAddedTime y fadeText (design D2): cada rótulo nuevo incrementa la
+## generación y el anterior termina en su siguiente fotograma
+var _generacionRotulo: int = 0
+
+
+## Muestra u oculta el temporizador y los truenos del arcade, sin animaciones
 static func muestraUIArcade(mostrar: bool) -> void:
 	timerText.visible = mostrar
 	thunderImage.visible = mostrar
@@ -1090,6 +1195,147 @@ static func paraAnimacionTimer() -> void:
 		return
 	timerTextAnimator.active = false
 	timerText.scale = Vector2.ONE #el Animator lo deja escalado al desactivarlo
+
+
+## Arranca (o reinicia) el temporizador del modo arcade: muestra el tiempo restante y programa
+## updateTimer para dentro de 1 s. No reinicia currentTimeInSeconds.
+func startTimer() -> void:
+	stopTimer()
+	writeTimer(currentTimeInSeconds)
+	_timerDelArcade().start(1.0)
+
+
+## Para el temporizador del modo arcade cancelando la llamada pendiente a updateTimer
+func stopTimer() -> void:
+	if _timerArcade != null:
+		_timerArcade.stop()
+
+
+## Suma timeExtension segundos al temporizador y muestra el rótulo "+ 30" en verde
+func extendTime() -> void:
+	currentTimeInSeconds += timeExtension
+	showAddedTime(0.4, Color.GREEN, "+ 30")
+
+
+## Resta penaltyTimeInReload segundos (sin bajar de 0) y muestra el rótulo "- 10" en rojo.
+## La llama PlayerMovementCR al recargar el nivel en modo arcade
+static func penaltyInReloadTime() -> void:
+	instance.currentTimeInSeconds = maxi(0, instance.currentTimeInSeconds - instance.penaltyTimeInReload)
+	instance.showAddedTime(0.5, Color.RED, "- 10")
+	AudioManager.PlayPenaltyOnTimeClip()
+
+
+## Muestra un rótulo con el tiempo añadido o restado y lo desvanece hasta ocultarlo. Un rótulo nuevo corta
+## el anterior (StopCoroutine de coroutine y de subCoroutine)
+## fadeSpeed: alfa que pierde el texto por segundo (de 1 a 0)
+func showAddedTime(fadeSpeed: float, color: Color, text: String) -> void:
+	_generacionRotulo += 1
+	var generacion := _generacionRotulo
+	addedTimeText.visible = true
+	addedTimeText.text = text
+	addedTimeText.add_theme_color_override("font_color", color) #Text.color
+	var terminado: bool = await fadeText(addedTimeText, fadeSpeed, generacion) #no sigue hasta que termina el fundido
+	if terminado:
+		addedTimeText.visible = false
+
+
+## Baja el alfa del texto de 1 a 0 a razón de fadeSpeed por segundo, sin cambiar su color. Devuelve false si
+## lo ha cortado un rótulo nuevo
+func fadeText(textComponent: Label, fadeSpeed: float, generacion: int) -> bool:
+	var alpha := 1.0
+	var initialColor := textComponent.get_theme_color("font_color")
+	while alpha > 0:
+		if generacion != _generacionRotulo:
+			return false
+		alpha -= fadeSpeed * get_process_delta_time()
+		textComponent.add_theme_color_override("font_color", Color(initialColor.r, initialColor.g, initialColor.b, alpha))
+		await get_tree().process_frame
+		if not is_instance_valid(textComponent):
+			return false
+	return generacion == _generacionRotulo
+
+
+## Resta un segundo al temporizador y lo muestra. Al llegar a 0 lanza el game over; por debajo de
+## panicThreshold acelera la música y anima el marcador. Se vuelve a programar cada segundo
+func updateTimer() -> void:
+	if currentTimeInSeconds > 0:
+		currentTimeInSeconds -= 1
+	writeTimer(currentTimeInSeconds)
+	if currentTimeInSeconds == 0:
+		gameOver() #StartCoroutine: no se espera
+		return
+	if currentTimeInSeconds <= panicThreshold:
+		AudioManager.SetLevelMusicPitch(1.1)
+		timerTextAnimator.active = true
+	else:
+		AudioManager.SetLevelMusicPitch(1.0)
+		paraAnimacionTimer()
+	_timerDelArcade().start(1.0) #se vuelve a programar: así se ejecuta cada segundo
+
+
+## Escribe el tiempo como m:ss reutilizando las cadenas de textosTemporizador
+func writeTimer(segundos: int) -> void:
+	if textosTemporizador.is_empty():
+		textosTemporizador.resize(100 * 60)
+	segundos = clampi(segundos, 0, textosTemporizador.size() - 1)
+	var texto := textosTemporizador[segundos]
+	if texto == "":
+		texto = str(segundos / 60) + ":" + "%02d" % (segundos % 60)
+		textosTemporizador[segundos] = texto
+	timerText.text = texto
+
+
+## Game over del modo arcade: quita el control al jugador, devuelve la música y los marcadores a su estado normal,
+## suena el clip de game over y, tras 2 s, cierra las cortinas y carga la escena GameOver
+func gameOver() -> void:
+	GameManager.gameOver = true
+	GameManager.setPlayerControlIDToNoControl() #quitamos el control al jugador
+	AudioManager.SetLevelMusicPitch(1.0)
+	paraAnimacionTimer()
+	numberOfThundersTextAnimator.active = false
+	numberOfThundersText.scale = Vector2.ONE
+	AudioManager.PlayGameOverClip()
+	await get_tree().create_timer(2.0, false).timeout
+	await CurtainsManager.instance.closeCurtainsCR(CurtainsManager.defaultCurtainsSpeed)
+	cargaEscenaFinArcade("GameOver")
+
+
+## Carga GameOver o EndingArcadeMode dejando el menú de PC listo para su "Volver" con teclado
+static func cargaEscenaFinArcade(escena: String) -> void:
+	GameManager.loadSceneFromGame = true
+	GameManager.currentGameState = GameManager.GameState.InCredits
+	GameManager.currentMenuItem = GameManager.MenuItem.ArcadeMode_Back
+	SceneManager.LoadScene(escena)
+
+
+## Muestra en la UI el número de truenos (GodGoku) disponibles en el modo arcade, como "x3"
+static func numberOfThundersSetNumber(number: int) -> void:
+	if numberOfThundersText != null:
+		numberOfThundersText.text = "x" + str(number)
+
+
+## Tras initialDelay segundos actualiza el número de truenos y lo resalta con colorArg y su animación durante wait segundos
+func animateNumberOfThunders(initialDelay: float, number: int, colorArg: Color, wait: float) -> void:
+	await get_tree().create_timer(initialDelay, false).timeout #que se note después del rótulo de tiempo
+	numberOfThundersSetNumber(number)
+	var initialColor := numberOfThundersText.get_theme_color("font_color")
+	numberOfThundersText.add_theme_color_override("font_color", colorArg) #Text.color
+	numberOfThundersTextAnimator.active = true
+	AudioManager.PlayLevelUp()
+	await get_tree().create_timer(wait, false).timeout
+	numberOfThundersTextAnimator.active = false
+	numberOfThundersText.scale = Vector2.ONE
+	numberOfThundersText.add_theme_color_override("font_color", initialColor)
+
+
+func _timerDelArcade() -> Timer:
+	if _timerArcade == null:
+		_timerArcade = Timer.new()
+		_timerArcade.name = "Invoke_updateTimer"
+		_timerArcade.one_shot = true
+		_timerArcade.timeout.connect(updateTimer)
+		add_child(_timerArcade)
+	return _timerArcade
 
 
 # --- Utilidades de Unity ---

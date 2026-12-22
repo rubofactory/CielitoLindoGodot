@@ -32,10 +32,29 @@ func _initialize() -> void:
 	var nombres := []
 	for h in main.get_children():
 		nombres.append(String(h.name))
-	comprueba(nombres == ["Main Camera", "Grid", "LevelManager", "InGameCanvas", "LevelCompletedText", "Lightning",
-			"KeyControlCanvas", "CurtainsManager", "LevelEditor", "UIManager", "GameInputManager", "EscapeGotoTitle", "CoPlayer",
-			"Player"],
+	comprueba(nombres == ["Main Camera", "Global Light 2D", "Grid", "LevelManager", "InGameCanvas", "LevelCompletedText",
+			"Lightning", "KeyControlCanvas", "CurtainsManager", "LevelEditor", "UIManager", "GameInputManager", "EscapeGotoTitle",
+			"CoPlayer", "Player", "CapaSinLuzGlobal"],
 			"hijos de Main: %s" % [nombres])
+	# Luz global (CanvasModulate blanco) y GodGoku en su capa sin luz global (modo-arcade-y-finales D3 y D4)
+	var luz := main.get_node("Global Light 2D") as CanvasModulate
+	comprueba(luz != null and luz.color == Color.WHITE, "Global Light 2D: CanvasModulate blanco")
+	var capaGG := main.get_node("CapaSinLuzGlobal") as CanvasLayer
+	comprueba(capaGG != null and capaGG.follow_viewport_enabled and capaGG.layer == 0, "capa de GodGoku: sigue a la cámara, capa 0")
+	var gg := main.get_node("CapaSinLuzGlobal/GodGoku") as Sprite2D
+	var lmN := main.get_node("LevelManager") as LevelManager
+	comprueba(gg != null and lmN.godGoku == gg and lmN.globalLight == luz and is_equal_approx(lmN.godGokuKillDistance, 4.0),
+			"LevelManager: godGoku, globalLight y godGokuKillDistance 4")
+	cerca(gg.position, Vector2(44.8, -12.8) * 16, "GodGoku en (44,8, 12,8)")
+	comprueba(gg.texture.resource_path.ends_with("goku_god_en_nube0001.png") and gg.z_index == 901 and gg.light_mask == 0,
+			"GodGoku: sprite, orden Default 1, sin luces")
+	var trail := gg.get_node("Trail") as Node2D
+	cerca(trail.position, Vector2(0, 16), "Trail en (0, -1)")
+	var estela := trail.get_node("TrailRenderer") as Line2D
+	comprueba(estela is EstelaUnity and is_equal_approx(estela.width, 0.4128 * 16) and is_equal_approx(estela.get("time"), 1.0)
+			and is_equal_approx(estela.get("minVertexDistance"), 1.6), "estela: ancho 0,4128, 1 s, distancia mínima 0,1")
+	comprueba(estela.gradient.colors[0].is_equal_approx(Color(0.9961, 0.9961, 0.3412)) and estela.gradient.colors[1] == Color.WHITE
+			and estela.z_index == 900 and estela.end_cap_mode == Line2D.LINE_CAP_ROUND, "estela: degradado amarillo a blanco, detrás de GodGoku")
 	# Posiciones guardadas en la escena (Start las cambia en el primer fotograma)
 	var cam: Camera2D = main.get_node("Main Camera")
 	cerca(cam.position, Vector2(15, -42) * PX, "posición de la cámara")

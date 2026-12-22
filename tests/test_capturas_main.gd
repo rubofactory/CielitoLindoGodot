@@ -6,6 +6,8 @@
 ## Y, de elementos-de-nivel, la explosión del terreno, el salpicón de lava, un santo subiendo con la luz celestial y
 ## una gárgola semitransparente, en niveles de usuario hechos a medida; mide además el tiempo por fotograma en el
 ## nivel 200.
+## Y, de modo-arcade-y-finales, el GodGoku en mitad del cruce con la luz global a 1, 1,5 y 0,5 (D3): comprueba
+## que un CanvasModulate por encima de 1 aclara el mundo y por debajo lo oscurece, y que no toca a GodGoku.
 ## Usa su propia carpeta de datos: no toca el progreso del jugador.
 extends SceneTree
 
@@ -80,6 +82,7 @@ func _initialize() -> void:
 
 	await _tiempoNivel200()
 	await _elementos()
+	await _godGoku()
 
 	await AyudaPruebas.cierra(self, main)
 	if fallos == 0:
@@ -148,3 +151,54 @@ func _elementos() -> void:
 	AyudaPruebas.instanciaEn("T", 5, 7).call("Dissolve")
 	await AyudaPruebas.fotogramas(self, 15)
 	await captura("gargola_semitransparente")
+
+
+## Brillo medio (media de r, g y b) de un rectángulo de la imagen
+func _brillo(img: Image, r: Rect2i) -> float:
+	var suma := 0.0
+	for y in range(r.position.y, r.end.y, 4):
+		for x in range(r.position.x, r.end.x, 4):
+			var c := img.get_pixel(x, y)
+			suma += c.r + c.g + c.b
+	return suma / (3.0 * ceili(r.size.x / 4.0) * ceili(r.size.y / 4.0))
+
+
+func _imagen() -> Image:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	return root.get_texture().get_image()
+
+
+## GodGoku en mitad del cruce (sin parpadeo, para fijar la luz), con la luz global a 1, 1,5 y 0,5
+func _godGoku() -> void:
+	await abre_main(1, GameManager.GameState.InGame)
+	var lm := LevelManager.instance
+	var camX := LevelManager._aUnity(lm.MainCamera.global_position).x
+	lm.moveGodGoku(16.0, false)
+	await _hasta(func(): return LevelManager._aUnity(lm.godGoku.global_position).x <= camX + 4, 200)
+	var brillos := {}
+	var godGokuBrillo := {}
+	var tam := root.get_texture().get_size()
+	for v in [1.0, 1.5, 0.5]:
+		lm.globalLight.color = Color(v, v, v)
+		var img: Image = await _imagen()
+		var pos := lm.godGoku.get_global_transform_with_canvas().origin
+		var gg := Rect2i(Vector2i(pos) + Vector2i(-6, -6), Vector2i(12, 12)).intersection(Rect2i(Vector2i.ZERO, tam))
+		brillos[v] = _brillo(img, Rect2i(0, int(tam.y * 0.2), int(tam.x * 0.25), int(tam.y * 0.6)))
+		godGokuBrillo[v] = _brillo(img, gg)
+		var ruta := CARPETA.path_join("godgoku_luz_%s.png" % str(v).replace(".", "_"))
+		if img.save_png(ruta) != OK:
+			fallos += 1
+			printerr("FALLO: no se pudo guardar ", ruta)
+		else:
+			print("captura: ", ProjectSettings.globalize_path(ruta))
+	print("brillo del mundo con la luz a 1 / 1,5 / 0,5: %.3f / %.3f / %.3f; GodGoku: %.3f / %.3f / %.3f" % [
+			brillos[1.0], brillos[1.5], brillos[0.5], godGokuBrillo[1.0], godGokuBrillo[1.5], godGokuBrillo[0.5]])
+	if not (brillos[1.5] > brillos[1.0] * 1.2 and brillos[0.5] < brillos[1.0] * 0.8):
+		fallos += 1
+		printerr("FALLO: el CanvasModulate no aclara por encima de 1 o no oscurece por debajo")
+	if absf(godGokuBrillo[1.5] - godGokuBrillo[1.0]) > 0.05 or absf(godGokuBrillo[0.5] - godGokuBrillo[1.0]) > 0.05:
+		fallos += 1
+		printerr("FALLO: la luz global cambia a GodGoku (tiene material Unlit)")
+	lm.globalLight.color = Color.WHITE
+	await AyudaPruebas.fotogramas(self, 120)

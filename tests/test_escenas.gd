@@ -1,4 +1,4 @@
-## Prueba de SceneManager y de la escena principal (main-escena-y-niveles 4.1; menus 2.3, design D6).
+## Prueba de SceneManager y de la escena principal (main-escena-y-niveles 4.1; menus 2.3; modo-arcade-y-finales 5.3, design D6).
 ## godot --headless --path . --script res://tests/test_escenas.gd
 extends SceneTree
 
@@ -22,17 +22,18 @@ func _initialize() -> void:
 	comprueba(not ResourceLoader.exists("res://scenes/Arranque.tscn"), "ya no existe la escena provisional Arranque")
 	# Rutas
 	comprueba(SceneManager.RutaDeEscena("Main") == "res://scenes/Main.tscn", "ruta de Main")
-	# Escena aún no portada: se vuelve al título con InTitle
-	comprueba(not ResourceLoader.exists(SceneManager.RutaDeEscena("Ending10")), "Ending10 aún no portada")
+	# Ya están todas las escenas que carga el juego: Ending10 se abre (modo-arcade-y-finales D6)
+	for nombre in ["Ending10", "Ending10Free", "GameOver", "EndingArcadeMode"]:
+		comprueba(ResourceLoader.exists(SceneManager.RutaDeEscena(nombre)), "%s portada" % nombre)
 	GameManager.currentGameState = GameManager.GameState.InGame
 	SceneManager.LoadScene("Ending10")
 	comprueba(SceneManager.ultimaEscenaPedida == "Ending10", "registra la escena pedida")
-	comprueba(current_scene == null or current_scene.scene_file_path != "res://scenes/Title.tscn",
+	comprueba(current_scene == null or current_scene.scene_file_path != "res://scenes/Ending10.tscn",
 		"el cambio de escena es diferido, como en Unity")
 	await scene_changed
-	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn",
-		"Ending10 se desvía a Title (%s)" % (current_scene.scene_file_path if current_scene else "null"))
-	comprueba(GameManager.currentGameState == GameManager.GameState.InTitle, "el desvío pone InTitle")
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Ending10.tscn",
+		"se abre Ending10 (%s)" % (current_scene.scene_file_path if current_scene else "null"))
+	comprueba(GameManager.currentGameState == GameManager.GameState.InGame, "LoadScene no cambia el estado")
 	# soloRegistrar apunta sin cambiar de escena
 	var antes := current_scene
 	SceneManager.soloRegistrar = true

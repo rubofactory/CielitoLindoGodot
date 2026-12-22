@@ -26,7 +26,7 @@ func _initialize() -> void:
 	await _nivel1("en", "Level 1 completed!")
 	await _nivelDeUsuario()
 	await _unoDeDos()
-	await _nivel200()
+	await _ultimoNivel()
 
 	await AyudaPruebas.cierra(self, main)
 	print("test_victoria: %s" % ("OK" if fallos == 0 else "%d FALLOS" % fallos))
@@ -143,24 +143,33 @@ func _unoDeDos() -> void:
 	comprueba(LevelManager.demonsText.text == I18n.Fields["Main.InGameCanvas.DemonsText.text.daemons"] + "1", "texto '%s'" % LevelManager.demonsText.text)
 
 
-## Nivel 200 de la versión de pago con el resto resueltos: tras completarlo se pide Ending10
-func _nivel200() -> void:
-	for n in range(1, 200):
-		var s := LevelStatus.new()
-		s.levelState = LevelManager.LevelResolution.Resolved
-		LevelManager.levelStatusArray[n - 1] = s
-	LevelManager.levelStatusArray[199] = null
-	LevelManager.nivel = 200
-	LevelManager.cargaYDibujaNivel()
-	await AyudaPruebas.fotogramas(self, 10)
-	SceneManager.escenasPedidas.clear()
-	LevelManager.killAllDaemons()
-	comprueba(await hasta(func(): return LevelManager.levelInGameStatus == 1, 150), "nivel 200 completado (%d enemigos)" % LevelManager.demonsAlive)
-	comprueba(rotulo().text == "¡Nivel 200 completado!", "rótulo del nivel 200 (%s)" % rotulo().text)
-	comprueba(await hasta(func(): return not SceneManager.escenasPedidas.is_empty(), 300), "se pide una escena")
-	comprueba(SceneManager.escenasPedidas.size() > 0 and SceneManager.escenasPedidas[0] == "Ending10", "se pide Ending10 (%s)" % [SceneManager.escenasPedidas])
-	# Ending10 aún no está portada: SceneManager vuelve a Title, que se cierra como Main
-	if current_scene == null or current_scene.scene_file_path != "res://scenes/Title.tscn":
+## Último nivel con el resto resueltos: tras completarlo se pide Ending10Free en la Lite (nivel 50, solo se apunta la
+## escena) y Ending10 en la de pago (nivel 200), que se abre
+func _ultimoNivel() -> void:
+	for licencia in [GameManager.GameLicense.Free, GameManager.GameLicense.Pay]:
+		GameManager.gameLicense = licencia
+		GameManager.nivelMax = GameManager.calculateNivelMax()
+		var pago: bool = licencia == GameManager.GameLicense.Pay
+		var ultimo := GameManager.nivelMax
+		var final: String = "Ending10" if pago else "Ending10Free"
+		comprueba(ultimo == (200 if pago else GameManager.nivelMaxInFreeMode), "último nivel de la versión (%d)" % ultimo)
+		for n in range(1, 201):
+			var s := LevelStatus.new()
+			s.levelState = LevelManager.LevelResolution.Resolved
+			LevelManager.levelStatusArray[n - 1] = s if n < ultimo else null
+		LevelManager.nivel = ultimo
+		LevelManager.cargaYDibujaNivel()
+		await AyudaPruebas.fotogramas(self, 10)
+		SceneManager.escenasPedidas.clear()
+		SceneManager.soloRegistrar = not pago
+		LevelManager.killAllDaemons()
+		comprueba(await hasta(func(): return LevelManager.levelInGameStatus == 1, 150), "nivel %d completado (%d enemigos)" % [ultimo, LevelManager.demonsAlive])
+		comprueba(rotulo().text == "¡Nivel %d completado!" % ultimo, "rótulo del nivel %d (%s)" % [ultimo, rotulo().text])
+		comprueba(await hasta(func(): return not SceneManager.escenasPedidas.is_empty(), 300), "se pide una escena")
+		comprueba(SceneManager.escenasPedidas.size() > 0 and SceneManager.escenasPedidas[0] == final, "se pide %s (%s)" % [final, SceneManager.escenasPedidas])
+		SceneManager.soloRegistrar = false
+	if current_scene == null or current_scene.scene_file_path != "res://scenes/Ending10.tscn":
 		await scene_changed
-	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn", "sin Ending10 se vuelve al título")
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Ending10.tscn",
+		"se abre Ending10 (%s)" % (current_scene.scene_file_path if current_scene else "null"))
 	main = current_scene

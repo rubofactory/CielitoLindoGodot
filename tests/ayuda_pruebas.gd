@@ -112,14 +112,14 @@ static func celda(col: int, fila: int) -> Vector2:
 
 ## Abre Main en partida en el nivel 1, en modo de depuración, con su propia carpeta de datos y las fuentes de
 ## sonido del personaje y de los elementos (interfaz, rocas, Muerte, puertas, terreno, demonios, gárgolas y santos)
-## sustituidas por espías. Devuelve Main.
-static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
+## sustituidas por espías. Con arcade, en modo arcade (sin depuración). Devuelve Main.
+static func abreMain(arbol: SceneTree, nombre: String, arcade: bool = false) -> Node2D:
 	carpetaDeDatos(nombre)
 	preferenciasDePrueba(nombre)
 	I18n.idiomaDelSistemaForzado = "es"
 	I18n.LoadLanguage()
-	GameManager.arcadeMode = false
-	GameManager.debugMode = true
+	GameManager.arcadeMode = arcade
+	GameManager.debugMode = not arcade
 	GameManager.players = 1
 	GameManager.gameLicense = GameManager.GameLicense.Pay
 	GameManager.nivelMax = GameManager.calculateNivelMax()
@@ -127,6 +127,7 @@ static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
 	GameManager.currentLevelLeidoDelProgreso = true
 	GameManager.currentGameState = GameManager.GameState.InGame
 	await arbol.process_frame # AudioManager.instance se asigna en su _ready
+	GameManager.debugMode = not arcade # GameManager._ready lo pone según la build si es su primer fotograma
 	espiaFuentes(["UISource", "rockSource", "deathSource", "doorSource", "terrainSource", "demonSource",
 			"gargoyleSource", "saintSource"])
 	var main: Node2D = load("res://scenes/Main.tscn").instantiate()

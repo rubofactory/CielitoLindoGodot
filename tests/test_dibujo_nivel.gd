@@ -299,8 +299,8 @@ func _juego_completado() -> void:
 	LevelManager.nivel = 200
 	LevelManager.siguienteNivel()
 	comprueba(SceneManager.ultimaEscenaPedida == "Ending10", "juego completado: Ending10 (%s)" % SceneManager.ultimaEscenaPedida)
-	await scene_changed # Ending10 aún no está portada: SceneManager vuelve a Title
-	comprueba(current_scene.scene_file_path == "res://scenes/Title.tscn", "juego completado: sin Ending10 se vuelve al título")
+	await scene_changed
+	comprueba(current_scene.scene_file_path == "res://scenes/Ending10.tscn", "juego completado: se abre Ending10")
 	main = null
 	if is_instance_valid(CurtainsManager.instance):
 		CurtainsManager.instance.free()

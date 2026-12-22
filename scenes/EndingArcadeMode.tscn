@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_4dvul"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="2_q6jj6"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="3_4kodq"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="4_cmqik"]
+[ext_resource type="Script" path="res://scripts/UpdateCounters.gd" id="5_72jlg"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="6_uk0ir"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="7_17oxp"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="8_nb7rr"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="9_lujn4"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="10_2dgkh"]
+[ext_resource type="Script" path="res://scripts/PlayAudioForArcadeModeEndingScene.gd" id="11_k1rnb"]
+[ext_resource type="Script" path="res://scripts/OpenCourtainsOnSceneLoad.gd" id="12_1aeje"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="13_fgffj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2rqq7"]
+line_spacing = -1.0
+font = ExtResource("2_q6jj6")
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_5mljj"]
+line_spacing = -1.0
+font = ExtResource("2_q6jj6")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_kguv8"]
+line_spacing = -1.0
+font = ExtResource("2_q6jj6")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wltp6"]
+line_spacing = -1.0
+font = ExtResource("2_q6jj6")
+font_size = 48
+
+[node name="EndingArcadeMode" type="Node2D" unique_id=69953049]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=2128346922 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_4dvul")
+backgroundColor = Color(0.3962, 0, 0.0093, 1)
+
+[node name="MessageText" type="Node2D" parent="." unique_id=472486681]
+z_index = 900
+position = Vector2(0, -64)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="MessageText" unique_id=713615928]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="MessageText/TextMesh" unique_id=730733727]
+light_mask = 0
+offset_left = -480.0
+offset_top = -80.5
+offset_right = 480.0
+offset_bottom = 80.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "¡Has terminado el juego
+en el modo arcade!"
+label_settings = SubResource("LabelSettings_2rqq7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="MessageText" unique_id=1770586244]
+script = ExtResource("3_4kodq")
+I18nKey = "EndingArcadeMode.MessageText.text"
+
+[node name="LevelsCompletedText" type="Node2D" parent="." unique_id=201307555]
+z_index = 900
+position = Vector2(0, 16)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="LevelsCompletedText" unique_id=1849686797]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelsCompletedText/TextMesh" unique_id=913278160]
+light_mask = 0
+offset_left = -288.0
+offset_top = -48.0
+offset_right = 288.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Niveles completados: 0"
+label_settings = SubResource("LabelSettings_5mljj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackText" type="Node2D" parent="." unique_id=1851987982]
+z_index = 900
+position = Vector2(0, 104.64)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1465882984]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=2509047]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Volver -"
+label_settings = SubResource("LabelSettings_kguv8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=1365400309]
+script = ExtResource("3_4kodq")
+I18nKey = "EndingArcadeMode.BackText.text"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=1900437687]
+script = ExtResource("4_cmqik")
+speed = 0.08
+growFactor = 1.1
+menuItem = 19
+
+[node name="DaemonsText" type="Node2D" parent="." unique_id=846433030]
+z_index = 900
+position = Vector2(0, 48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="DaemonsText" unique_id=37779247]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="DaemonsText/TextMesh" unique_id=1644840808]
+light_mask = 0
+offset_left = -288.0
+offset_top = -48.0
+offset_right = 288.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Daemons: 0"
+label_settings = SubResource("LabelSettings_wltp6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpdateCounters" type="Node2D" parent="." unique_id=695811382]
+
+[node name="UpdateCounters" type="Node" parent="UpdateCounters" unique_id=671921591 node_paths=PackedStringArray("levelsCompletedText", "daemonsText")]
+script = ExtResource("5_72jlg")
+levelsCompletedText = NodePath("../../LevelsCompletedText")
+daemonsText = NodePath("../../DaemonsText")
+
+[node name="FondoCalaveras" parent="." unique_id=126233477 instance=ExtResource("6_uk0ir")]
+scale = Vector2(1.28, 1.28)
+
+[node name="Saint" type="Sprite2D" parent="." unique_id=521228706]
+light_mask = 0
+z_index = 900
+position = Vector2(160, 16)
+texture = ExtResource("7_17oxp")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=483596433]
+libraries/ = ExtResource("8_nb7rr")
+autoplay = &"SaintStand"
+
+[node name="Daemon" type="Sprite2D" parent="." unique_id=1992419076]
+light_mask = 0
+z_index = 700
+position = Vector2(-160, 16)
+texture = ExtResource("9_lujn4")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=1154439215]
+libraries/ = ExtResource("10_2dgkh")
+autoplay = &"DemonStand"
+
+[node name="BackGroundMusic" type="Node2D" parent="." unique_id=823236232]
+
+[node name="PlayAudioForArcadeModeEndingScene" type="Node" parent="BackGroundMusic" unique_id=1486978794]
+script = ExtResource("11_k1rnb")
+
+[node name="OpenCourtainsOnSceneLoad" type="Node" parent="BackGroundMusic" unique_id=1892571190]
+script = ExtResource("12_1aeje")
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=7996690]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1622077493]
+script = ExtResource("13_fgffj")
+destinationScene = "Title"
+selectedMenuItem = 18

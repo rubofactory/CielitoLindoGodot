@@ -210,7 +210,6 @@ var waitingSecondsInPulsations: float = 1.5 # Segundos mínimos entre dos salida
 
 ## Atiende las teclas que no mueven al personaje: nivel siguiente y anterior, recargar el nivel, salir al título
 ## y el combo de GodGoku. Solo actúa la instancia que tiene el control, para no ejecutar cada acción dos veces.
-## Lo del modo arcade y el GodGoku llega con elementos-de-nivel: se llama solo si LevelManager ya lo tiene.
 ## Fotograma en que un personaje atendió una tecla de nivel. Corrección del port: CoPlayer se procesa antes que Player
 ## y la carga del nivel devuelve el control a Player, que en el mismo fotograma vería la misma tecla otra vez
 static var _fotogramaTeclaDeNivel: int = -1
@@ -238,8 +237,8 @@ func ProcessLevelChange() -> void:
 				LevelManager.cargaYDibujaNivelFromEditor(GameManager.currentUserLevel)
 			else:
 				# Si estamos en el modo arcade, recargar tiene una penalización de tiempo
-				if GameManager.arcadeMode and LevelManager.instance.has_method("penaltyInReloadTime"):
-					LevelManager.instance.call("penaltyInReloadTime")
+				if GameManager.arcadeMode:
+					LevelManager.penaltyInReloadTime()
 				LevelManager.cargaYDibujaNivel()
 			# Parte de la solución al bug del templo
 			blockReload(0.5) # La recarga espera un tiempo mínimo para no saturar la carga desde fichero
@@ -261,10 +260,8 @@ func ProcessLevelChange() -> void:
 			AudioManager.PlayMenuClip()
 			if GameManager.arcadeMode and GameManager.arcadeModeThundersAvailable > 0:
 				GameManager.arcadeModeThundersAvailable -= 1 # Al usar el GodGoku restamos el número de truenos disponibles
-				if LevelManager.instance.has_method("numberOfThundersSetNumber"):
-					LevelManager.instance.call("numberOfThundersSetNumber", GameManager.arcadeModeThundersAvailable)
-			if LevelManager.instance.has_method("GodGoku"):
-				LevelManager.instance.call("GodGoku")
+				LevelManager.numberOfThundersSetNumber(GameManager.arcadeModeThundersAvailable)
+			LevelManager.GodGoku()
 
 
 # --- Detección del entorno ---

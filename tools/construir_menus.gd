@@ -8,9 +8,10 @@
 ##   escala = escala del Transform * 16 / PPU. Filtro lineal si la textura es bilineal en Unity (.port/notas.md).
 ##   Si el GameObject tiene hijos, Node2D con el Transform y el Sprite2D como hijo "SpriteRenderer".
 ## - Cada MonoBehaviour del juego -> nodo hijo con el nombre del componente, su script de scripts/ y sus campos.
+##   Un campo que apunta a otro GameObject ("->Nombre (Componente)") se resuelve al nodo de ese GameObject.
 ##   Un MonoBehaviour desactivado no se porta: en estas escenas no hace nada (sus colliders también lo están).
 ## - BoxCollider2D activo -> Area2D "BoxCollider2D" (BoxCollider2DRaton.gd) que reparte OnMouseDown (design D4).
-## - Prefab FondoCalaveras -> instancia con la posición y la escala de sus overrides.
+## - Prefab FondoCalaveras -> instancia con la posición, la escala y el color del SpriteRenderer de sus overrides.
 ## - Orden de dibujo: todo está en la sorting layer Default con orden 0, así que Unity ordena por la Z (lo más lejano
 ##   primero). Los hijos de la raíz se reordenan por Z decreciente; z_index queda como en Main.
 ## - No se portan: GameManager, PersistenceManager, AudioManager, CursorVisibility, FPSLimitter y AspectUtility
@@ -18,7 +19,8 @@
 ##   inactivos se portan como inactivos.
 extends "res://tools/construccion_comun.gd"
 
-const ESCENAS := ["Logo", "Title", "Options", "Language", "DeleteProgress", "InfoScrolled", "Intro10", "Intro20", "Intro30"]
+const ESCENAS := ["Logo", "Title", "Options", "Language", "DeleteProgress", "InfoScrolled", "Intro10", "Intro20", "Intro30",
+		"Ending10", "Ending10Free", "GameOver", "EndingArcadeMode"]
 const VOLCADOS := "res://.port/tmp/"
 const SALIDA := "res://scenes/"
 const SCRIPTS := "res://scripts/"
@@ -33,6 +35,9 @@ const COMP_NO_SCRIPT := ["Transform", "RectTransform", "Camera", "AudioListener"
 const CAMPOS_IGNORADOS := ["ButtonNEXT_SCENE"]
 
 var _sprites: Dictionary
+## Campos de componentes que apuntan a otro GameObject ("->Nombre (Componente)"): [nodo del script, campo, nombre].
+## Se resuelven al terminar la escena, cuando ya están todos sus nodos
+var _referencias: Array = []
 
 
 func _init() -> void:
@@ -80,6 +85,13 @@ func _escena(nombre: String) -> void:
 		if n != null:
 			_raiz.add_child(n)
 	_ordenaPorZ()
+	for r in _referencias:
+		var destino := _raiz.find_child(r[2], true, false)
+		if destino == null:
+			_error("%s.%s: no se encuentra %s" % [r[0].name, r[1], r[2]])
+		else:
+			r[0].set(r[1], destino)
+	_referencias.clear()
 	_guarda(SALIDA + nombre + ".tscn")
 
 
@@ -231,6 +243,23 @@ func _instanciaDePrefab(go: Dictionary) -> Node:
 	if ov.has(t + "m_LocalScale.x"):
 		n.scale = Vector2(float(ov[t + "m_LocalScale.x"]), float(ov[t + "m_LocalScale.y"])) * ppu
 	n.set_meta("z_unity", float(ov.get(t + "m_LocalPosition.z", 0)))
+	# Overrides del SpriteRenderer raíz: el color (canal a canal, como los guarda Unity) va a self_modulate; el
+	# sprite solo se admite si es el mismo del prefab (Ending10 lo repite junto a su alfa 1)
+	var sr := raiz + " (SpriteRenderer) :: "
+	for clave in ov:
+		if not String(clave).begins_with(sr):
+			continue
+		var campo := String(clave).trim_prefix(sr)
+		var sp := n as Sprite2D
+		if campo.begins_with("m_Color.") and sp != null:
+			var c := sp.self_modulate
+			c[["r", "g", "b", "a"].find(campo.trim_prefix("m_Color."))] = float(ov[clave])
+			sp.self_modulate = c
+		elif campo == "m_Sprite" and sp != null and sp.texture != null \
+				and String(ov[clave]).trim_prefix("asset:").get_file() == sp.texture.resource_path.get_file():
+			pass
+		else:
+			_error("%s: override del SpriteRenderer no portado: %s = %s" % [go["name"], campo, ov[clave]])
 	return n
 
 
@@ -269,6 +298,10 @@ func _componentesScript(n: Node, go: Dictionary) -> void:
 				_error("%s.%s: el script no tiene ese campo" % [tipo, campo])
 				continue
 			var v = c[campo]
+			if v is String and String(v).begins_with("->"):
+				# Referencia a otro GameObject de la escena: el nodo del GameObject (el del TextMesh, por ejemplo)
+				_referencias.append([s, campo, String(v).trim_prefix("->").split(" (")[0]])
+				continue
 			match typeof(actual):
 				TYPE_BOOL:
 					v = int(v) != 0

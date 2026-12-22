@@ -1,9 +1,9 @@
-## Capturas de las escenas de menú para compararlas a ojo con la versión Unity (menus 3.2 y 6.2).
+## Capturas de las escenas de menú para compararlas a ojo con la versión Unity (menus 3.2 y 6.2; modo-arcade-y-finales 5.4).
 ## Necesita ventana real (NO usar --headless):
 ##   godot --path . --script res://tests/test_capturas_menus.gd [-- en]
 ## Guarda en user://capturas_menus/ cada pantalla portada, en castellano (o en el idioma pasado tras --), con la
-## opción de menú con la que se llega a ella. El título también en la versión Lite. Las escenas que aún no existen
-## se saltan.
+## opción de menú con la que se llega a ella. El título también en la versión Lite. GameOver y EndingArcadeMode, con
+## 12 niveles y 30 daemons. Las escenas que aún no existen se saltan.
 ## Usa su propia carpeta de datos: no toca el progreso ni las preferencias del jugador.
 extends SceneTree
 
@@ -75,6 +75,18 @@ func _initialize() -> void:
 	for n in ["Intro10", "Intro20", "Intro30"]:
 		if await abre(n, GameManager.GameState.InIntro, GameManager.MenuItem.StartAtLevel, 8.0):
 			await captura(n.to_lower() + "_8s")
+	# Finales del modo historia, con el texto ya escrito en buena parte, como las intros
+	for n in ["Ending10", "Ending10Free"]:
+		if await abre(n, GameManager.GameState.InTitle, GameManager.MenuItem.StartAtLevel, 8.0):
+			await captura(n.to_lower() + "_8s")
+	# Fin del arcade con los contadores fijados, abiertas como desde el editor de Unity (sin venir de la partida,
+	# así que sin telón), con «Volver» resaltada
+	GameManager.arcadeModeLevelsCounter = 12
+	GameManager.arcadeModeDaemonsCounter = 30
+	GameManager.loadSceneFromGame = false
+	for n in ["GameOver", "EndingArcadeMode"]:
+		if await abre(n, GameManager.GameState.InCredits, GameManager.MenuItem.ArcadeMode_Back, 2.0):
+			await captura(n.to_lower() + "_2s")
 
 	if is_instance_valid(escena):
 		await AyudaPruebas.cierra(self, escena)

@@ -1,14 +1,12 @@
 ## Port de UnityEngine.SceneManagement.SceneManager.LoadScene(nombre): la escena "X" es res://scenes/X.tscn.
 ## Como en Unity, el cambio se hace al final del fotograma: change_scene_to_file saca la escena actual del árbol
 ## en el acto, así que se llama diferido y el código que sigue a LoadScene aún ve la escena actual.
-##
-## Escenas aún no portadas (los finales y GameOver hasta su cambio; design D6 de menus): se avisa en el log y se
-## vuelve al título, que es lo más parecido a terminar y volver al menú.
+## Una escena que no existe da error al cargarla, como cualquier otro recurso que falta (design D6 de
+## modo-arcade-y-finales).
 class_name SceneManager
 extends RefCounted
 
 const CARPETA := "res://scenes/"
-const ESCENA_SIN_PORTAR := "Title" # escena a la que se va si la pedida no existe
 
 ## Última escena pedida, tal como la pidió el código portado (para las pruebas)
 static var ultimaEscenaPedida: String = ""
@@ -24,13 +22,8 @@ static func LoadScene(sceneName: String) -> void:
 	escenasPedidas.append(sceneName)
 	if soloRegistrar:
 		return
-	var ruta := RutaDeEscena(sceneName)
-	if not ResourceLoader.exists(ruta):
-		push_warning("SceneManager: la escena %s aún no está portada; se vuelve a %s" % [sceneName, ESCENA_SIN_PORTAR])
-		ruta = RutaDeEscena(ESCENA_SIN_PORTAR)
-		GameManager.currentGameState = GameManager.GameState.InTitle
 	var arbol := Engine.get_main_loop() as SceneTree
-	arbol.change_scene_to_file.call_deferred(ruta)
+	arbol.change_scene_to_file.call_deferred(RutaDeEscena(sceneName))
 
 
 static func RutaDeEscena(sceneName: String) -> String:
