@@ -1,0 +1,395 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_pn0ay"]
+[ext_resource type="Script" path="res://scripts/OpenCourtainsOnSceneLoad.gd" id="2_awox1"]
+[ext_resource type="Script" path="res://scripts/PlayAudioForScene.gd" id="3_uo2iq"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="4_33xj2"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="5_nslpc"]
+[ext_resource type="Script" path="res://scripts/DebugMode.gd" id="6_f4u0r"]
+[ext_resource type="Script" path="res://scripts/LevelNumber.gd" id="7_daqq4"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="8_rxdtn"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="9_vn7wy"]
+[ext_resource type="Script" path="res://scripts/DisableInLiteVersion.gd" id="10_ddf2s"]
+[ext_resource type="Script" path="res://scripts/FreeBannerBehaviour.gd" id="11_d3dnu"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4b.png" id="12_qoxrx"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4c.png" id="13_1xrny"]
+[ext_resource type="Script" path="res://scripts/ApplicationQUIT.gd" id="14_bh3hs"]
+[ext_resource type="Script" path="res://scripts/CurtainsManager.gd" id="15_jvwf4"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteA_Unlit.tscn" id="16_gjcie"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteA_Unlit.tscn" id="17_jmfbe"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteA_Unlit.tscn" id="18_03ptv"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteA_Unlit.tscn" id="19_plfhb"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteA_Unlit.tscn" id="20_k2omh"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteB_Unlit.tscn" id="21_a5b4s"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteB_Unlit.tscn" id="22_63gyn"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteB_Unlit.tscn" id="23_rw3te"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteB_Unlit.tscn" id="24_uu6d8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteB_Unlit.tscn" id="25_5ctxk"]
+[ext_resource type="Script" path="res://scripts/MenuItemRoll.gd" id="26_4tfvx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7xdyw"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 128
+
+[sub_resource type="LabelSettings" id="LabelSettings_2t3i1"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jtvd7"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mynpl"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jrqwa"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vvytw"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5b5nw"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tnv0x"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 64
+font_color = Color(1, 0.6627451, 0.13725491, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_m6ycs"]
+line_spacing = -1.0
+font = ExtResource("5_nslpc")
+font_size = 32
+
+[node name="Title" type="Node2D" unique_id=611328264]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1916184847 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_pn0ay")
+backgroundColor = Color(0.0022, 0.0082, 0.0189, 1)
+
+[node name="OpenCourtainsOnSceneLoad" type="Node" parent="Main Camera" unique_id=1085601955]
+script = ExtResource("2_awox1")
+
+[node name="PlayAudioForScene" type="Node" parent="Main Camera" unique_id=1158681701]
+script = ExtResource("3_uo2iq")
+
+[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("4_33xj2")]
+scale = Vector2(1.28, 1.28)
+
+[node name="CielitoLindoText" type="Node2D" parent="." unique_id=617715721]
+z_index = 900
+position = Vector2(0, -93.28)
+scale = Vector2(0.4, 0.4)
+
+[node name="TextMesh" type="Node2D" parent="CielitoLindoText" unique_id=1571372770]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="CielitoLindoText/TextMesh" unique_id=572517289]
+light_mask = 0
+offset_left = -768.0
+offset_top = -128.0
+offset_right = 768.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Cielito Lindo"
+label_settings = SubResource("LabelSettings_7xdyw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DebugMode" type="Node" parent="CielitoLindoText" unique_id=332867467]
+script = ExtResource("6_f4u0r")
+
+[node name="StartAtLevelText" type="Node2D" parent="." unique_id=2063225764 groups=["StartAtLevelText"]]
+z_index = 900
+position = Vector2(0, -39.2)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="StartAtLevelText" unique_id=721350504]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="StartAtLevelText/TextMesh" unique_id=2019810525]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Empezar en nivel 1 -"
+label_settings = SubResource("LabelSettings_2t3i1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelNumber" type="Node" parent="StartAtLevelText" unique_id=924509145]
+script = ExtResource("7_daqq4")
+
+[node name="MenuItemPCBehaviour" type="Node" parent="StartAtLevelText" unique_id=1589361785]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+
+[node name="SelectLevelText" type="Node2D" parent="." unique_id=700046769]
+z_index = 900
+position = Vector2(0, -8.96)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="SelectLevelText" unique_id=1362282458]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="SelectLevelText/TextMesh" unique_id=1219043034]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Seleccionar nivel -"
+label_settings = SubResource("LabelSettings_jtvd7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="SelectLevelText" unique_id=991385173]
+script = ExtResource("9_vn7wy")
+I18nKey = "Title.SelectLevelText.text.chooseLevel"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="SelectLevelText" unique_id=1646088854]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+menuItem = 1
+
+[node name="ArcadeModeText" type="Node2D" parent="." unique_id=2088487049]
+z_index = 900
+position = Vector2(0, 21.28)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="ArcadeModeText" unique_id=1189393206]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="ArcadeModeText/TextMesh" unique_id=2137994652]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Modo arcade -"
+label_settings = SubResource("LabelSettings_mynpl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="ArcadeModeText" unique_id=892495424]
+script = ExtResource("9_vn7wy")
+I18nKey = "Title.ArcadeModeText.text.arcadeMode"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="ArcadeModeText" unique_id=353545538]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+menuItem = 18
+
+[node name="LevelEditorText" type="Node2D" parent="." unique_id=971457485]
+z_index = 900
+position = Vector2(0, 51.68)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="LevelEditorText" unique_id=1386105199]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditorText/TextMesh" unique_id=260468580]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Editor de niveles -"
+label_settings = SubResource("LabelSettings_jrqwa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="LevelEditorText" unique_id=2123437412]
+script = ExtResource("9_vn7wy")
+I18nKey = "Title.LevelEditorText.text.levelEditor"
+
+[node name="DisableInLiteVersion" type="Node" parent="LevelEditorText" unique_id=1982513432]
+script = ExtResource("10_ddf2s")
+
+[node name="MenuItemPCBehaviour" type="Node" parent="LevelEditorText" unique_id=415884822]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+menuItem = 2
+
+[node name="OptionsText" type="Node2D" parent="." unique_id=264594700]
+z_index = 900
+position = Vector2(0, 81.92)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="OptionsText" unique_id=1706088898]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="OptionsText/TextMesh" unique_id=203307740]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Opciones -"
+label_settings = SubResource("LabelSettings_vvytw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="OptionsText" unique_id=1064681568]
+script = ExtResource("9_vn7wy")
+I18nKey = "Title.OptionsText.text.options"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="OptionsText" unique_id=813392458]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+menuItem = 3
+
+[node name="InfoText" type="Node2D" parent="." unique_id=590041879]
+z_index = 900
+position = Vector2(0, 112.16)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="InfoText" unique_id=1474938876]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="InfoText/TextMesh" unique_id=264754905]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Info -"
+label_settings = SubResource("LabelSettings_5b5nw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="InfoText" unique_id=1581266757]
+script = ExtResource("9_vn7wy")
+I18nKey = "Title.InfoText.text.info"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="InfoText" unique_id=1861894486]
+script = ExtResource("8_rxdtn")
+speed = 0.08
+growFactor = 1.1
+menuItem = 4
+
+[node name="FreeText" type="Node2D" parent="." unique_id=692053154]
+z_index = 900
+position = Vector2(212.16, -75.04)
+rotation = -0.25097835
+scale = Vector2(0.4, 0.4)
+
+[node name="TextMesh" type="Node2D" parent="FreeText" unique_id=1468805104]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="FreeText/TextMesh" unique_id=834098611]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Lite"
+label_settings = SubResource("LabelSettings_tnv0x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FreeBannerBehaviour" type="Node" parent="FreeText" unique_id=551164614]
+script = ExtResource("11_d3dnu")
+
+[node name="Branding" type="Node2D" parent="." unique_id=1626884160]
+process_mode = 4
+visible = false
+position = Vector2(-1.92, 131.68)
+
+[node name="Logo" type="Node2D" parent="Branding" unique_id=1683956800]
+position = Vector2(66.24, 1.216)
+scale = Vector2(0.25, 0.25)
+
+[node name="logo4b" type="Sprite2D" parent="Branding/Logo" unique_id=2056985803]
+light_mask = 0
+z_index = 901
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("12_qoxrx")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="logo4c" type="Sprite2D" parent="Branding/Logo" unique_id=1546254929]
+light_mask = 0
+z_index = 900
+position = Vector2(1.6, 1.6)
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("13_1xrny")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="TradeMark" type="Node2D" parent="Branding" unique_id=556676435]
+z_index = 900
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="Branding/TradeMark" unique_id=1337261012]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="Branding/TradeMark/TextMesh" unique_id=691799268]
+light_mask = 0
+offset_left = -192.0
+offset_top = -32.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pixels Fugit 2021"
+label_settings = SubResource("LabelSettings_m6ycs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ApplicationQUIT" type="Node2D" parent="." unique_id=1015246996]
+position = Vector2(5360, -512.48)
+
+[node name="ApplicationQUIT" type="Node" parent="ApplicationQUIT" unique_id=877701869]
+script = ExtResource("14_bh3hs")
+
+[node name="CurtainsManager" type="Node2D" parent="." unique_id=505875112]
+position = Vector2(6432, -1479.36)
+script = ExtResource("15_jvwf4")
+curtainAPrefab = Array[PackedScene]([ExtResource("16_gjcie"), ExtResource("17_jmfbe"), ExtResource("18_03ptv"), ExtResource("19_plfhb"), ExtResource("20_k2omh")])
+curtainBPrefab = Array[PackedScene]([ExtResource("21_a5b4s"), ExtResource("22_63gyn"), ExtResource("23_rw3te"), ExtResource("24_uu6d8"), ExtResource("25_5ctxk")])
+
+[node name="MenuItemRoll" type="Node2D" parent="." unique_id=750203535]
+
+[node name="MenuItemRoll" type="Node" parent="MenuItemRoll" unique_id=462447526]
+script = ExtResource("26_4tfvx")

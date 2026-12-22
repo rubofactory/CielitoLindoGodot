@@ -159,9 +159,8 @@ func _nivel200() -> void:
 	comprueba(rotulo().text == "¡Nivel 200 completado!", "rótulo del nivel 200 (%s)" % rotulo().text)
 	comprueba(await hasta(func(): return not SceneManager.escenasPedidas.is_empty(), 300), "se pide una escena")
 	comprueba(SceneManager.escenasPedidas.size() > 0 and SceneManager.escenasPedidas[0] == "Ending10", "se pide Ending10 (%s)" % [SceneManager.escenasPedidas])
-	# SceneManager desvía Ending10 a Arranque, que vuelve a abrir Main: se espera a Main y se cierra como las demás
-	if current_scene == null or current_scene.scene_file_path != "res://scenes/Main.tscn":
+	# Ending10 aún no está portada: SceneManager vuelve a Title, que se cierra como Main
+	if current_scene == null or current_scene.scene_file_path != "res://scenes/Title.tscn":
 		await scene_changed
-	if current_scene != null and current_scene.scene_file_path != "res://scenes/Main.tscn":
-		await scene_changed
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn", "sin Ending10 se vuelve al título")
 	main = current_scene

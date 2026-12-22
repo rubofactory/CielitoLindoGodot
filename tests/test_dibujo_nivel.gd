@@ -46,7 +46,7 @@ func progreso_con(resueltos: Array) -> void:
 	PersistenceManager.instance.GuardarProgresoDeNiveles(arr, 1)
 
 
-## Abre Main como al venir de Arranque, con el nivel actual y la pantalla indicados, y espera a su Start
+## Abre Main como al venir del título, con el nivel actual y la pantalla indicados, y espera a su Start
 func abre_main(nivel: int, pantalla: GameManager.GameState) -> void:
 	if is_instance_valid(main):
 		await AyudaPruebas.cierra(self, main)
@@ -299,7 +299,8 @@ func _juego_completado() -> void:
 	LevelManager.nivel = 200
 	LevelManager.siguienteNivel()
 	comprueba(SceneManager.ultimaEscenaPedida == "Ending10", "juego completado: Ending10 (%s)" % SceneManager.ultimaEscenaPedida)
-	await scene_changed # SceneManager desvía Ending10 a Arranque, que vuelve a abrir Main
+	await scene_changed # Ending10 aún no está portada: SceneManager vuelve a Title
+	comprueba(current_scene.scene_file_path == "res://scenes/Title.tscn", "juego completado: sin Ending10 se vuelve al título")
 	main = null
 	if is_instance_valid(CurtainsManager.instance):
 		CurtainsManager.instance.free()

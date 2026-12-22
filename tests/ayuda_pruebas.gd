@@ -16,6 +16,14 @@ static func carpetaDeDatos(nombre: String) -> String:
 	return carpeta
 
 
+## Pasa PlayerPrefs a user://tests/<nombre>/PlayerPrefs.cfg y vuelve a aplicar la escala de resolución con esas
+## preferencias: GameManager ya ha aplicado en su _ready la del usuario, que no debe influir en las pruebas
+static func preferenciasDePrueba(nombre: String) -> void:
+	PlayerPrefs.Recargar("user://tests/%s/PlayerPrefs.cfg" % nombre)
+	ResolutionSettings.AplicarAlArrancar()
+	ResolutionSettings.Aplicar()
+
+
 ## Para todos los sonidos y espera a que el servidor de audio suelte sus reproducciones (en su hilo, en tiempo
 ## real): si se sale con sonidos en marcha, Godot avisa de recursos sin liberar
 static func paraSonidos(arbol: SceneTree) -> void:
@@ -27,12 +35,16 @@ static func paraSonidos(arbol: SceneTree) -> void:
 	await arbol.process_frame
 
 
-## Libera Main y el CurtainsManager persistente (DontDestroyOnLoad) y para los sonidos
+## Libera la escena (Main o un menú), el CurtainsManager y el MenuItemRoll persistentes (DontDestroyOnLoad) y
+## para los sonidos
 static func cierra(arbol: SceneTree, main: Node) -> void:
 	if is_instance_valid(main):
 		main.free()
 	if is_instance_valid(CurtainsManager.instance):
 		CurtainsManager.instance.free()
+	if is_instance_valid(MenuItemRoll.instance):
+		MenuItemRoll.instance.free()
+	MenuItemRoll.instance = null
 	await paraSonidos(arbol)
 
 
@@ -103,7 +115,7 @@ static func celda(col: int, fila: int) -> Vector2:
 ## sustituidas por espías. Devuelve Main.
 static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
 	carpetaDeDatos(nombre)
-	PlayerPrefs.Recargar("user://tests/%s/PlayerPrefs.cfg" % nombre)
+	preferenciasDePrueba(nombre)
 	I18n.idiomaDelSistemaForzado = "es"
 	I18n.LoadLanguage()
 	GameManager.arcadeMode = false
@@ -115,20 +127,26 @@ static func abreMain(arbol: SceneTree, nombre: String) -> Node2D:
 	GameManager.currentLevelLeidoDelProgreso = true
 	GameManager.currentGameState = GameManager.GameState.InGame
 	await arbol.process_frame # AudioManager.instance se asigna en su _ready
-	for campo in ["UISource", "rockSource", "deathSource", "doorSource", "terrainSource", "demonSource",
-			"gargoyleSource", "saintSource"]:
-		var espia := EspiaSonido.new()
-		espia.name = "Espia_" + campo
-		espia.fuente = campo
-		AudioManager.instance.add_child(espia)
-		AudioManager.instance.set(campo, espia)
-	EspiaSonido.registro.clear()
+	espiaFuentes(["UISource", "rockSource", "deathSource", "doorSource", "terrainSource", "demonSource",
+			"gargoyleSource", "saintSource"])
 	var main: Node2D = load("res://scenes/Main.tscn").instantiate()
 	arbol.root.add_child(main)
 	arbol.current_scene = main
 	await arbol.process_frame
 	await arbol.process_frame
 	return main
+
+
+## Sustituye por espías las fuentes de AudioManager indicadas (por nombre de campo) y vacía el registro.
+## AudioManager.instance ya debe existir (se asigna en su _ready, el primer fotograma).
+static func espiaFuentes(campos: Array) -> void:
+	for campo in campos:
+		var espia := EspiaSonido.new()
+		espia.name = "Espia_" + campo
+		espia.fuente = campo
+		AudioManager.instance.add_child(espia)
+		AudioManager.instance.set(campo, espia)
+	EspiaSonido.registro.clear()
 
 
 ## Fuente de sonido que solo apunta lo que se le pide (Play y PlayOneShot), sin sonar: nada queda en el servidor
@@ -142,6 +160,9 @@ class EspiaSonido extends AudioSource:
 
 	func Play() -> void:
 		registro.append([fuente, _nombre(clip), "Play", pitch])
+
+	func PlayDelayed(_delay: float) -> void:
+		registro.append([fuente, _nombre(clip), "PlayDelayed", pitch])
 
 	static func _nombre(c: AudioStream) -> String:
 		return c.resource_path.get_file().get_basename() if c != null else ""

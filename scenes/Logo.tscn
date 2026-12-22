@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Logo.gd" id="1_5wuky"]
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="2_oqekd"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo.png" id="3_bgep7"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Square.png" id="4_ghima"]
+[ext_resource type="Script" path="res://scripts/LogoMaskFade.gd" id="5_canb4"]
+
+[node name="Logo" type="Node2D" unique_id=1756691442]
+script = ExtResource("1_5wuky")
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=477685579 groups=["MainCamera"]]
+zoom = Vector2(4.5, 4.5)
+script = ExtResource("2_oqekd")
+backgroundColor = Color(0.1451, 0.1451, 0.1451, 1)
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1653676443]
+light_mask = 0
+z_index = 900
+texture_filter = 2
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_bgep7")
+centered = false
+offset = Vector2(-372.5, -381)
+
+[node name="FadeMask" type="Sprite2D" parent="." unique_id=2062426186]
+self_modulate = Color(0, 0, 0, 1)
+light_mask = 0
+z_index = 900
+position = Vector2(0, 2.816)
+scale = Vector2(223.1228, 142.1588)
+texture = ExtResource("4_ghima")
+centered = false
+offset = Vector2(-2, -2)
+
+[node name="LogoMaskFade" type="Node" parent="FadeMask" unique_id=721804024]
+script = ExtResource("5_canb4")

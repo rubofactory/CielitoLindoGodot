@@ -21,6 +21,7 @@ func cerca(a: Vector2, b: Vector2, msg: String) -> void:
 func _initialize() -> void:
 	volcado = JSON.parse_string(FileAccess.get_file_as_string("res://.port/tmp/Main.json"))
 	AyudaPruebas.carpetaDeDatos("main_escena") # LevelManager.Start lee y guarda el progreso
+	AyudaPruebas.preferenciasDePrueba("main_escena")
 	var main: Node2D = load("res://scenes/Main.tscn").instantiate()
 	root.add_child(main)
 	current_scene = main

@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_qpnkh"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="2_6np8h"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/HistoryMode/Intro30_lite.png" id="3_c7dup"]
+[ext_resource type="Script" path="res://scripts/CanvasScaler.gd" id="4_lnlue"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="5_k5juc"]
+[ext_resource type="Script" path="res://scripts/StoryTextI18n.gd" id="6_tn2ps"]
+[ext_resource type="Script" path="res://scripts/HistoryModeInput.gd" id="7_5l3x3"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="8_ba2qd"]
+
+[node name="Intro30" type="Node2D" unique_id=664201669]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1462699287 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_qpnkh")
+backgroundColor = Color(0.029, 0, 0.0377, 1)
+
+[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("2_6np8h")]
+scale = Vector2(1.28, 1.28)
+
+[node name="Imagen" type="Sprite2D" parent="." unique_id=1196481250]
+light_mask = 0
+z_index = 900
+position = Vector2(-2.192, -47.408)
+scale = Vector2(1.333333, 1.333333)
+texture = ExtResource("3_c7dup")
+centered = false
+offset = Vector2(-113.5, -55.5)
+
+[node name="IntroInputCanvas" type="CanvasLayer" parent="." unique_id=25726637 groups=["MobileInput"]]
+
+[node name="CanvasScaler" type="Control" parent="IntroInputCanvas" unique_id=1420026669]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_lnlue")
+referenceResolution = Vector2(1600, 900)
+
+[node name="StoryText" type="Label" parent="IntroInputCanvas/CanvasScaler" unique_id=107381635]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -431.66815
+offset_top = -313.5525
+offset_right = 457.06818
+offset_bottom = -146.4475
+pivot_offset = Vector2(437.86816, 83.5525)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("5_k5juc")
+theme_override_font_sizes/font_size = 60
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+
+[node name="StoryTextI18n" type="Node" parent="IntroInputCanvas/CanvasScaler/StoryText" unique_id=304805178]
+script = ExtResource("6_tn2ps")
+storyTextKey = "Intro30.IntroInputCanvas.StoryText.text"
+
+[node name="HistoryModeInput" type="Node" parent="IntroInputCanvas" unique_id=1591180749]
+script = ExtResource("7_5l3x3")
+gameState = 1
+nameOfSceneToLoad = "Main"
+delayCargaEscena = 0.5
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=562634279]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1479377568]
+script = ExtResource("8_ba2qd")
+destinationScene = "Title"

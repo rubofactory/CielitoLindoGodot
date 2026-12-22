@@ -193,10 +193,10 @@ func _salidaConQ() -> void:
 	await pulsa("Q")
 	GameManager.currentGameState = GameManager.GameState.InTitle
 	comprueba(menus() == 1, "otra Q durante la salida: se ignora (%d sonidos)" % menus())
-	await scene_changed # se cierra el telón y se pide Title (aún no portada: SceneManager carga Arranque)
+	await scene_changed # se cierra el telón y se carga Title
 	comprueba(SceneManager.ultimaEscenaPedida == "Title", "Q: se pide Title (%s)" % SceneManager.ultimaEscenaPedida)
 	comprueba(GameManager.currentLevel == 8, "Q: continuar ofrece el nivel 8 (%d)" % GameManager.currentLevel)
 	comprueba(GameManager.loadSceneFromGame, "Q: loadSceneFromGame")
-	await scene_changed # Arranque vuelve a abrir Main; se espera a ella para cerrarla limpia
-	main = current_scene
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn", "Q: se llega al título")
+	main = current_scene # se cierra el título como Main
 	await process_frame

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/FondoCalaveras.png" id="1_bwfek"]
+
+[node name="FondoCalaveras" type="Sprite2D" unique_id=1835634780]
+self_modulate = Color(1, 1, 1, 0.4745)
+light_mask = 0
+z_index = 900
+texture_filter = 2
+scale = Vector2(3.86872, 3.86872)
+texture = ExtResource("1_bwfek")
+centered = false
+offset = Vector2(-278.5, -146)

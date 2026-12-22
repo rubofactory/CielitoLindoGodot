@@ -259,7 +259,7 @@ func Start() -> void:
 	if _startHecho:
 		return
 	_startHecho = true
-	#if UNITY_EDITOR: al lanzar Main directamente desde el editor de Godot (F6), sin pasar por Title ni Arranque
+	#if UNITY_EDITOR: al lanzar Main directamente desde el editor de Godot (F6), sin pasar por Title
 	if OS.has_feature("editor_runtime"):
 		#currentLevel valdría 1 y, al cargar el nivel, se guardaría 1 como último nivel cargado.
 		#En ese caso seguimos en el último nivel guardado.

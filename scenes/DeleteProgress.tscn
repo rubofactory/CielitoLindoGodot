@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_iu3po"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="2_8bvxt"]
+[ext_resource type="Script" path="res://scripts/BorrarProgresoListener.gd" id="3_3s25g"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="4_rplrs"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="5_b3nee"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="6_ibm8p"]
+[ext_resource type="Script" path="res://scripts/BotonCargarEscena.gd" id="7_hxh1h"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="8_b7b4q"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="9_5nlfj"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="10_ciqtc"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="11_sda41"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="12_gu7y8"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="13_8nhgj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gmm74"]
+line_spacing = -1.0
+font = ExtResource("2_8bvxt")
+font_size = 80
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8h6j"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cy860"]
+line_spacing = -1.0
+font = ExtResource("2_8bvxt")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_ba6sk"]
+line_spacing = -1.0
+font = ExtResource("2_8bvxt")
+font_size = 96
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ifmk"]
+line_spacing = -1.0
+font = ExtResource("2_8bvxt")
+font_size = 80
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bra4n"]
+size = Vector2(851.2, 102.4)
+
+[node name="DeleteProgress" type="Node2D" unique_id=1526310974]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1066060754 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_iu3po")
+backgroundColor = Color(0.3962, 0, 0.0093, 1)
+
+[node name="YES_Button" type="Node2D" parent="." unique_id=1843852849]
+z_index = 900
+position = Vector2(-96, 96)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="YES_Button" unique_id=1511740066]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="YES_Button/TextMesh" unique_id=1871708403]
+light_mask = 0
+offset_left = -480.0
+offset_top = -80.0
+offset_right = 480.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Si -"
+label_settings = SubResource("LabelSettings_gmm74")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorrarProgresoListener" type="Node" parent="YES_Button" unique_id=68388278]
+script = ExtResource("3_3s25g")
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemI18n" type="Node" parent="YES_Button" unique_id=901339742]
+script = ExtResource("4_rplrs")
+I18nKey = "DeleteProgress.YES_Button.text"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="YES_Button" unique_id=2051807303]
+script = ExtResource("5_b3nee")
+speed = 0.08
+growFactor = 1.1
+menuItem = 7
+
+[node name="BoxCollider2D" type="Area2D" parent="YES_Button" unique_id=1026538703]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_ibm8p")
+
+[node name="Forma" type="CollisionShape2D" parent="YES_Button/BoxCollider2D" unique_id=1396966305]
+shape = SubResource("RectangleShape2D_j8h6j")
+
+[node name="WarningMessage" type="Node2D" parent="." unique_id=434465446]
+z_index = 900
+position = Vector2(0, -28.8)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="WarningMessage" unique_id=706330272]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="WarningMessage/TextMesh" unique_id=564324778]
+light_mask = 0
+offset_left = -483.5
+offset_top = -60.5
+offset_right = 483.5
+offset_bottom = 60.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "¿Estás seguro de que quieres borrar el progreso?
+Perderás la información de todos los niveles que hayas
+superado y volverás a empezar el modo historia."
+label_settings = SubResource("LabelSettings_cy860")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="WarningMessage" unique_id=52907480]
+script = ExtResource("4_rplrs")
+I18nKey = "DeleteProgress.WarningMessage.text"
+
+[node name="WarningTitle" type="Node2D" parent="." unique_id=2085339953]
+z_index = 900
+position = Vector2(0, -109.28)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="WarningTitle" unique_id=258776238]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="WarningTitle/TextMesh" unique_id=1475840337]
+light_mask = 0
+offset_left = -576.0
+offset_top = -96.0
+offset_right = 576.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Atención!"
+label_settings = SubResource("LabelSettings_ba6sk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="WarningTitle" unique_id=1081090214]
+script = ExtResource("4_rplrs")
+I18nKey = "DeleteProgress.WarningTitle.text"
+
+[node name="NO_Button" type="Node2D" parent="." unique_id=1809995917]
+z_index = 900
+position = Vector2(96, 96)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="NO_Button" unique_id=1996251329]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="NO_Button/TextMesh" unique_id=1391133118]
+light_mask = 0
+offset_left = -480.0
+offset_top = -80.0
+offset_right = 480.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- No -"
+label_settings = SubResource("LabelSettings_4ifmk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonCargarEscena" type="Node" parent="NO_Button" unique_id=995452577]
+script = ExtResource("7_hxh1h")
+nombreEscenaParaCargar = "Options"
+gameState = 3
+
+[node name="MenuItemI18n" type="Node" parent="NO_Button" unique_id=1556707400]
+script = ExtResource("4_rplrs")
+I18nKey = "DeleteProgress.NO_Button.text"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="NO_Button" unique_id=1715907288]
+script = ExtResource("5_b3nee")
+speed = 0.08
+growFactor = 1.1
+menuItem = 8
+
+[node name="BoxCollider2D" type="Area2D" parent="NO_Button" unique_id=279989031]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_ibm8p")
+
+[node name="Forma" type="CollisionShape2D" parent="NO_Button/BoxCollider2D" unique_id=1308206144]
+shape = SubResource("RectangleShape2D_bra4n")
+
+[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("8_b7b4q")]
+scale = Vector2(1.28, 1.28)
+
+[node name="Saint" type="Sprite2D" parent="." unique_id=902780151]
+light_mask = 0
+z_index = 900
+position = Vector2(96, 56)
+texture = ExtResource("9_5nlfj")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=17194025]
+libraries/ = ExtResource("10_ciqtc")
+autoplay = &"SaintStand"
+
+[node name="Daemon" type="Sprite2D" parent="." unique_id=1744832727]
+light_mask = 0
+z_index = 700
+position = Vector2(-96, 56)
+texture = ExtResource("11_sda41")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=1359776077]
+libraries/ = ExtResource("12_gu7y8")
+autoplay = &"DemonStand"
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=722693772]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=821767328]
+script = ExtResource("13_8nhgj")
+destinationScene = "Options"
+selectedMenuItem = 6
+gameState = 3

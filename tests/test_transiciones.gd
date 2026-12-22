@@ -159,12 +159,12 @@ func _initialize() -> void:
 	comprueba(GameManager.currentMenuItem == GameManager.MenuItem.StartAtLevel, "Escape: opción continuar")
 	GameManager.currentLevel = 1
 	GameManager.loadSceneFromGame = false
-	await scene_changed # se cierra el telón y se pide Title (aún no portada: SceneManager carga Arranque)
+	await scene_changed # se cierra el telón y se carga Title
 	comprueba(SceneManager.ultimaEscenaPedida == "Title", "Escape: se pide Title (%s)" % SceneManager.ultimaEscenaPedida)
 	comprueba(GameManager.currentLevel == 6, "Escape: nivel 6 para continuar (%d)" % GameManager.currentLevel)
 	comprueba(GameManager.loadSceneFromGame, "Escape: loadSceneFromGame")
-	await scene_changed # Arranque vuelve a abrir Main; se espera a ella para cerrarla limpia
-	main = current_scene
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn", "Escape: se llega al título")
+	main = current_scene # se cierra el título como Main
 	await process_frame
 
 	AudioManager.instance.UISource = fuenteOriginal

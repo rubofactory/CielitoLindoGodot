@@ -1,0 +1,469 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_g2jxg"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="2_0kx0v"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="3_8s5os"]
+[ext_resource type="Script" path="res://scripts/PlayAudioForInfoScene.gd" id="4_eexlm"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Dead/dead0004.png" id="5_326vk"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Player_lib.tres" id="6_u44db"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="7_i8ks5"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4b.png" id="8_nycs1"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4c.png" id="9_fkqmd"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Logo_lib.tres" id="10_fghej"]
+[ext_resource type="Script" path="res://scripts/RollingText.gd" id="11_7jvu8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Square.png" id="12_g0qye"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Demon/demon0003.png" id="13_j4p67"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Daemon_lib.tres" id="14_opijd"]
+[ext_resource type="Script" path="res://scripts/BotonCargarEscena.gd" id="15_ati2d"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="16_njown"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="17_r2o27"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Daemons/Saint/saint0002.png" id="18_iox5m"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/Saint_lib.tres" id="19_snaam"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="20_m02ik"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mkkuc"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_7nenn"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_rta11"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_1w46b"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_d5mus"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_iyntk"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_43fsk"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_m3wy1"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 38
+
+[sub_resource type="LabelSettings" id="LabelSettings_ff4cq"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tf5wp"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3lccq"]
+line_spacing = -1.0
+font = ExtResource("2_0kx0v")
+font_size = 96
+
+[node name="InfoScrolled" type="Node2D" unique_id=1169406063]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=481430883 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_g2jxg")
+backgroundColor = Color(0, 0, 0, 1)
+
+[node name="VersionText" type="Node2D" parent="." unique_id=1644122621]
+process_mode = 4
+visible = false
+z_index = 900
+position = Vector2(155.2, 131.2)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="VersionText" unique_id=322888917]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="VersionText/TextMesh" unique_id=1180988356]
+light_mask = 0
+offset_left = -240.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "v21.04.14"
+label_settings = SubResource("LabelSettings_mkkuc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("3_8s5os")]
+scale = Vector2(1.28, 1.28)
+
+[node name="BackGroundMusic" type="Node2D" parent="." unique_id=1243992472]
+position = Vector2(-7.9824, -43.1168)
+
+[node name="PlayAudioForInfoScene" type="Node" parent="BackGroundMusic" unique_id=80928240]
+script = ExtResource("4_eexlm")
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1953640757 groups=["Player"]]
+process_mode = 4
+visible = false
+light_mask = 0
+z_index = 800
+position = Vector2(-100.8, -94.88)
+texture = ExtResource("5_326vk")
+centered = false
+offset = Vector2(-16, -44)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=35085911]
+libraries/ = ExtResource("6_u44db")
+autoplay = &"Stand"
+
+[node name="RollingTextSet" type="Node2D" parent="." unique_id=1854459169]
+
+[node name="DeveloperInfoTitle" type="Node2D" parent="RollingTextSet" unique_id=1660051772]
+z_index = 900
+position = Vector2(0, -48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1838376993]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/TextMesh" unique_id=953395059]
+light_mask = 0
+offset_left = -348.0
+offset_top = -96.5
+offset_right = 348.0
+offset_bottom = 96.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Desarrollo, gráficos y prestancia:
+
+
+"
+label_settings = SubResource("LabelSettings_7nenn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeveloperInfo" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1203657398]
+z_index = 900
+position = Vector2(0, 112)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=1050472122]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo/TextMesh" unique_id=286891105]
+light_mask = 0
+offset_left = -288.0
+offset_top = -72.5
+offset_right = 288.0
+offset_bottom = 72.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rubén Blanco García
+
+"
+label_settings = SubResource("LabelSettings_rta11")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=998096050]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.DeveloperInfo"
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1335019556]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.DeveloperInfoTitle"
+
+[node name="TestingTitle" type="Node2D" parent="RollingTextSet" unique_id=107837830]
+z_index = 900
+position = Vector2(0, 32)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=83127875]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TextMesh" unique_id=1671428680]
+light_mask = 0
+offset_left = -329.0
+offset_top = -48.0
+offset_right = 329.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Prueba de mecánicas y niveles:"
+label_settings = SubResource("LabelSettings_1w46b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TestingText" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=1333778686]
+z_index = 900
+position = Vector2(0, 208)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle/TestingText" unique_id=1309243376]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TestingText/TextMesh" unique_id=368166806]
+light_mask = 0
+offset_left = -240.0
+offset_top = -60.5
+offset_right = 240.0
+offset_bottom = 60.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Esther Ortega Moro
+
+César Acero Marquina"
+label_settings = SubResource("LabelSettings_d5mus")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle/TestingText" unique_id=511143769]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.TestingText"
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle" unique_id=1333650898]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.TestingTitle"
+
+[node name="AtributionsTitle" type="Node2D" parent="RollingTextSet" unique_id=919936971]
+z_index = 900
+position = Vector2(0, 176)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=543788749]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/TextMesh" unique_id=714905437]
+light_mask = 0
+offset_left = -288.0
+offset_top = -48.0
+offset_right = 288.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Atribuciones:"
+label_settings = SubResource("LabelSettings_iyntk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AtributionsText" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=460369728]
+z_index = 900
+position = Vector2(0, 224)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=1960895534]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/AtributionsText/TextMesh" unique_id=1247407168]
+light_mask = 0
+offset_left = -365.0
+offset_top = -72.5
+offset_right = 365.0
+offset_bottom = 72.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Basado en 'Pitman' de Yutaka Isokawa (1985)
+Cortinas con catrinas: freepik.es
+Música: rolemusic, sawsquarenoise
+"
+label_settings = SubResource("LabelSettings_43fsk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=607661563]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.AtributionsText"
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle" unique_id=932884617]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.AtributionsTitle"
+
+[node name="Branding" type="Node2D" parent="RollingTextSet" unique_id=1960281897]
+position = Vector2(-1.92, 416)
+
+[node name="TradeMarkText" type="Node2D" parent="RollingTextSet/Branding" unique_id=65588952]
+z_index = 900
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1213213826]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="RollingTextSet/Branding/TradeMarkText/TextMesh" unique_id=2023457740]
+light_mask = 0
+offset_left = -228.0
+offset_top = -38.0
+offset_right = 228.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rubo Cósmico Devs 2021"
+label_settings = SubResource("LabelSettings_m3wy1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Logo" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1781075829]
+process_mode = 4
+visible = false
+position = Vector2(28.96, 67.36)
+scale = Vector2(2, 2)
+
+[node name="SpriteRenderer" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=2047962614]
+light_mask = 0
+z_index = 900
+
+[node name="logo4b" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=1136271866]
+light_mask = 0
+z_index = 900
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("8_nycs1")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="logo4c" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=584859281]
+light_mask = 0
+z_index = 900
+position = Vector2(1.6, 1.6)
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("9_fkqmd")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=331910238]
+libraries/ = ExtResource("10_fghej")
+autoplay = &"Logo"
+
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1028118548]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.RollingTextSet.Branding.TradeMarkText"
+
+[node name="RollingText" type="Node" parent="RollingTextSet" unique_id=132347531]
+script = ExtResource("11_7jvu8")
+
+[node name="BottonBlackBand" type="Sprite2D" parent="." unique_id=1196779452]
+self_modulate = Color(0, 0, 0, 1)
+light_mask = 0
+z_index = 900
+position = Vector2(0, 124.416)
+scale = Vector2(223.1228, 18.068)
+texture = ExtResource("12_g0qye")
+centered = false
+offset = Vector2(-2, -2)
+
+[node name="TopBlackBand" type="Sprite2D" parent="." unique_id=1276151467]
+self_modulate = Color(0, 0, 0, 1)
+light_mask = 0
+z_index = 900
+position = Vector2(1.04, -123.232)
+scale = Vector2(223.6392, 16.8564)
+texture = ExtResource("12_g0qye")
+centered = false
+offset = Vector2(-2, -2)
+
+[node name="Daemon" type="Sprite2D" parent="." unique_id=1643462341]
+light_mask = 0
+z_index = 900
+position = Vector2(-144, -111.68)
+texture = ExtResource("13_j4p67")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=1230899702]
+libraries/ = ExtResource("14_opijd")
+autoplay = &"DemonStand"
+
+[node name="BackText" type="Node2D" parent="." unique_id=1981908880]
+z_index = 900
+position = Vector2(0, 104.64)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1891200913]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=1872586755]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Volver -"
+label_settings = SubResource("LabelSettings_ff4cq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=1187869210]
+script = ExtResource("15_ati2d")
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=909307244]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.BackText.text"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=879038698]
+script = ExtResource("16_njown")
+speed = 0.08
+growFactor = 1.1
+menuItem = 11
+
+[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=1505840913]
+collision_mask = 0
+monitoring = false
+script = ExtResource("17_r2o27")
+
+[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=398689637]
+shape = SubResource("RectangleShape2D_tf5wp")
+
+[node name="Saint" type="Sprite2D" parent="." unique_id=1684144656]
+light_mask = 0
+z_index = 900
+position = Vector2(144, -110.88)
+texture = ExtResource("18_iox5m")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=501051818]
+libraries/ = ExtResource("19_snaam")
+autoplay = &"SaintStand"
+
+[node name="CreditsText" type="Node2D" parent="." unique_id=193379740]
+z_index = 900
+position = Vector2(0, -109.28)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="CreditsText" unique_id=2114539578]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="CreditsText/TextMesh" unique_id=1557311593]
+light_mask = 0
+offset_left = -576.0
+offset_top = -96.0
+offset_right = 576.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Créditos"
+label_settings = SubResource("LabelSettings_3lccq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="CreditsText" unique_id=810386930]
+script = ExtResource("7_i8ks5")
+I18nKey = "Info.CreditsText.text"
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=1472666983]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1961448856]
+script = ExtResource("20_m02ik")
+destinationScene = "Title"
+selectedMenuItem = 4

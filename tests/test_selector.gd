@@ -95,7 +95,7 @@ func cursor_en(n: int) -> void:
 	lm.posicionaCursor(n)
 
 
-## Abre Main como al venir de Arranque, con el nivel actual y la pantalla indicados, y espera a su Start
+## Abre Main como al venir del título, con el nivel actual y la pantalla indicados, y espera a su Start
 func abre_main(nivel: int, pantalla: GameManager.GameState) -> void:
 	if is_instance_valid(main):
 		await AyudaPruebas.cierra(self, main)
@@ -370,14 +370,13 @@ func _salir_con_q() -> void:
 	comprueba(sonidosMenu() == sonidos + 1, "Q suena")
 	comprueba(GameManager.currentGameState == GameManager.GameState.InTitle, "Q pasa al título")
 	comprueba(GameManager.currentMenuItem == GameManager.MenuItem.SelectLevel, "opción de elegir nivel")
-	# Al cerrarse el telón se pide la escena Title (aún no portada: SceneManager carga Arranque)
+	# Al cerrarse el telón se carga la escena Title
 	GameManager.currentLevel = 1
 	GameManager.loadSceneFromGame = false
 	await scene_changed
 	comprueba(SceneManager.ultimaEscenaPedida == "Title", "se pide Title (%s)" % SceneManager.ultimaEscenaPedida)
 	comprueba(GameManager.currentLevel == 12, "nivel 12 como nivel actual (%d)" % GameManager.currentLevel)
 	comprueba(GameManager.loadSceneFromGame, "loadSceneFromGame")
-	# Arranque vuelve a abrir Main; se espera a ella para cerrarla limpia
-	await scene_changed
-	main = current_scene
+	comprueba(current_scene != null and current_scene.scene_file_path == "res://scenes/Title.tscn", "se llega al título")
+	main = current_scene # se cierra el título como Main
 	await process_frame

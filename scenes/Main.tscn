@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" path="res://scenes/prefabs/Player.tscn" id="50_57f5r"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_84vju"]
+line_spacing = -1.0
 font = ExtResource("21_1x1rp")
 font_size = 64
 
@@ -61,16 +62,16 @@ size = Vector2(28.8, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c8xy"]
 size = Vector2(28.8, 32)
 
-[node name="Main" type="Node2D" unique_id=44219037]
+[node name="Main" type="Node2D" unique_id=1112218522]
 
-[node name="Main Camera" type="Camera2D" parent="." unique_id=696251720 groups=["MainCamera"]]
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1062245717 groups=["MainCamera"]]
 position = Vector2(240, -672)
 zoom = Vector2(2.5, 2.5)
 script = ExtResource("1_0f1tp")
 
 [node name="Grid" parent="." unique_id=2114682843 groups=["Grid"] instance=ExtResource("2_0qimb")]
 
-[node name="LevelManager" type="Node" parent="." unique_id=413860563 node_paths=PackedStringArray("MainCamera")]
+[node name="LevelManager" type="Node" parent="." unique_id=910230444 node_paths=PackedStringArray("MainCamera")]
 script = ExtResource("3_in2eo")
 MainCamera = NodePath("../Main Camera")
 numberSelectPrefab = ExtResource("4_dyyw8")
@@ -90,27 +91,27 @@ demonPrefab = ExtResource("17_a3hxr")
 saintPrefab = ExtResource("18_gcaob")
 gargoylePrefab = ExtResource("19_aqa1v")
 
-[node name="InGameCanvas" type="CanvasLayer" parent="." unique_id=1678293100 groups=["InGameCanvas"]]
+[node name="InGameCanvas" type="CanvasLayer" parent="." unique_id=1257175203 groups=["InGameCanvas"]]
 
-[node name="CanvasScaler" type="Control" parent="InGameCanvas" unique_id=1084918993]
+[node name="CanvasScaler" type="Control" parent="InGameCanvas" unique_id=517417934]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("20_8t8ul")
 
-[node name="FPSText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=163986014]
+[node name="FPSText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1833066768]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -80.0
+offset_left = -81.5625
 offset_top = -55.0
-offset_right = 80.0
+offset_right = 81.5625
 offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(80, 30)
+pivot_offset = Vector2(81.5625, 30)
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "FPS: 0"
@@ -119,7 +120,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 clip_text = true
 
-[node name="LevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1150901240 groups=["LevelText"]]
+[node name="LevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1106050719 groups=["LevelText"]]
 layout_mode = 0
 offset_top = 35.050003
 offset_right = 160.0
@@ -127,6 +128,7 @@ offset_bottom = 65.05
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -134,7 +136,7 @@ text = "Nivel: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DemonsText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=832029587 groups=["DemonsText"]]
+[node name="DemonsText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=868468171 groups=["DemonsText"]]
 layout_mode = 0
 offset_top = 67.0
 offset_right = 160.0
@@ -142,6 +144,7 @@ offset_bottom = 97.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -149,20 +152,20 @@ text = "Daemons: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelStatusText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=335998468 groups=["LevelStatusText"]]
+[node name="LevelStatusText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=861455884 groups=["LevelStatusText"]]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 30.0
+offset_left = 28.4375
 offset_top = -41.799
-offset_right = 190.0
+offset_right = 191.5625
 offset_bottom = -11.799
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(80, 15)
+pivot_offset = Vector2(81.5625, 15)
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Level Status: In progress"
@@ -171,7 +174,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 clip_text = true
 
-[node name="SelectLevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=2062188243 groups=["SelectLevelText"]]
+[node name="SelectLevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=606606778 groups=["SelectLevelText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -182,6 +185,7 @@ offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -189,7 +193,7 @@ text = "Selecciona nivel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimerText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=938623461 groups=["TimerText"]]
+[node name="TimerText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=258611166 groups=["TimerText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -200,6 +204,7 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -207,11 +212,11 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/TimerText" unique_id=860063503]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/TimerText" unique_id=1244156912]
 libraries/ = ExtResource("22_ylqph")
 autoplay = &"Banner"
 
-[node name="AddedTimeText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1912966280 groups=["AddedTimeText"]]
+[node name="AddedTimeText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=853594353 groups=["AddedTimeText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -222,6 +227,7 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -229,11 +235,11 @@ text = "+00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/AddedTimeText" unique_id=1996272813]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/AddedTimeText" unique_id=439376931]
 libraries/ = ExtResource("22_ylqph")
 autoplay = &"Banner"
 
-[node name="ThunderImage" type="TextureRect" parent="InGameCanvas/CanvasScaler" unique_id=567665302 groups=["ThunderImage"]]
+[node name="ThunderImage" type="TextureRect" parent="InGameCanvas/CanvasScaler" unique_id=1106333548 groups=["ThunderImage"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -247,7 +253,7 @@ mouse_filter = 2
 texture = ExtResource("23_fcv70")
 expand_mode = 1
 
-[node name="NumberOfThundersText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1120661808 groups=["NumberOfThundersText"]]
+[node name="NumberOfThundersText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1596364419 groups=["NumberOfThundersText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -258,6 +264,7 @@ offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -265,23 +272,23 @@ text = "x3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/NumberOfThundersText" unique_id=670667255]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/NumberOfThundersText" unique_id=1498767627]
 libraries/ = ExtResource("24_mou0d")
 autoplay = &"NumberOfThundersText"
 
-[node name="FPS" type="Node" parent="InGameCanvas" unique_id=659057749 node_paths=PackedStringArray("fpsText")]
+[node name="FPS" type="Node" parent="InGameCanvas" unique_id=1299079887 node_paths=PackedStringArray("fpsText")]
 script = ExtResource("25_ugmlg")
 fpsText = NodePath("../CanvasScaler/FPSText")
 
-[node name="LevelCompletedText" type="Node2D" parent="." unique_id=1862945764 groups=["LevelCompletedText"]]
+[node name="LevelCompletedText" type="Node2D" parent="." unique_id=99510764 groups=["LevelCompletedText"]]
 z_index = 900
 position = Vector2(240, -230.72)
 scale = Vector2(0.25, 0.25)
 
-[node name="TextMesh" type="Node2D" parent="LevelCompletedText" unique_id=2068536838]
+[node name="TextMesh" type="Node2D" parent="LevelCompletedText" unique_id=2073866994]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="LevelCompletedText/TextMesh" unique_id=717305959]
+[node name="Label" type="Label" parent="LevelCompletedText/TextMesh" unique_id=2132697701]
 visible = false
 light_mask = 0
 offset_left = -384.0
@@ -293,14 +300,14 @@ label_settings = SubResource("LabelSettings_84vju")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelCompletedText" unique_id=1784945876]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelCompletedText" unique_id=873382905]
 libraries/ = ExtResource("26_qd1pt")
 autoplay = &"LevelCompleted"
 
-[node name="Lightning" type="Node2D" parent="." unique_id=477961194]
+[node name="Lightning" type="Node2D" parent="." unique_id=908351814]
 position = Vector2(187.2848, -176.5696)
 
-[node name="LuzCelestial" type="PointLight2D" parent="Lightning" unique_id=913888019]
+[node name="LuzCelestial" type="PointLight2D" parent="Lightning" unique_id=727304503]
 process_mode = 4
 visible = false
 position = Vector2(-44.1984, -19.9216)
@@ -312,7 +319,7 @@ texture = ExtResource("27_vwcyu")
 offset = Vector2(104.873, -88.718)
 texture_scale = 2.0
 
-[node name="LuzInfernal" type="PointLight2D" parent="Lightning" unique_id=1125498635]
+[node name="LuzInfernal" type="PointLight2D" parent="Lightning" unique_id=1823357808]
 position = Vector2(-44.1984, -19.9216)
 color = Color(0.7453, 0.1301, 0.1301, 1)
 range_item_cull_mask = 2
@@ -320,16 +327,16 @@ texture = ExtResource("28_rsknx")
 offset = Vector2(115.264, 130.286)
 texture_scale = 2.0
 
-[node name="KeyControlCanvas" type="CanvasLayer" parent="." unique_id=771308350]
+[node name="KeyControlCanvas" type="CanvasLayer" parent="." unique_id=2015145005]
 
-[node name="CanvasScaler" type="Control" parent="KeyControlCanvas" unique_id=559843397]
+[node name="CanvasScaler" type="Control" parent="KeyControlCanvas" unique_id=1005495165]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("20_8t8ul")
 uiScaleMode = 0
 
-[node name="ShowControlsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1506265829]
+[node name="ShowControlsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=677653989]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -342,6 +349,7 @@ offset_bottom = -27.35
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.7216)
@@ -349,11 +357,11 @@ text = "- Pulsa Espacio para ver los controles -"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ShowControlsText" unique_id=955133946]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ShowControlsText" unique_id=1633062905]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.ShowControlsText.text"
 
-[node name="ArrowsKeys" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1167558672]
+[node name="ArrowsKeys" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=353730753]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_top = 1.0
@@ -369,7 +377,7 @@ texture = ExtResource("30_aw8hi")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ArrowsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=2038416450]
+[node name="ArrowsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1767234290]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -380,6 +388,7 @@ offset_bottom = -47.03
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(0, 30)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -387,11 +396,11 @@ text = "Movimiento"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ArrowsText" unique_id=134548873]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ArrowsText" unique_id=1948090776]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.ArrowsText.text"
 
-[node name="EscapeKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1974902669]
+[node name="EscapeKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1861448801]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -406,7 +415,7 @@ texture = ExtResource("31_cm7k6")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EscapeText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1603660950]
+[node name="EscapeText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1506763916]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -417,6 +426,7 @@ offset_bottom = 187.8232
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 0)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -425,11 +435,11 @@ text = "Salir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EscapeText" unique_id=967032742]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EscapeText" unique_id=1121119162]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.EscapeText.text"
 
-[node name="EnterKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1360947236]
+[node name="EnterKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=47772357]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -445,7 +455,7 @@ texture = ExtResource("32_csfbn")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EnterText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=197208852]
+[node name="EnterText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1151231793]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -456,6 +466,7 @@ offset_bottom = 380.8232
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 0)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -463,11 +474,11 @@ text = "Acceder"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EnterText" unique_id=1861095542]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EnterText" unique_id=1403026616]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.EnterText.text"
 
-[node name="ReloadKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1703828268]
+[node name="ReloadKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1024157176]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -484,7 +495,7 @@ texture = ExtResource("33_sj5fg")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReloadText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=2016511432]
+[node name="ReloadText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1678864975]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -497,6 +508,7 @@ offset_bottom = -49.207
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -504,11 +516,11 @@ text = "Recargar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ReloadText" unique_id=1397177945]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ReloadText" unique_id=437935712]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.ReloadText.text"
 
-[node name="ChangePlayerKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=502809924]
+[node name="ChangePlayerKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=2067148675]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -525,7 +537,7 @@ texture = ExtResource("34_1xgkc")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ChangePlayerText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1946575822]
+[node name="ChangePlayerText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=801333706]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -538,6 +550,7 @@ offset_bottom = -166.3
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -545,11 +558,11 @@ text = "Pasar guadaña"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ChangePlayerText" unique_id=472840338]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ChangePlayerText" unique_id=1030601886]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.ChangePlayerText.text"
 
-[node name="GodGokuKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1026781796]
+[node name="GodGokuKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=409711775]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -566,7 +579,7 @@ texture = ExtResource("35_x1gp3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GodGokuText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=329042349]
+[node name="GodGokuText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=805419466]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -579,6 +592,7 @@ offset_bottom = -285.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
+theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("21_1x1rp")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
@@ -586,102 +600,102 @@ text = "GodGoku"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/GodGokuText" unique_id=1727960941]
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/GodGokuText" unique_id=1177948026]
 script = ExtResource("29_gia1l")
 I18nKey = "KeyControlCanvas.GodGokuText.text"
 
-[node name="CurtainsManager" type="Node2D" parent="." unique_id=382853328]
+[node name="CurtainsManager" type="Node2D" parent="." unique_id=1697655133]
 position = Vector2(6432, -1479.36)
 script = ExtResource("36_le2d2")
 curtainAPrefab = Array[PackedScene]([ExtResource("37_gexia"), ExtResource("38_fun0h"), ExtResource("39_oqdxe"), ExtResource("40_4pmbt"), ExtResource("41_4pegn")])
 curtainBPrefab = Array[PackedScene]([ExtResource("42_iarty"), ExtResource("43_tcd68"), ExtResource("44_3mhcn"), ExtResource("45_nc5fr"), ExtResource("46_3fqo2")])
 
-[node name="LevelEditor" type="Node2D" parent="." unique_id=1365644541]
+[node name="LevelEditor" type="Node2D" parent="." unique_id=245610187]
 position = Vector2(360.448, -709.4288)
 
-[node name="LevelSavedText" type="Node2D" parent="LevelEditor" unique_id=361513428 groups=["LevelSavedText"]]
+[node name="LevelSavedText" type="Node2D" parent="LevelEditor" unique_id=593357120 groups=["LevelSavedText"]]
 position = Vector2(-120.448, 23.52)
 
-[node name="PlayLevelText" type="Node2D" parent="LevelEditor" unique_id=479481294 groups=["PlayLevelText"]]
+[node name="PlayLevelText" type="Node2D" parent="LevelEditor" unique_id=1358383113 groups=["PlayLevelText"]]
 position = Vector2(-120.448, 23.52)
 
-[node name="CantAddElementText" type="Node2D" parent="LevelEditor" unique_id=677642805 groups=["CantAddElementText"]]
+[node name="CantAddElementText" type="Node2D" parent="LevelEditor" unique_id=2107894723 groups=["CantAddElementText"]]
 position = Vector2(-120.448, 23.52)
 
-[node name="editorPlayButton" type="Node2D" parent="LevelEditor" unique_id=894723610]
+[node name="editorPlayButton" type="Node2D" parent="LevelEditor" unique_id=1877098850]
 position = Vector2(56, 152)
 
-[node name="editorSaveButton" type="Node2D" parent="LevelEditor" unique_id=1409854211]
+[node name="editorSaveButton" type="Node2D" parent="LevelEditor" unique_id=1755928677]
 position = Vector2(115.04, 152)
 
-[node name="editorDeleteButton" type="Node2D" parent="LevelEditor" unique_id=605267332]
+[node name="editorDeleteButton" type="Node2D" parent="LevelEditor" unique_id=1983876334]
 process_mode = 4
 visible = false
 position = Vector2(136, 152)
 
-[node name="editorPREVUserLevel" type="Node2D" parent="LevelEditor" unique_id=1887087547]
+[node name="editorPREVUserLevel" type="Node2D" parent="LevelEditor" unique_id=655850927]
 position = Vector2(56.32, 120.48)
 
-[node name="editorNEXTUserLevel" type="Node2D" parent="LevelEditor" unique_id=834719036]
+[node name="editorNEXTUserLevel" type="Node2D" parent="LevelEditor" unique_id=960715657]
 position = Vector2(114.24, 120.48)
 
-[node name="editorExitButton" type="Node2D" parent="LevelEditor" unique_id=63475505]
+[node name="editorExitButton" type="Node2D" parent="LevelEditor" unique_id=1751388718]
 process_mode = 4
 visible = false
 position = Vector2(128, -77.12)
 
-[node name="SelectorEditor" type="Node2D" parent="LevelEditor" unique_id=868216053]
+[node name="SelectorEditor" type="Node2D" parent="LevelEditor" unique_id=1823079372]
 
-[node name="LevelEditorBrushes" type="Node2D" parent="LevelEditor" unique_id=1134112210]
+[node name="LevelEditorBrushes" type="Node2D" parent="LevelEditor" unique_id=395913878]
 position = Vector2(-360.448, 709.4288)
 
-[node name="EraserBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1094495387]
+[node name="EraserBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=684173818]
 
-[node name="SaintBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=877573609]
+[node name="SaintBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1759347401]
 
-[node name="DemonBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=85225775]
+[node name="DemonBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1113932399]
 
-[node name="LadderBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=556912612]
+[node name="LadderBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1930141878]
 
-[node name="PlatformBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1052515058]
+[node name="PlatformBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=957358042]
 
-[node name="TerrainBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=312362884]
+[node name="TerrainBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1856060215]
 
-[node name="RockBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1024762870]
+[node name="RockBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=2075515330]
 
-[node name="PlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=944667417]
+[node name="PlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1211759245]
 
-[node name="CoPlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1375336573]
+[node name="CoPlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=62342299]
 
-[node name="GargoyleBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1504951742]
+[node name="GargoyleBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1519709870]
 
-[node name="DoorBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1379063834]
+[node name="DoorBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1716259475]
 
-[node name="LevelEditorCanvas" type="Node2D" parent="LevelEditor" unique_id=1055392527 groups=["MobileInput"]]
+[node name="LevelEditorCanvas" type="Node2D" parent="LevelEditor" unique_id=1038983607 groups=["MobileInput"]]
 
-[node name="LevelText" type="Node2D" parent="LevelEditor/LevelEditorCanvas" unique_id=2032577930 groups=["LevelText"]]
+[node name="LevelText" type="Node2D" parent="LevelEditor/LevelEditorCanvas" unique_id=187113510 groups=["LevelText"]]
 process_mode = 4
 visible = false
 
-[node name="UserLevelText" type="Node2D" parent="LevelEditor" unique_id=2115151770 groups=["UserLevelText"]]
+[node name="UserLevelText" type="Node2D" parent="LevelEditor" unique_id=267377029 groups=["UserLevelText"]]
 position = Vector2(65.6, -81.28)
 
-[node name="PlayText" type="Node2D" parent="LevelEditor" unique_id=93180580]
+[node name="PlayText" type="Node2D" parent="LevelEditor" unique_id=362685489]
 process_mode = 4
 visible = false
 position = Vector2(85.28, 115.2)
 
-[node name="SaveText" type="Node2D" parent="LevelEditor" unique_id=1528590661]
+[node name="SaveText" type="Node2D" parent="LevelEditor" unique_id=51918857]
 process_mode = 4
 visible = false
 position = Vector2(85.28, 139.04)
 
-[node name="DeleteText" type="Node2D" parent="LevelEditor" unique_id=7918766]
+[node name="DeleteText" type="Node2D" parent="LevelEditor" unique_id=1844163851]
 process_mode = 4
 visible = false
 position = Vector2(85.28, 162.08)
 
-[node name="UIManager" type="Node" parent="." unique_id=723700659 node_paths=PackedStringArray("showControlsText", "arrowsKeys", "arrowsText", "reloadKey", "reloadText", "changePlayerKey", "changePlayerText", "enterKey", "enterText", "escapeKey", "escapeText", "godGokuKey", "godGokuText")]
+[node name="UIManager" type="Node" parent="." unique_id=1930647318 node_paths=PackedStringArray("showControlsText", "arrowsKeys", "arrowsText", "reloadKey", "reloadText", "changePlayerKey", "changePlayerText", "enterKey", "enterText", "escapeKey", "escapeText", "godGokuKey", "godGokuText")]
 script = ExtResource("47_nlgwl")
 showControlsText = NodePath("../KeyControlCanvas/CanvasScaler/ShowControlsText")
 arrowsKeys = NodePath("../KeyControlCanvas/CanvasScaler/ArrowsKeys")
@@ -697,11 +711,11 @@ escapeText = NodePath("../KeyControlCanvas/CanvasScaler/EscapeText")
 godGokuKey = NodePath("../KeyControlCanvas/CanvasScaler/GodGokuKey")
 godGokuText = NodePath("../KeyControlCanvas/CanvasScaler/GodGokuText")
 
-[node name="GameInputManager" type="Node" parent="." unique_id=484324136]
+[node name="GameInputManager" type="Node" parent="." unique_id=1635602594]
 process_priority = -100
 script = ExtResource("48_csdio")
 
-[node name="EscapeGotoTitle" type="Node" parent="." unique_id=360279376]
+[node name="EscapeGotoTitle" type="Node" parent="." unique_id=206213617]
 script = ExtResource("49_p6l88")
 
 [node name="CoPlayer" parent="." unique_id=367810393 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["CoPlayer"] instance=ExtResource("50_57f5r")]
@@ -717,13 +731,13 @@ shape = SubResource("RectangleShape2D_ps7y1")
 [node name="ColorController" parent="CoPlayer" index="2" unique_id=1693079264]
 enabled = true
 
-[node name="Player" parent="." unique_id=413548866 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["Player"] instance=ExtResource("50_57f5r")]
+[node name="Player" parent="." unique_id=181936153 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["Player"] instance=ExtResource("50_57f5r")]
 position = Vector2(144, -224)
 target = NodePath("../CoPlayer")
 laddersTilemap = NodePath("../Grid/Ladders")
 platformTilemap = NodePath("../Grid/Platforms")
 
-[node name="BoxCollider2D" parent="Player/AnimatableBody2D" parent_id_path=PackedInt32Array(413548866, 1632909371) index="0" unique_id=646007419]
+[node name="BoxCollider2D" parent="Player/AnimatableBody2D" parent_id_path=PackedInt32Array(181936153, 1632909371) index="0" unique_id=646007419]
 shape = SubResource("RectangleShape2D_4c8xy")
 
 [editable path="CoPlayer"]

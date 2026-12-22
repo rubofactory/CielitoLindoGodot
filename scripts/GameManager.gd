@@ -105,6 +105,9 @@ func _ready() -> void:
 	# Solo la primera instancia, así no se pisa lo que se haya cambiado con la tecla D
 	debugMode = OS.is_debug_build()
 	nivelMax = calculateNivelMax()
+	# ResolutionSettings.AplicarAlArrancar es RuntimeInitializeOnLoadMethod(BeforeSceneLoad) en Unity: se aplica
+	# aquí, en el primer autoload, antes de que se cargue la primera escena
+	ResolutionSettings.AplicarAlArrancar()
 
 
 ## Time.time de Unity: segundos de juego al empezar el fotograma actual (suma de los delta, escalados por

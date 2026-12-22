@@ -1,0 +1,411 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_xtv0y"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/FondoCalaveras.tscn" id="2_2csmd"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="3_k2gsg"]
+[ext_resource type="Script" path="res://scripts/LanguageSelectionListener.gd" id="4_mhi6h"]
+[ext_resource type="Script" path="res://scripts/MenuItemPCBehaviour.gd" id="5_oqtnu"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="6_56hyt"]
+[ext_resource type="Script" path="res://scripts/BotonCargarEscena.gd" id="7_an0yt"]
+[ext_resource type="Script" path="res://scripts/MenuItemI18n.gd" id="8_waj5g"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4b.png" id="9_3m0nq"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Logo/logo4c.png" id="10_i0aqb"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoScene.gd" id="11_8vb3v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_irfnj"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_77jm6"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rkcqp"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8901961, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62x8j"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iq8bf"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_011gi"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4w6my"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsmw6"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j85rv"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sepp6"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3cacl"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 64
+font_color = Color(0.8666667, 0.8862745, 0.6745098, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3ugb"]
+size = Vector2(851.2, 102.4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6viru"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 96
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgpl6"]
+line_spacing = -1.0
+font = ExtResource("3_k2gsg")
+font_size = 32
+
+[node name="Language" type="Node2D" unique_id=1789419783]
+
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1300658446 groups=["MainCamera"]]
+zoom = Vector2(2.5, 2.5)
+script = ExtResource("1_xtv0y")
+backgroundColor = Color(0.0841, 0.0312, 0.1698, 1)
+
+[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("2_2csmd")]
+scale = Vector2(1.28, 1.28)
+
+[node name="FrancaisText" type="Node2D" parent="." unique_id=40601249]
+z_index = 900
+position = Vector2(-112, 48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="FrancaisText" unique_id=567376039]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="FrancaisText/TextMesh" unique_id=1592705162]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Français -"
+label_settings = SubResource("LabelSettings_irfnj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LanguageSelectionListener" type="Node" parent="FrancaisText" unique_id=440662884]
+script = ExtResource("4_mhi6h")
+languageISOCode = "FR"
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="FrancaisText" unique_id=681317994]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 15
+
+[node name="BoxCollider2D" type="Area2D" parent="FrancaisText" unique_id=1361491211]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="FrancaisText/BoxCollider2D" unique_id=1638032603]
+shape = SubResource("RectangleShape2D_77jm6")
+
+[node name="BackText" type="Node2D" parent="." unique_id=1393634435]
+z_index = 900
+position = Vector2(0, 104.64)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1976094459]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=1230669484]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Volver -"
+label_settings = SubResource("LabelSettings_rkcqp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=760516312]
+script = ExtResource("7_an0yt")
+nombreEscenaParaCargar = "Options"
+gameState = 3
+
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=2138435153]
+script = ExtResource("8_waj5g")
+I18nKey = "Language.BackText.text.back"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=1161031893]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 17
+
+[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=438707504]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=1656000556]
+shape = SubResource("RectangleShape2D_62x8j")
+
+[node name="PortuguesText" type="Node2D" parent="." unique_id=871005386]
+z_index = 900
+position = Vector2(-112, 0)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="PortuguesText" unique_id=299537357]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="PortuguesText/TextMesh" unique_id=2135925869]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Português -"
+label_settings = SubResource("LabelSettings_iq8bf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LanguageSelectionListener" type="Node" parent="PortuguesText" unique_id=683956969]
+script = ExtResource("4_mhi6h")
+languageISOCode = "PT"
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="PortuguesText" unique_id=2111342661]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 13
+
+[node name="BoxCollider2D" type="Area2D" parent="PortuguesText" unique_id=1422477293]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="PortuguesText/BoxCollider2D" unique_id=2100167410]
+shape = SubResource("RectangleShape2D_011gi")
+
+[node name="EnglishText" type="Node2D" parent="." unique_id=2014753637]
+z_index = 900
+position = Vector2(112, 48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="EnglishText" unique_id=1978965919]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="EnglishText/TextMesh" unique_id=2036750419]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- English -"
+label_settings = SubResource("LabelSettings_4w6my")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LanguageSelectionListener" type="Node" parent="EnglishText" unique_id=710590373]
+script = ExtResource("4_mhi6h")
+languageISOCode = "EN"
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="EnglishText" unique_id=1593497660]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 16
+
+[node name="BoxCollider2D" type="Area2D" parent="EnglishText" unique_id=1968881852]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="EnglishText/BoxCollider2D" unique_id=268712490]
+shape = SubResource("RectangleShape2D_tsmw6")
+
+[node name="CastellanoText" type="Node2D" parent="." unique_id=966265165]
+z_index = 900
+position = Vector2(0, -48)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="CastellanoText" unique_id=368059520]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="CastellanoText/TextMesh" unique_id=143462565]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Castellano -"
+label_settings = SubResource("LabelSettings_j85rv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LanguageSelectionListener" type="Node" parent="CastellanoText" unique_id=269918422]
+script = ExtResource("4_mhi6h")
+languageISOCode = "ES"
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="CastellanoText" unique_id=1556625924]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 12
+
+[node name="BoxCollider2D" type="Area2D" parent="CastellanoText" unique_id=1287775313]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="CastellanoText/BoxCollider2D" unique_id=1333130920]
+shape = SubResource("RectangleShape2D_sepp6")
+
+[node name="ItalianoText" type="Node2D" parent="." unique_id=1430253249]
+z_index = 900
+position = Vector2(112, 0)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="ItalianoText" unique_id=1808855192]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="ItalianoText/TextMesh" unique_id=1584412323]
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "- Italiano -"
+label_settings = SubResource("LabelSettings_3cacl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LanguageSelectionListener" type="Node" parent="ItalianoText" unique_id=239739467]
+script = ExtResource("4_mhi6h")
+languageISOCode = "IT"
+nombreEscenaParaCargar = "Title"
+
+[node name="MenuItemPCBehaviour" type="Node" parent="ItalianoText" unique_id=782031864]
+script = ExtResource("5_oqtnu")
+speed = 0.08
+growFactor = 1.1
+menuItem = 14
+
+[node name="BoxCollider2D" type="Area2D" parent="ItalianoText" unique_id=1096010614]
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_56hyt")
+
+[node name="Forma" type="CollisionShape2D" parent="ItalianoText/BoxCollider2D" unique_id=1668794042]
+shape = SubResource("RectangleShape2D_b3ugb")
+
+[node name="LanguageTitleText" type="Node2D" parent="." unique_id=1794013153]
+z_index = 900
+position = Vector2(0, -98.88)
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="LanguageTitleText" unique_id=1242529565]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LanguageTitleText/TextMesh" unique_id=1564373916]
+light_mask = 0
+offset_left = -576.0
+offset_top = -96.0
+offset_right = 576.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Idioma"
+label_settings = SubResource("LabelSettings_6viru")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuItemI18n" type="Node" parent="LanguageTitleText" unique_id=1974745369]
+script = ExtResource("8_waj5g")
+I18nKey = "Language.LanguageTitleText.text.language"
+
+[node name="Branding" type="Node2D" parent="." unique_id=49515299]
+process_mode = 4
+visible = false
+position = Vector2(-1.92, 131.68)
+
+[node name="Logo" type="Node2D" parent="Branding" unique_id=351722723]
+position = Vector2(66.24, 1.216)
+scale = Vector2(0.25, 0.25)
+
+[node name="logo4b" type="Sprite2D" parent="Branding/Logo" unique_id=921833656]
+light_mask = 0
+z_index = 901
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("9_3m0nq")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="logo4c" type="Sprite2D" parent="Branding/Logo" unique_id=1312817784]
+light_mask = 0
+z_index = 900
+position = Vector2(1.6, 1.6)
+scale = Vector2(2.666667, 2.666667)
+texture = ExtResource("10_i0aqb")
+centered = false
+offset = Vector2(-8, -4)
+
+[node name="TradeMark" type="Node2D" parent="Branding" unique_id=373365551]
+z_index = 900
+scale = Vector2(0.3, 0.3)
+
+[node name="TextMesh" type="Node2D" parent="Branding/TradeMark" unique_id=30517126]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="Branding/TradeMark/TextMesh" unique_id=592624656]
+light_mask = 0
+offset_left = -192.0
+offset_top = -32.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pixels Fugit 2021"
+label_settings = SubResource("LabelSettings_sgpl6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=432703746]
+position = Vector2(17595.666, -7553.7856)
+
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=301546745]
+script = ExtResource("11_8vb3v")
+destinationScene = "Options"
+selectedMenuItem = 5
+gameState = 3

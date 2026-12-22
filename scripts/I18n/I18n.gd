@@ -29,7 +29,9 @@ static func LoadLanguage() -> void:
 	if PlayerPrefs.HasKey("Language"):
 		lang = PlayerPrefs.GetString("Language")
 
-	var ruta := carpeta.path_join(lang + ".txt")
+	# Resources.Load no distingue mayúsculas y el menú de idioma guarda "ES", "FR"...; en Godot las rutas sí las
+	# distinguen (Linux y el .pck exportado): se busca el fichero en minúsculas, como se llaman
+	var ruta := carpeta.path_join(lang.to_lower() + ".txt")
 	if not FileAccess.file_exists(ruta):
 		ruta = carpeta.path_join("en.txt")
 	if not FileAccess.file_exists(ruta):

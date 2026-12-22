@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CielitoLindo"
-run/main_scene="res://scenes/Arranque.tscn"
+run/main_scene="res://scenes/Logo.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="RuboFactory/CielitoLindo"
 config/features=PackedStringArray("4.8", "GL Compatibility")
