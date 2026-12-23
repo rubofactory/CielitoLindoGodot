@@ -423,7 +423,7 @@ static func LeeCeldasDesdeCsv(dataLines: PackedStringArray) -> Dictionary[Vector
 ## línea final no da una última línea vacía.
 static func LeeLineas(path: String) -> PackedStringArray:
 	var texto := FileAccess.get_file_as_string(path)
-	if texto.begins_with("\uFEFF"):
+	if not texto.is_empty() and texto.unicode_at(0) == 0xFEFF: # sin literal "\uFEFF": ver LevelManager._quitaBOM
 		texto = texto.substr(1)
 	texto = texto.replace("\r\n", "\n").replace("\r", "\n")
 	var lineas := texto.split("\n")

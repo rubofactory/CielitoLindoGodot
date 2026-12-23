@@ -34,15 +34,22 @@ func _init() -> void:
 	instance = self
 
 
-## Carpeta de Application.persistentDataPath de la versión Unity (compañía RuboFactory, producto CielitoLindo).
+## Carpeta de Application.persistentDataPath de la versión Unity de esta misma versión del juego: la compañía es
+## RuboFactory y el producto, CielitoLindo o, en la Lite, CielitoLindo Lite (productName de BuildWindows.cs).
 static func CarpetaDeUnity() -> String:
+	var producto := NombreDeProducto()
 	if OS.has_feature("windows"):
 		var perfil := OS.get_environment("USERPROFILE")
-		return perfil.path_join("AppData/LocalLow/RuboFactory/CielitoLindo") if perfil != "" else ""
+		return perfil.path_join("AppData/LocalLow/RuboFactory").path_join(producto) if perfil != "" else ""
 	if OS.has_feature("linux"):
 		var casa := OS.get_environment("HOME")
-		return casa.path_join(".config/unity3d/RuboFactory/CielitoLindo") if casa != "" else ""
+		return casa.path_join(".config/unity3d/RuboFactory").path_join(producto) if casa != "" else ""
 	return ""
+
+
+## Nombre de producto de la versión: CielitoLindo o, con la licencia Free (Lite), CielitoLindo Lite.
+static func NombreDeProducto() -> String:
+	return "CielitoLindo Lite" if GameManager.gameLicense == GameManager.GameLicense.Free else "CielitoLindo"
 
 
 ## Fija las carpetas de trabajo (las pruebas usan carpetas propias).

@@ -38,7 +38,9 @@ static func LoadLanguage() -> void:
 		push_error("File not found for I18n: %s/%s.txt" % [carpeta, lang])
 		return
 	var allTexts := FileAccess.get_file_as_string(ruta)
-	if allTexts.begins_with("\ufeff"): # TextAsset.text no incluye la marca BOM
+	# TextAsset.text no incluye la marca BOM. Se mira el código del carácter: en la exportación los scripts van
+	# en binario y el literal "\ufeff" llega vacío, así que begins_with quitaría la primera letra
+	if not allTexts.is_empty() and allTexts.unicode_at(0) == 0xFEFF:
 		allTexts = allTexts.substr(1)
 
 	var lines := allTexts.replace("\r\n", "\n").split("\n")

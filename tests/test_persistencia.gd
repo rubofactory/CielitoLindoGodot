@@ -21,6 +21,17 @@ func _correr() -> void:
 	_comprobar(pm != null and pm.get_parent() == root, "autoload PersistenceManagerSingleton con instance")
 	_limpiar()
 
+	# Carpeta de la versión Unity de cada versión: la Lite tiene la suya (productName CielitoLindo Lite)
+	var licencia := GameManager.gameLicense
+	GameManager.gameLicense = GameManager.GameLicense.Pay
+	var completa := PersistenceManager.CarpetaDeUnity()
+	GameManager.gameLicense = GameManager.GameLicense.Free
+	var lite := PersistenceManager.CarpetaDeUnity()
+	GameManager.gameLicense = licencia
+	var perfil := OS.get_environment("USERPROFILE")
+	_igual(completa, perfil.path_join("AppData/LocalLow/RuboFactory/CielitoLindo"), "carpeta Unity de la completa")
+	_igual(lite, perfil.path_join("AppData/LocalLow/RuboFactory/CielitoLindo Lite"), "carpeta Unity de la Lite")
+
 	# Sin fichero propio ni de Unity: progreso vacío
 	pm.ConfigurarCarpetas(CARPETA, CARPETA_UNITY)
 	var d := pm.CargarProgresoDeNiveles()

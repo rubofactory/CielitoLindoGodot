@@ -621,9 +621,10 @@ static func _tryParseInt(s: String) -> Variant:
 	return valor
 
 
-## Quita la marca BOM inicial, como TextAsset.text y File.ReadAllText.
+## Quita la marca BOM inicial, como TextAsset.text y File.ReadAllText. Se mira el código del carácter y no un
+## literal "\uFEFF": en la exportación los scripts van en binario y ese literal llega vacío.
 static func _quitaBOM(texto: String) -> String:
-	return texto.substr(1) if texto.begins_with("\uFEFF") else texto
+	return texto.substr(1) if not texto.is_empty() and texto.unicode_at(0) == 0xFEFF else texto
 
 
 # --- Borrado y dibujo del nivel ---

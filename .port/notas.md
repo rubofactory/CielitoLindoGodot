@@ -20,7 +20,7 @@ en Unity, así que el nodo que las dibuje debe tener `texture_filter = TEXTURE_F
 ## Textos (I18n)
 
 - Los cinco ficheros (`en`, `es`, `fr`, `it`, `pt`) tienen las mismas 58 claves y ninguna repetida (`tests/test_i18n.gd`); no hay diferencias que anotar.
-- Los `.txt` no son recursos importados: Godot no los mete en la exportación por defecto. En el cambio `licencia-y-export` hay que añadir `assets/Resources/I18n/*.txt` (y los `.csv` de niveles, que usan el importador `keep`) a los filtros de inclusión de los presets.
+- Los `.txt` no son recursos importados: Godot no los mete en la exportación por defecto. Los presets los incluyen con `assets/Resources/I18n/*.txt`, y los `.csv` de niveles, que usan el importador `keep`, con `assets/Resources/*.csv` (ver «Licencia y exportación»).
 - `\n` en un valor se convierte en `"\n"`, no en `Environment.NewLine` (`"\r\n"` en Windows), porque los `Label` de Godot muestran el `\r`.
 
 ## Audio
@@ -149,3 +149,37 @@ en Unity, así que el nodo que las dibuje debe tener `texture_filter = TEXTURE_F
 - Lotes de tiles: `IniciaLote` lee la zona 11 × 8 en el orden de Unity (x más rápido, y de 17 a 24) y `TerminaLote` la pinta con `RuleTile.SetTilesBlock`, que refresca los vecinos una vez al final. El `TileSet` de la capa `Editor` necesita `PlatformsRuleTileGrey` y `Ladders2`, que no están en sus celdas: se exporta con `export_tilemaps.py ... --extra-tile Background=.../Background_Green.asset --extra-tile Ladders=.../Ladders2.asset --extra-tile Editor=.../PlatformsRuleTileGrey.asset --extra-tile Editor=.../Ladders2.asset` y después `build_tilemaps.gd`. Si `Main_tilemaps.tscn` solo cambia en ids, se restaura (`Main.tscn` usa sus `unique_id`).
 - Botones inactivos: en el `Main` de PC, `editorDeleteButton`, `editorExitButton` y los rótulos `- Jugar -`, `- Guardar -` y `- Borrar -` están inactivos y ningún script los activa. Se generan inactivos; se sale con `Q` o `Escape`. Los rótulos, de todas formas, no se traducen.
 - `PlayerPrefs.SetInt("CurrentUserLevel")` de los botones de nivel es "solo en memoria" en Unity; el `PlayerPrefs` del port escribe en cada `Set*`, así que ya queda en disco. Los `Save` de `_exit_tree`, pausa y jugar se mantienen.
+
+## Licencia y exportación (licencia-y-export)
+
+- **Presets** (`export_presets.cfg`):
+  - cuatro presets: `Windows Full`, `Windows Lite` (x86_32), `Linux Full` y `Linux Lite` (x86_64);
+  - el `.pck` va incrustado y `export_path` queda vacío, porque la ruta la pone `tools/exportar.gd`;
+  - las Lite llevan la etiqueta `cielito_lite`, que hace de define `CIELITO_LITE`.
+- **Nombre y carpeta de la Lite:** son overrides por etiqueta en `project.godot`, `config/name.cielito_lite` y `config/custom_user_dir_name.cielito_lite`.
+  - Se resuelven en el juego exportado: título «CielitoLindo Lite» y carpeta `RuboFactory/CielitoLindo Lite`.
+  - `ProjectSettings.get_setting` devuelve el valor base aunque la etiqueta esté activa; para leer el valor resuelto hay que usar `get_setting_with_override`.
+- **Comprobaciones sobre un juego exportado:** el juego exportado no atiende `--script`. Hay que cargar su pack desde el ejecutable de Godot:
+
+  ```
+  Godot_v4.8-stable_win64_console.exe --headless --main-pack CielitoLindo.exe --script <ruta absoluta de la sonda>
+  ```
+
+  Con este método, `OS.is_debug_build()` es el del ejecutable de Godot y no el de la plantilla. Si la sonda carga un nivel, guarda el último nivel cargado en la carpeta de datos de esa versión, así que antes hay que hacer una copia.
+- **Marca BOM:** en la exportación, los scripts van en binario (`script_export_mode=2`) y el literal `"\uFEFF"` llega vacío.
+  - Con `begins_with("\uFEFF")`, el código quitaba la primera letra de los `.txt` de idiomas: se perdía la clave de «Nivel:» y la Muerte no recibía el control.
+  - El código mira `unicode_at(0) == 0xFEFF`, y `test_exportar.gd` falla si vuelve a aparecer ese literal en `scripts/`.
+- **Carpeta de Unity de cada versión:** `PersistenceManager.CarpetaDeUnity()` usa la carpeta del producto de la versión, `LocalLow/RuboFactory/CielitoLindo` o `CielitoLindo Lite`. Sin esto, la Lite importaba el progreso de la completa de Unity.
+- **`tools/exportar.gd`:** es el port de `BuildWindows.cs`. Uso: `godot --headless --path . --script res://tools/exportar.gd -- <orden>`.
+  - Órdenes:
+    - `release-todo`;
+    - `release <windows|linux> [full|lite]`;
+    - `release <windows|linux> <full|lite> --misma-version`;
+    - `pruebas <windows|linux> <full|lite> [--ejecutar]`.
+  - **Salida:** `../@Builds/BuildsPC/CielitoLindoGodotPC[Lite][Linux]{versión}/`, y los builds de pruebas en `Pruebas/…_{yyMMdd_HHmm}/`.
+  - **Versión:** `1.YY.MM.DD`, con letra si ya hubo un release ese día. Se guarda en `application/config/version`, editando solo esa línea. En Windows, `file_version` va sin letra y `product_version` lleva la versión completa; los dos se escriben en los presets y se restauran al terminar.
+  - **Comprobaciones:** antes de exportar se comprueba lo mismo que en `BuildWindows`, más las plantillas.
+- **Plantillas necesarias** (Editor > Gestionar plantillas de exportación, en `%APPDATA%/Godot/export_templates/4.8.stable`): `windows_release_x86_32.exe`, `windows_debug_x86_32.exe`, `linux_release.x86_64` y `linux_debug.x86_64`.
+- **Builds de Linux:** desde Windows salen sin permiso de ejecución; en Linux hay que darlo con `chmod +x`. No se han probado en este equipo, porque no hay WSL.
+- **Icono:** es `ICONO_Android.png`, el mismo en las dos versiones, como en Unity. Godot lo pone en el `.exe` sin `rcedit`.
+- **Pantalla de arranque:** es del color de fondo del splash de Unity, sin imagen.
