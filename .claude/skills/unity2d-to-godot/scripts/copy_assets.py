@@ -32,7 +32,10 @@ TEXTURES = {".png", ".jpg", ".jpeg", ".tga", ".bmp", ".webp", ".svg"}
 AUDIO = {".wav", ".ogg", ".mp3"}
 FONTS = {".ttf", ".otf", ".woff", ".woff2", ".fnt"}
 DATA = {".txt", ".json", ".csv", ".xml", ".md", ".yaml", ".yml"}
-SKIP_PARTS = {"Editor", "Gizmos"}
+# Carpetas especiales de Unity que no llegan al juego. "Editor" no está: en Unity solo hace de editor el código que
+# contiene, y sus texturas pueden usarlas los prefabs del juego (Sprites/Dead/Editor/deadEditor.png en el editor de
+# niveles); aquí solo se copian texturas, audio, fuentes y datos, nunca scripts.
+SKIP_PARTS = {"Gizmos", "Editor Default Resources"}
 
 # Alineación de sprites de Unity -> pivote normalizado (origen abajo-izquierda)
 ALIGN = {0: (0.5, 0.5), 1: (0, 1), 2: (0.5, 1), 3: (1, 1), 4: (0, 0.5), 5: (1, 0.5),

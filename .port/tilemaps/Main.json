@@ -19000,6 +19000,210 @@
       0.5
      ],
      "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png": {
+     "res": "res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
+    },
+    "res://assets/Sprites/Ladders/escalera0007.png": {
+     "res": "res://assets/Sprites/Ladders/escalera0007.png",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "ppu": 16.0
     }
    },
    "tiles": {
@@ -19008,6 +19212,313 @@
      "path": "Assets/Tilemaps/Tiles/Editor/EditorTile.asset",
      "kind": "Tile",
      "sprite": "res://assets/Sprites/LevelEditor/EditorTile2.png",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "collider": 1
+    },
+    "Assets/Tilemaps/Tiles/Platforms/PlatformsRuleTileGrey.asset": {
+     "name": "PlatformsRuleTileGrey",
+     "path": "Assets/Tilemaps/Tiles/Platforms/PlatformsRuleTileGrey.asset",
+     "kind": "RuleTile",
+     "default_sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008.png",
+     "default_collider": 0,
+     "rules": [
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_123libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_147libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_369libre 1.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_789libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346789libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_12346.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_124libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_236libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_478libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_689libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_248libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_268libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_468libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_28libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      },
+      {
+       "neighbors": [
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+       ],
+       "sprite": "res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png",
+       "sprites": [
+        "res://assets/Sprites/Fondos/FondoGris/fondo0008_46libre.png"
+       ],
+       "output": 0,
+       "transform": 0,
+       "collider": 0
+      }
+     ]
+    },
+    "Assets/Tilemaps/Tiles/Ladders/Ladders2.asset": {
+     "name": "Ladders2",
+     "path": "Assets/Tilemaps/Tiles/Ladders/Ladders2.asset",
+     "kind": "Tile",
+     "sprite": "res://assets/Sprites/Ladders/escalera0007.png",
      "color": [
       1.0,
       1.0,

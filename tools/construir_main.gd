@@ -13,12 +13,15 @@
 ## - LevelManager -> Node con LevelManager.gd y las referencias de su componente (prefabs, tiles, cámara).
 ## - Player y CoPlayer -> instancias de scenes/prefabs/Player.tscn con sus overrides, incluidos los de
 ##   PlayerMovementCR (playerControlID, target, laddersTilemap y platformTilemap; movimiento-jugador).
-## - LevelEditor -> solo marcadores Node2D vacíos (el editor se porta en otro cambio).
+## - LevelEditor -> Node2D con LevelEditorManager.gd, avisos y rótulos (TextMesh), botones (Sprite2D +
+##   BoxCollider2DRaton + EditorButton), selector y paleta (instancias de scenes/prefabs/LevelEditor), y en la capa
+##   Editor del Grid el nodo EditorTileMap con su BoxCollider2DRaton (editor-de-niveles D6). LevelEditorCanvas no.
 ## - Global Light 2D -> CanvasModulate blanco (neutro, como la luz blanca de intensidad 1; D5). Solo cambia mientras
 ##   cruza GodGoku, que la hace parpadear (modo-arcade-y-finales D3).
 ## - GodGoku (prefab) -> CanvasLayer "CapaSinLuzGlobal" que sigue a la cámara (no le afecta el CanvasModulate, como
 ##   el material Unlit) con el Sprite2D GodGoku y su estela: TrailRenderer -> Line2D con EstelaUnity.gd (D4).
-## - No se portan: referencia_fondo (imagen de referencia inactiva), EventSystem y Mobile Input Canvas (solo PC).
+## - No se portan: referencia_fondo (imagen de referencia inactiva), EventSystem, Mobile Input Canvas y
+##   LevelEditorCanvas (táctiles; solo PC).
 ## Etiquetas (tags) -> grupos. GameObject inactivo -> visible = false y process_mode desactivado.
 extends "res://tools/construccion_comun.gd"
 
@@ -216,8 +219,214 @@ func _lightning() -> void:
 		n.add_child(luz)
 
 
+## LevelEditor (editor-de-niveles D6): Node2D con LevelEditorManager.gd y sus referencias, los avisos y rótulos
+## (TextMesh), los seis botones, el selector y la paleta de brochas. LevelEditorCanvas no se genera: es la interfaz
+## táctil (etiqueta MobileInput) y en PC está desactivado (D7). Cada profundidad es la z de mundo del volcado.
 func _levelEditor() -> void:
-	_raiz.add_child(_marcador(_go("LevelEditor")))
+	var go := _go("LevelEditor")
+	var le := Node2D.new()
+	le.name = "LevelEditor"
+	le.set_script(load("res://scripts/LevelEditorManager.gd"))
+	var tr: Dictionary = _comp(go, "Transform")
+	le.position = _pos(tr)
+	var z := _z(tr)
+	_raiz.add_child(le)
+	var editor: TileMapLayer = _raiz.get_node("Grid/Editor")
+	var c: Dictionary = _comp(go, "LevelEditorManager")
+	for campo in c:
+		var v = c[campo]
+		if campo == "type":
+			continue
+		if campo == "editorTilemap":
+			if v != "->Grid/Editor (Tilemap)":
+				_error("LevelEditorManager.editorTilemap no previsto")
+			le.set(campo, editor)
+		elif String(v).begins_with("asset:Prefabs/"):
+			le.set(campo, _prefab(v))
+		elif String(v).begins_with("asset:Tilemaps/"):
+			le.set(campo, String(v).get_file().get_basename()) # nombre del tile en el metadato unity_tiles
+		else:
+			_error("LevelEditorManager.%s no previsto" % campo)
+			continue
+		if le.get(campo) == null:
+			_error("LevelEditorManager.%s sin valor" % campo)
+
+	var selector: Node2D = null
+	var brochas: Dictionary = {}
+	for h in go["children"]:
+		if h["name"] == "LevelEditorCanvas":
+			continue
+		if not _comp(h, "TextMesh", false).is_empty():
+			var t := _textMeshDe(h)
+			if h.get("INACTIVO", false):
+				_desactiva(t)
+			le.add_child(t)
+		elif not _comp(h, "EditorButton", false).is_empty():
+			le.add_child(_botonDelEditor(h, z))
+		elif h.get("prefab", "") == "Prefabs/LevelEditor/SelectorEditor.prefab":
+			selector = _instanciaDelEditor(h, z)
+			le.add_child(selector)
+		elif h["name"] == "LevelEditorBrushes":
+			var n := Node2D.new()
+			n.name = h["name"]
+			var trb: Dictionary = _comp(h, "Transform")
+			n.position = _pos(trb)
+			le.add_child(n)
+			brochas[n] = [h, z + _z(trb)]
+		else:
+			_error("LevelEditor/%s no previsto" % h["name"])
+	if selector == null:
+		_error("LevelEditor sin SelectorEditor")
+	# Las brochas apuntan al selector, así que se crean después de él
+	for n in brochas:
+		for b in brochas[n][0]["children"]:
+			var inst := _instanciaDelEditor(b, brochas[n][1], selector)
+			n.add_child(inst)
+			_raiz.set_editable_instance(inst, true) # para guardar los overrides de los hijos (collider y brocha)
+
+	# Grid/Editor: EditorTileMap y el collider que cubre la rejilla, añadidos a la capa de la instancia del Grid
+	var gEd: Dictionary = {}
+	for h in _go("Grid")["children"]:
+		if h["name"] == "Editor":
+			gEd = h
+	if _comp(gEd, "EditorTileMap").get("grid") != "->Grid (Grid)":
+		_error("EditorTileMap.grid no previsto")
+	var etm := Node.new()
+	etm.name = "EditorTileMap"
+	etm.set_script(load("res://scripts/EditorTileMap.gd"))
+	etm.set("grid", _raiz.get_node("Grid"))
+	editor.add_child(etm)
+	etm.owner = _raiz
+	var area := _colliderRaton(_comp(gEd, "BoxCollider2D"), _z(_comp(_go("Grid"), "Transform")) + _z(_comp(gEd, "Transform")))
+	editor.add_child(area)
+	area.owner = _raiz
+	area.get_node("Forma").owner = _raiz
+	_raiz.set_editable_instance(_raiz.get_node("Grid"), true) # para guardar los nodos añadidos a la capa Editor
+
+
+## Botón del editor (editorPlayButton...): Sprite2D, BoxCollider2DRaton y el nodo EditorButton con type
+func _botonDelEditor(go: Dictionary, zPadre: float) -> Sprite2D:
+	var tr: Dictionary = _comp(go, "Transform")
+	var sp := _spriteDe(go["name"], _comp(go, "SpriteRenderer"))
+	sp.position = _pos(tr)
+	sp.rotation_degrees = -float(tr.get("rot_z", 0)) # en Godot el giro positivo es horario
+	var esc: Array = tr.get("scale", [1, 1, 1])
+	sp.scale = Vector2(esc[0], esc[1])
+	sp.add_child(_colliderRaton(_comp(go, "BoxCollider2D"), zPadre + _z(tr)))
+	var b := Node.new()
+	b.name = "EditorButton"
+	b.set_script(load("res://scripts/EditorButton.gd"))
+	b.set("type", int(_comp(go, "EditorButton")["@type"]))
+	sp.add_child(b)
+	if go.get("INACTIVO", false):
+		_desactiva(sp)
+	return sp
+
+
+## Instancia de un prefab de scenes/prefabs/LevelEditor con sus overrides: posición, sprite, collider y brocha;
+## selector se asigna a las brochas que lo tienen en el volcado
+func _instanciaDelEditor(go: Dictionary, zPadre: float, selector: Node2D = null) -> Node2D:
+	var ps: PackedScene = load(PREFABS + String(go["prefab"]).trim_prefix("Prefabs/").trim_suffix(".prefab") + ".tscn")
+	var n: Sprite2D = ps.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	n.name = go["name"]
+	var zLocal := 0.0
+	var formaPropia := false
+	var ov := _overrides(go)
+	for k in ov:
+		var partes := String(k).split(" :: ")
+		var tipo := partes[0].get_slice("(", 1).trim_suffix(")") if partes[0].contains("(") else ""
+		var campo := partes[1]
+		var v: String = ov[k]
+		if campo == "m_LocalPosition.x":
+			n.position.x = float(v) * PX
+		elif campo == "m_LocalPosition.y":
+			n.position.y = -float(v) * PX
+		elif campo == "m_LocalPosition.z":
+			zLocal = float(v)
+		elif campo.begins_with("m_LocalRotation."):
+			if float(v) != (1.0 if campo.ends_with(".w") else 0.0):
+				_error("%s: giro no previsto" % go["name"])
+		elif campo in ["m_Name", "m_RootOrder"] or campo.begins_with("m_LocalEulerAnglesHint.") \
+				or campo.begins_with("m_SpriteTilingProperty."):
+			pass # sin efecto en el juego
+		elif tipo == "MonoBehaviour" and campo == "brush":
+			n.get_node("LevelEditorBrush").set("brush", int(v))
+		elif tipo == "MonoBehaviour" and campo == "selector":
+			if not v.begins_with("->SelectorEditor"):
+				_error("%s: selector no previsto" % go["name"])
+			n.get_node("LevelEditorBrush").set("selector", selector)
+		elif tipo == "SpriteRenderer" and campo == "m_Sprite":
+			var otro := _spriteDe(go["name"], {"m_Sprite": v, "m_Color": [1, 1, 1, 1], "sortingLayer": "Default", "m_SortingOrder": 0})
+			n.texture = otro.texture
+			n.centered = otro.centered
+			n.offset = otro.offset
+			otro.free()
+		elif tipo == "BoxCollider2D" and campo in ["m_Size.y", "m_Offset.y"]:
+			var forma: CollisionShape2D = n.get_node("BoxCollider2D/Forma")
+			if not formaPropia:
+				forma.shape = forma.shape.duplicate() # la forma del prefab es compartida
+				formaPropia = true
+			if campo == "m_Size.y":
+				(forma.shape as RectangleShape2D).size.y = float(v) * PX
+			else:
+				forma.position.y = -float(v) * PX
+		else:
+			_error("%s: override %s no previsto" % [go["name"], k])
+	var area := n.get_node_or_null("BoxCollider2D") as BoxCollider2DRaton
+	if area != null:
+		area.profundidad = zPadre + zLocal
+	return n
+
+
+## Sprite2D de un SpriteRenderer del volcado, con el pivote de .port/sprites.json
+func _spriteDe(nombre: String, sr: Dictionary) -> Sprite2D:
+	var sp := Sprite2D.new()
+	sp.name = nombre
+	var res := "res://assets/" + String(sr["m_Sprite"]).trim_prefix("asset:")
+	sp.texture = load(res)
+	var info: Dictionary = _datosDeSprites().get(res, {})
+	if sp.texture == null or info.is_empty():
+		_error("%s: falta el sprite %s" % [nombre, res])
+		return sp
+	sp.centered = info["godot"]["centered"]
+	sp.offset = Vector2(info["godot"]["offset"][0], info["godot"]["offset"][1])
+	sp.self_modulate = _color(sr["m_Color"])
+	sp.z_index = SORTING.find(sr["sortingLayer"]) * 100 + int(sr["m_SortingOrder"])
+	var lit := not String(sr.get("m_Materials", [""])[0]).ends_with("Unlit-Default.mat")
+	sp.light_mask = 1 << (SORTING.find(sr["sortingLayer"]) + 1) if lit else 0
+	return sp
+
+
+var _sprites: Dictionary
+
+func _datosDeSprites() -> Dictionary:
+	if _sprites.is_empty():
+		_sprites = JSON.parse_string(FileAccess.get_file_as_string("res://.port/sprites.json"))
+	return _sprites
+
+
+## BoxCollider2D -> Area2D BoxCollider2DRaton (capa Default, solo para el ratón) con su profundidad
+func _colliderRaton(bc: Dictionary, profundidad: float) -> BoxCollider2DRaton:
+	var area := Area2D.new()
+	area.name = "BoxCollider2D"
+	area.set_script(load("res://scripts/BoxCollider2DRaton.gd"))
+	area.collision_layer = 1
+	area.collision_mask = 0
+	area.monitoring = false
+	area.set("profundidad", profundidad)
+	var forma := CollisionShape2D.new()
+	forma.name = "Forma"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(bc["m_Size"][0], bc["m_Size"][1]) * PX
+	forma.shape = rect
+	forma.position = Vector2(bc["m_Offset"][0], bc["m_Offset"][1]) * Vector2(PX, -PX)
+	area.add_child(forma)
+	return area
+
+
+func _z(tr: Dictionary) -> float:
+	var p: Array = tr.get("pos", [0, 0])
+	return float(p[2]) if p.size() > 2 else 0.0
 
 
 func _uiManager(kcc: CanvasLayer) -> void:

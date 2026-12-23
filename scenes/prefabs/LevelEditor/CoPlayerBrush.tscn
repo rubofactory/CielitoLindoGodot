@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Dead/Editor/deadEditor.png" id="1_xl0us"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="2_et7lv"]
+[ext_resource type="Script" path="res://scripts/LevelEditorBrush.gd" id="3_nnqni"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38vcn"]
+size = Vector2(32, 33.3936)
+
+[node name="CoPlayerBrush" type="Sprite2D" unique_id=1041964985]
+self_modulate = Color(0.9717, 0.7968, 0, 1)
+light_mask = 1024
+z_index = 900
+texture = ExtResource("1_xl0us")
+centered = false
+offset = Vector2(-16, -28)
+
+[node name="BoxCollider2D" type="Area2D" parent="." unique_id=1500401925]
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_et7lv")
+
+[node name="Forma" type="CollisionShape2D" parent="BoxCollider2D" unique_id=1362312361]
+position = Vector2(0, -16.6976)
+shape = SubResource("RectangleShape2D_38vcn")
+
+[node name="LevelEditorBrush" type="Node" parent="." unique_id=875015011]
+script = ExtResource("3_nnqni")
+brush = 8

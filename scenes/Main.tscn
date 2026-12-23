@@ -1,114 +1,216 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_in2eo"]
-[ext_resource type="PackedScene" path="res://assets/Tilemaps/Main_tilemaps.tscn" id="2_dyyw8"]
-[ext_resource type="Script" path="res://scripts/LevelManager.gd" id="3_gjpm3"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelNumberSelect.tscn" id="4_knagv"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Selector.tscn" id="5_siyqs"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Rock.tscn" id="6_pb578"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Terrain.tscn" id="7_vshs7"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Door.tscn" id="8_2ki8c"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/Candle(CD).tscn" id="9_0owt5"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/HailMark(M1).tscn" id="10_o1tg2"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/spiderwebLeft(SPWL).tscn" id="11_hyu0y"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/spiderwebRight(SPWR).tscn" id="12_lfilp"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesBig(POBB).tscn" id="13_nu61c"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesSmall(POBS).tscn" id="14_e2bht"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesLeft(POBL).tscn" id="15_a3hxr"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesRight(POBR).tscn" id="16_gcaob"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Daemon.tscn" id="17_aqa1v"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Saint.tscn" id="18_8t8ul"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Gargoyle.tscn" id="19_1x1rp"]
-[ext_resource type="Script" path="res://scripts/CanvasScaler.gd" id="20_ylqph"]
-[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="21_fcv70"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/TimerText_lib.tres" id="22_mou0d"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/thunderIcon.png" id="23_ugmlg"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/NumberOfThundersText_lib.tres" id="24_qd1pt"]
-[ext_resource type="Script" path="res://scripts/FPS.gd" id="25_vwcyu"]
-[ext_resource type="AnimationLibrary" path="res://assets/Animations/LevelCompletedText_lib.tres" id="26_rsknx"]
-[ext_resource type="Texture2D" path="res://assets/Generated/Lights/luz_celestial.png" id="27_gia1l"]
-[ext_resource type="Texture2D" path="res://assets/Generated/Lights/luz_infernal.png" id="28_aw8hi"]
-[ext_resource type="Script" path="res://scripts/UITextI18n.gd" id="29_cm7k6"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/arrows2.png" id="30_csfbn"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_Esc.png" id="31_sj5fg"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/keys2_enter.png" id="32_1xgkc"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_R.png" id="33_x1gp3"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_C.png" id="34_le2d2"]
-[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_G.png" id="35_gexia"]
-[ext_resource type="Script" path="res://scripts/CurtainsManager.gd" id="36_fun0h"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteA_Unlit.tscn" id="37_oqdxe"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteA_Unlit.tscn" id="38_4pmbt"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteA_Unlit.tscn" id="39_4pegn"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteA_Unlit.tscn" id="40_iarty"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteA_Unlit.tscn" id="41_tcd68"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteB_Unlit.tscn" id="42_3mhcn"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteB_Unlit.tscn" id="43_nc5fr"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteB_Unlit.tscn" id="44_3fqo2"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteB_Unlit.tscn" id="45_nlgwl"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteB_Unlit.tscn" id="46_csdio"]
-[ext_resource type="Script" path="res://scripts/UIManager.gd" id="47_p6l88"]
-[ext_resource type="Script" path="res://scripts/GameInputManager.gd" id="48_57f5r"]
-[ext_resource type="Script" path="res://scripts/EscapeGotoTitle.gd" id="49_84vju"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/Player.tscn" id="50_ps7y1"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/GodGoku/goku_god_en_nube0001.png" id="51_4c8xy"]
-[ext_resource type="Script" path="res://scripts/EstelaUnity.gd" id="52_jhuvt"]
+[ext_resource type="Script" path="res://scripts/CameraBackground.gd" id="1_vwcyu"]
+[ext_resource type="PackedScene" path="res://assets/Tilemaps/Main_tilemaps.tscn" id="2_rsknx"]
+[ext_resource type="Script" path="res://scripts/EditorTileMap.gd" id="3_gia1l"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="4_aw8hi"]
+[ext_resource type="Script" path="res://scripts/LevelManager.gd" id="5_cm7k6"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelNumberSelect.tscn" id="6_csfbn"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Selector.tscn" id="7_sj5fg"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Rock.tscn" id="8_1xgkc"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Terrain.tscn" id="9_x1gp3"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Door.tscn" id="10_le2d2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/Candle(CD).tscn" id="11_gexia"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/HailMark(M1).tscn" id="12_fun0h"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/spiderwebLeft(SPWL).tscn" id="13_oqdxe"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/spiderwebRight(SPWR).tscn" id="14_4pmbt"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesBig(POBB).tscn" id="15_4pegn"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesSmall(POBS).tscn" id="16_iarty"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesLeft(POBL).tscn" id="17_tcd68"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Decorators/pileOfBonesRight(POBR).tscn" id="18_3mhcn"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Daemon.tscn" id="19_nc5fr"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Saint.tscn" id="20_3fqo2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Gargoyle.tscn" id="21_nlgwl"]
+[ext_resource type="Script" path="res://scripts/CanvasScaler.gd" id="22_csdio"]
+[ext_resource type="FontFile" path="res://assets/Fonts/ELRIOTT2.TTF" id="23_p6l88"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/TimerText_lib.tres" id="24_57f5r"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/thunderIcon.png" id="25_84vju"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/NumberOfThundersText_lib.tres" id="26_ps7y1"]
+[ext_resource type="Script" path="res://scripts/FPS.gd" id="27_4c8xy"]
+[ext_resource type="AnimationLibrary" path="res://assets/Animations/LevelCompletedText_lib.tres" id="28_jhuvt"]
+[ext_resource type="Texture2D" path="res://assets/Generated/Lights/luz_celestial.png" id="29_smcir"]
+[ext_resource type="Texture2D" path="res://assets/Generated/Lights/luz_infernal.png" id="30_2eo8w"]
+[ext_resource type="Script" path="res://scripts/UITextI18n.gd" id="31_t7hiy"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/arrows2.png" id="32_13nov"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_Esc.png" id="33_yg7m7"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/keys2_enter.png" id="34_7ovee"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_R.png" id="35_7figm"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_C.png" id="36_r0h7t"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/KEYS2_G.png" id="37_4mw0a"]
+[ext_resource type="Script" path="res://scripts/CurtainsManager.gd" id="38_a54x0"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteA_Unlit.tscn" id="39_weayx"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteA_Unlit.tscn" id="40_hl0eo"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteA_Unlit.tscn" id="41_nov6g"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteA_Unlit.tscn" id="42_708gh"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteA_Unlit.tscn" id="43_gnlq8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina1_liteB_Unlit.tscn" id="44_qa0xl"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina2_liteB_Unlit.tscn" id="45_lv3yw"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina3_liteB_Unlit.tscn" id="46_5q1ge"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina4_liteB_Unlit.tscn" id="47_nch24"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Transitions/cortina_catrina5_liteB_Unlit.tscn" id="48_h7ea0"]
+[ext_resource type="Script" path="res://scripts/LevelEditorManager.gd" id="49_p2wxp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/RockBrush.tscn" id="50_rf4q7"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/TerrainBrush.tscn" id="51_76koy"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/DemonBrush.tscn" id="52_ktb27"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/GargoyleBrush.tscn" id="53_uil6m"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/SaintBrush.tscn" id="54_so1ur"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/PlayerBrush.tscn" id="55_4jthf"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/CoPlayerBrush.tscn" id="56_2ntqj"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/DoorBrush.tscn" id="57_0nt4r"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/editorPlayButtonWide2.png" id="58_xqjv3"]
+[ext_resource type="Script" path="res://scripts/EditorButton.gd" id="59_e6xh0"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/editorSaveButtonWide2.png" id="60_6bk4a"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/editorDeleteButton.png" id="61_x2ac1"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/editorPrevUserLevel.png" id="62_numhm"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/editorNextUserLevel.png" id="63_2ao5w"]
+[ext_resource type="Texture2D" path="res://assets/UI/Sprites/CloseButton.png" id="64_ev2em"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/SelectorEditor.tscn" id="65_c6fve"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/EraserBrush.tscn" id="66_qm4a8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/LevelEditor/editorEraserButton.png" id="67_ultn8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/LadderBrush.tscn" id="68_53vpr"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/Ladders/escalera0007.png" id="69_nv1v0"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/LevelEditor/PlatformBrush.tscn" id="70_e0url"]
+[ext_resource type="Script" path="res://scripts/UIManager.gd" id="71_yxed4"]
+[ext_resource type="Script" path="res://scripts/GameInputManager.gd" id="72_pmlxg"]
+[ext_resource type="Script" path="res://scripts/EscapeGotoTitle.gd" id="73_w2sqe"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/Player.tscn" id="74_pbsro"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/GodGoku/goku_god_en_nube0001.png" id="75_v0mtf"]
+[ext_resource type="Script" path="res://scripts/EstelaUnity.gd" id="76_l2u81"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_smcir"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cton6"]
+size = Vector2(348.7648, 250.6864)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7f41k"]
 line_spacing = -1.0
-font = ExtResource("21_fcv70")
+font = ExtResource("23_p6l88")
 font_size = 64
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2eo8w"]
+[sub_resource type="LabelSettings" id="LabelSettings_qiqef"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_0d7yf"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_uer86"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 64
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0c4r"]
+size = Vector2(47.0544, 21.8288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ste0v"]
+size = Vector2(47.8688, 22.6416)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doojd"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t80hs"]
+size = Vector2(49.6304, 21.224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d77s7"]
+size = Vector2(47.6832, 20.9104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kigls"]
+size = Vector2(15.36, 15.36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dx8qs"]
+size = Vector2(32, 33.472)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbttc"]
+size = Vector2(32, 33.3936)
+
+[sub_resource type="LabelSettings" id="LabelSettings_723yh"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_cr6mk"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 24
+font_color = Color(0.972549, 0.9019608, 0.29803923, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l4k6j"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 24
+font_color = Color(0.972549, 0.9019608, 0.29803923, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fldd5"]
+line_spacing = -1.0
+font = ExtResource("23_p6l88")
+font_size = 24
+font_color = Color(0.972549, 0.9019608, 0.29803923, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muqxe"]
 size = Vector2(28.8, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7hiy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuva4"]
 size = Vector2(28.8, 32)
 
-[sub_resource type="Gradient" id="Gradient_13nov"]
+[sub_resource type="Gradient" id="Gradient_0ri4p"]
 colors = PackedColorArray(0.9961, 0.9961, 0.3412, 1, 1, 1, 1, 1)
 
-[node name="Main" type="Node2D" unique_id=152339520]
+[node name="Main" type="Node2D" unique_id=1504678105]
 
-[node name="Main Camera" type="Camera2D" parent="." unique_id=1600398024 groups=["MainCamera"]]
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1804735131 groups=["MainCamera"]]
 position = Vector2(240, -672)
 zoom = Vector2(2.5, 2.5)
-script = ExtResource("1_in2eo")
+script = ExtResource("1_vwcyu")
 
-[node name="Global Light 2D" type="CanvasModulate" parent="." unique_id=334809082]
+[node name="Global Light 2D" type="CanvasModulate" parent="." unique_id=316472020]
 
-[node name="Grid" parent="." unique_id=2114682843 groups=["Grid"] instance=ExtResource("2_dyyw8")]
+[node name="Grid" parent="." unique_id=2114682843 groups=["Grid"] instance=ExtResource("2_rsknx")]
 
-[node name="LevelManager" type="Node" parent="." unique_id=1865630044 node_paths=PackedStringArray("MainCamera", "godGoku", "globalLight")]
-script = ExtResource("3_gjpm3")
+[node name="EditorTileMap" type="Node" parent="Grid/Editor" parent_id_path=PackedInt32Array(2114682843, 383745153) index="0" unique_id=367467781 node_paths=PackedStringArray("grid")]
+script = ExtResource("3_gia1l")
+grid = NodePath("../..")
+
+[node name="BoxCollider2D" type="Area2D" parent="Grid/Editor" parent_id_path=PackedInt32Array(2114682843, 383745153) index="1" unique_id=1429530416]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="Grid/Editor/BoxCollider2D" unique_id=128780039]
+position = Vector2(176.384, -671.8848)
+shape = SubResource("RectangleShape2D_cton6")
+
+[node name="LevelManager" type="Node" parent="." unique_id=414766393 node_paths=PackedStringArray("MainCamera", "godGoku", "globalLight")]
+script = ExtResource("5_cm7k6")
 MainCamera = NodePath("../Main Camera")
 godGoku = NodePath("../CapaSinLuzGlobal/GodGoku")
 globalLight = NodePath("../Global Light 2D")
-numberSelectPrefab = ExtResource("4_knagv")
-selectorPrefab = ExtResource("5_siyqs")
-rockPrefab = ExtResource("6_pb578")
-terrainPrefab = ExtResource("7_vshs7")
-doorPrefab = ExtResource("8_2ki8c")
-candlePrefab = ExtResource("9_0owt5")
-mark1Prefab = ExtResource("10_o1tg2")
-spiderWebLeftPrefab = ExtResource("11_hyu0y")
-spiderWebRightPrefab = ExtResource("12_lfilp")
-pileOfBonesBigPrefab = ExtResource("13_nu61c")
-pileOfBonesSmallPrefab = ExtResource("14_e2bht")
-pileOfBonesLeftPrefab = ExtResource("15_a3hxr")
-pileOfBonesRightPrefab = ExtResource("16_gcaob")
-demonPrefab = ExtResource("17_aqa1v")
-saintPrefab = ExtResource("18_8t8ul")
-gargoylePrefab = ExtResource("19_1x1rp")
+numberSelectPrefab = ExtResource("6_csfbn")
+selectorPrefab = ExtResource("7_sj5fg")
+rockPrefab = ExtResource("8_1xgkc")
+terrainPrefab = ExtResource("9_x1gp3")
+doorPrefab = ExtResource("10_le2d2")
+candlePrefab = ExtResource("11_gexia")
+mark1Prefab = ExtResource("12_fun0h")
+spiderWebLeftPrefab = ExtResource("13_oqdxe")
+spiderWebRightPrefab = ExtResource("14_4pmbt")
+pileOfBonesBigPrefab = ExtResource("15_4pegn")
+pileOfBonesSmallPrefab = ExtResource("16_iarty")
+pileOfBonesLeftPrefab = ExtResource("17_tcd68")
+pileOfBonesRightPrefab = ExtResource("18_3mhcn")
+demonPrefab = ExtResource("19_nc5fr")
+saintPrefab = ExtResource("20_3fqo2")
+gargoylePrefab = ExtResource("21_nlgwl")
 
-[node name="InGameCanvas" type="CanvasLayer" parent="." unique_id=701602963 groups=["InGameCanvas"]]
+[node name="InGameCanvas" type="CanvasLayer" parent="." unique_id=1639980951 groups=["InGameCanvas"]]
 
-[node name="CanvasScaler" type="Control" parent="InGameCanvas" unique_id=1511006310]
+[node name="CanvasScaler" type="Control" parent="InGameCanvas" unique_id=1854704477]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("20_ylqph")
+script = ExtResource("22_csdio")
 
-[node name="FPSText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1658932657]
+[node name="FPSText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=2117866189]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -129,7 +231,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 clip_text = true
 
-[node name="LevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1616454847 groups=["LevelText"]]
+[node name="LevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=920688065 groups=["LevelText"]]
 layout_mode = 0
 offset_top = 35.050003
 offset_right = 160.0
@@ -138,14 +240,14 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Nivel: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DemonsText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=843240742 groups=["DemonsText"]]
+[node name="DemonsText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1613549061 groups=["DemonsText"]]
 layout_mode = 0
 offset_top = 67.0
 offset_right = 160.0
@@ -154,14 +256,14 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Daemons: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelStatusText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=667830791 groups=["LevelStatusText"]]
+[node name="LevelStatusText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=85579401 groups=["LevelStatusText"]]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -183,7 +285,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 clip_text = true
 
-[node name="SelectLevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1209255425 groups=["SelectLevelText"]]
+[node name="SelectLevelText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=419615467 groups=["SelectLevelText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -195,14 +297,14 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Selecciona nivel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimerText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=2087264021 groups=["TimerText"]]
+[node name="TimerText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1728136222 groups=["TimerText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -214,18 +316,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/TimerText" unique_id=749233608]
-libraries/ = ExtResource("22_mou0d")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/TimerText" unique_id=135858296]
+libraries/ = ExtResource("24_57f5r")
 autoplay = &"Banner"
 
-[node name="AddedTimeText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1619961490 groups=["AddedTimeText"]]
+[node name="AddedTimeText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=304612832 groups=["AddedTimeText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -237,18 +339,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "+00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/AddedTimeText" unique_id=249305533]
-libraries/ = ExtResource("22_mou0d")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/AddedTimeText" unique_id=1349068581]
+libraries/ = ExtResource("24_57f5r")
 autoplay = &"Banner"
 
-[node name="ThunderImage" type="TextureRect" parent="InGameCanvas/CanvasScaler" unique_id=1888270886 groups=["ThunderImage"]]
+[node name="ThunderImage" type="TextureRect" parent="InGameCanvas/CanvasScaler" unique_id=116691042 groups=["ThunderImage"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -259,10 +361,10 @@ offset_bottom = 123.0
 scale = Vector2(0.25, 0.25)
 pivot_offset = Vector2(50, 0)
 mouse_filter = 2
-texture = ExtResource("23_ugmlg")
+texture = ExtResource("25_84vju")
 expand_mode = 1
 
-[node name="NumberOfThundersText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=482118089 groups=["NumberOfThundersText"]]
+[node name="NumberOfThundersText" type="Label" parent="InGameCanvas/CanvasScaler" unique_id=1987880694 groups=["NumberOfThundersText"]]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -274,30 +376,30 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 0)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "x3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/NumberOfThundersText" unique_id=854491707]
-libraries/ = ExtResource("24_qd1pt")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InGameCanvas/CanvasScaler/NumberOfThundersText" unique_id=2099964719]
+libraries/ = ExtResource("26_ps7y1")
 autoplay = &"NumberOfThundersText"
 
-[node name="FPS" type="Node" parent="InGameCanvas" unique_id=291378344 node_paths=PackedStringArray("fpsText")]
-script = ExtResource("25_vwcyu")
+[node name="FPS" type="Node" parent="InGameCanvas" unique_id=2069214509 node_paths=PackedStringArray("fpsText")]
+script = ExtResource("27_4c8xy")
 fpsText = NodePath("../CanvasScaler/FPSText")
 
-[node name="LevelCompletedText" type="Node2D" parent="." unique_id=1627039601 groups=["LevelCompletedText"]]
+[node name="LevelCompletedText" type="Node2D" parent="." unique_id=583614874 groups=["LevelCompletedText"]]
 z_index = 900
 position = Vector2(240, -230.72)
 scale = Vector2(0.25, 0.25)
 
-[node name="TextMesh" type="Node2D" parent="LevelCompletedText" unique_id=252395525]
+[node name="TextMesh" type="Node2D" parent="LevelCompletedText" unique_id=1212897204]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="LevelCompletedText/TextMesh" unique_id=1370069027]
+[node name="Label" type="Label" parent="LevelCompletedText/TextMesh" unique_id=1241154869]
 visible = false
 light_mask = 0
 offset_left = -384.0
@@ -305,18 +407,18 @@ offset_top = -64.0
 offset_right = 384.0
 offset_bottom = 64.0
 text = "¡Nivel completado!"
-label_settings = SubResource("LabelSettings_smcir")
+label_settings = SubResource("LabelSettings_7f41k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelCompletedText" unique_id=9231460]
-libraries/ = ExtResource("26_rsknx")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelCompletedText" unique_id=60917571]
+libraries/ = ExtResource("28_jhuvt")
 autoplay = &"LevelCompleted"
 
-[node name="Lightning" type="Node2D" parent="." unique_id=1269687522]
+[node name="Lightning" type="Node2D" parent="." unique_id=1888112694]
 position = Vector2(187.2848, -176.5696)
 
-[node name="LuzCelestial" type="PointLight2D" parent="Lightning" unique_id=866693717]
+[node name="LuzCelestial" type="PointLight2D" parent="Lightning" unique_id=86308828]
 process_mode = 4
 visible = false
 position = Vector2(-44.1984, -19.9216)
@@ -324,28 +426,28 @@ enabled = false
 color = Color(0.4588, 0.6461, 0.9059, 1)
 energy = 0.5
 range_item_cull_mask = 2018
-texture = ExtResource("27_gia1l")
+texture = ExtResource("29_smcir")
 offset = Vector2(104.873, -88.718)
 texture_scale = 2.0
 
-[node name="LuzInfernal" type="PointLight2D" parent="Lightning" unique_id=307291220]
+[node name="LuzInfernal" type="PointLight2D" parent="Lightning" unique_id=1801791080]
 position = Vector2(-44.1984, -19.9216)
 color = Color(0.7453, 0.1301, 0.1301, 1)
 range_item_cull_mask = 2
-texture = ExtResource("28_aw8hi")
+texture = ExtResource("30_2eo8w")
 offset = Vector2(115.264, 130.286)
 texture_scale = 2.0
 
-[node name="KeyControlCanvas" type="CanvasLayer" parent="." unique_id=1891847240]
+[node name="KeyControlCanvas" type="CanvasLayer" parent="." unique_id=1282601113]
 
-[node name="CanvasScaler" type="Control" parent="KeyControlCanvas" unique_id=288437009]
+[node name="CanvasScaler" type="Control" parent="KeyControlCanvas" unique_id=553247484]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("20_ylqph")
+script = ExtResource("22_csdio")
 uiScaleMode = 0
 
-[node name="ShowControlsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=534913740]
+[node name="ShowControlsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=2081477737]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -359,18 +461,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(80, 15)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.7216)
 text = "- Pulsa Espacio para ver los controles -"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ShowControlsText" unique_id=2127850089]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ShowControlsText" unique_id=505025151]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.ShowControlsText.text"
 
-[node name="ArrowsKeys" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=610977310]
+[node name="ArrowsKeys" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=981563]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_top = 1.0
@@ -382,11 +484,11 @@ offset_bottom = -80.0
 scale = Vector2(2, 2)
 pivot_offset = Vector2(0, 67.012)
 mouse_filter = 2
-texture = ExtResource("30_csfbn")
+texture = ExtResource("32_13nov")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ArrowsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1695061068]
+[node name="ArrowsText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=517409655]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -398,18 +500,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(0, 30)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "Movimiento"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ArrowsText" unique_id=738869141]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ArrowsText" unique_id=1319374556]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.ArrowsText.text"
 
-[node name="EscapeKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1336821963]
+[node name="EscapeKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1955901998]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -420,11 +522,11 @@ offset_right = -80.0
 offset_bottom = 147.012
 pivot_offset = Vector2(67.5719, 0)
 mouse_filter = 2
-texture = ExtResource("31_sj5fg")
+texture = ExtResource("33_yg7m7")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EscapeText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=377007621]
+[node name="EscapeText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1131422474]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -436,7 +538,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 0)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "Salir
@@ -444,11 +546,11 @@ text = "Salir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EscapeText" unique_id=23341774]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EscapeText" unique_id=820138440]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.EscapeText.text"
 
-[node name="EnterKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=2042024477]
+[node name="EnterKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=141395027]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -460,11 +562,11 @@ offset_bottom = 282.012
 scale = Vector2(2, 2)
 pivot_offset = Vector2(67.5719, 0)
 mouse_filter = 2
-texture = ExtResource("32_1xgkc")
+texture = ExtResource("34_7ovee")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EnterText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=207427544]
+[node name="EnterText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=564094050]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -476,18 +578,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 0)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "Acceder"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EnterText" unique_id=900991847]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/EnterText" unique_id=848986192]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.EnterText.text"
 
-[node name="ReloadKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1320132366]
+[node name="ReloadKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=241697710]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -500,11 +602,11 @@ offset_right = -80.0
 offset_bottom = -80.0
 pivot_offset = Vector2(67.5719, 67.012)
 mouse_filter = 2
-texture = ExtResource("33_x1gp3")
+texture = ExtResource("35_7figm")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReloadText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1374002439]
+[node name="ReloadText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1016796862]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -518,18 +620,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "Recargar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ReloadText" unique_id=996237026]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ReloadText" unique_id=1695142277]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.ReloadText.text"
 
-[node name="ChangePlayerKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=429936106]
+[node name="ChangePlayerKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=1439495071]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -542,11 +644,11 @@ offset_right = -80.0
 offset_bottom = -198.7
 pivot_offset = Vector2(67.5719, 67.012)
 mouse_filter = 2
-texture = ExtResource("34_le2d2")
+texture = ExtResource("36_r0h7t")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ChangePlayerText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1364210615]
+[node name="ChangePlayerText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1536559668]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -560,18 +662,18 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "Pasar guadaña"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ChangePlayerText" unique_id=1367493466]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/ChangePlayerText" unique_id=1694910409]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.ChangePlayerText.text"
 
-[node name="GodGokuKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=10518901]
+[node name="GodGokuKey" type="TextureRect" parent="KeyControlCanvas/CanvasScaler" unique_id=469898419]
 self_modulate = Color(1, 1, 1, 0.6)
 layout_mode = 0
 anchor_left = 1.0
@@ -584,11 +686,11 @@ offset_right = -80.0
 offset_bottom = -317.4
 pivot_offset = Vector2(67.5719, 67.012)
 mouse_filter = 2
-texture = ExtResource("35_gexia")
+texture = ExtResource("37_4mw0a")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GodGokuText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=505762292]
+[node name="GodGokuText" type="Label" parent="KeyControlCanvas/CanvasScaler" unique_id=1474316991]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -602,110 +704,445 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(160, 27.8232)
 theme_override_constants/line_spacing = -1
-theme_override_fonts/font = ExtResource("21_fcv70")
+theme_override_fonts/font = ExtResource("23_p6l88")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 0.702)
 text = "GodGoku"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/GodGokuText" unique_id=2075722355]
-script = ExtResource("29_cm7k6")
+[node name="UITextI18n" type="Node" parent="KeyControlCanvas/CanvasScaler/GodGokuText" unique_id=901196121]
+script = ExtResource("31_t7hiy")
 I18nKey = "KeyControlCanvas.GodGokuText.text"
 
-[node name="CurtainsManager" type="Node2D" parent="." unique_id=848975923]
+[node name="CurtainsManager" type="Node2D" parent="." unique_id=250465903]
 position = Vector2(6432, -1479.36)
-script = ExtResource("36_fun0h")
-curtainAPrefab = Array[PackedScene]([ExtResource("37_oqdxe"), ExtResource("38_4pmbt"), ExtResource("39_4pegn"), ExtResource("40_iarty"), ExtResource("41_tcd68")])
-curtainBPrefab = Array[PackedScene]([ExtResource("42_3mhcn"), ExtResource("43_nc5fr"), ExtResource("44_3fqo2"), ExtResource("45_nlgwl"), ExtResource("46_csdio")])
+script = ExtResource("38_a54x0")
+curtainAPrefab = Array[PackedScene]([ExtResource("39_weayx"), ExtResource("40_hl0eo"), ExtResource("41_nov6g"), ExtResource("42_708gh"), ExtResource("43_gnlq8")])
+curtainBPrefab = Array[PackedScene]([ExtResource("44_qa0xl"), ExtResource("45_lv3yw"), ExtResource("46_5q1ge"), ExtResource("47_nch24"), ExtResource("48_h7ea0")])
 
-[node name="LevelEditor" type="Node2D" parent="." unique_id=901659806]
+[node name="LevelEditor" type="Node2D" parent="." unique_id=934620569 node_paths=PackedStringArray("editorTilemap")]
 position = Vector2(360.448, -709.4288)
+script = ExtResource("49_p2wxp")
+editorTilemap = NodePath("../Grid/Editor")
+ladderTile = "Ladders2"
+platformTile = "PlatformsRuleTileGrey"
+rockBrushPrefab = ExtResource("50_rf4q7")
+terrainBrushPrefab = ExtResource("51_76koy")
+demonBrushPrefab = ExtResource("52_ktb27")
+gargoyleBrushPrefab = ExtResource("53_uil6m")
+saintBrushPrefab = ExtResource("54_so1ur")
+playerBrushPrefab = ExtResource("55_4jthf")
+coPlayerBrushPrefab = ExtResource("56_2ntqj")
+doorBrushPrefab = ExtResource("57_0nt4r")
 
-[node name="LevelSavedText" type="Node2D" parent="LevelEditor" unique_id=303017338 groups=["LevelSavedText"]]
+[node name="LevelSavedText" type="Node2D" parent="LevelEditor" unique_id=1177422218 groups=["LevelSavedText"]]
+z_index = 901
 position = Vector2(-120.448, 23.52)
+scale = Vector2(0.25, 0.25)
 
-[node name="PlayLevelText" type="Node2D" parent="LevelEditor" unique_id=621863562 groups=["PlayLevelText"]]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/LevelSavedText" unique_id=267862582]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/LevelSavedText/TextMesh" unique_id=353949459]
+visible = false
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+text = "¡Nivel guardado!"
+label_settings = SubResource("LabelSettings_qiqef")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelEditor/LevelSavedText" unique_id=1245871462]
+libraries/ = ExtResource("28_jhuvt")
+autoplay = &"LevelCompleted"
+
+[node name="PlayLevelText" type="Node2D" parent="LevelEditor" unique_id=2062857127 groups=["PlayLevelText"]]
+z_index = 901
 position = Vector2(-120.448, 23.52)
+scale = Vector2(0.25, 0.25)
 
-[node name="CantAddElementText" type="Node2D" parent="LevelEditor" unique_id=839821552 groups=["CantAddElementText"]]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/PlayLevelText" unique_id=524334682]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/PlayLevelText/TextMesh" unique_id=820145085]
+visible = false
+light_mask = 0
+offset_left = -384.0
+offset_top = -64.0
+offset_right = 384.0
+offset_bottom = 64.0
+text = "¡Jugar nivel!"
+label_settings = SubResource("LabelSettings_0d7yf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelEditor/PlayLevelText" unique_id=58250250]
+libraries/ = ExtResource("28_jhuvt")
+autoplay = &"LevelCompleted"
+
+[node name="CantAddElementText" type="Node2D" parent="LevelEditor" unique_id=419261453 groups=["CantAddElementText"]]
+z_index = 901
 position = Vector2(-120.448, 23.52)
+scale = Vector2(0.25, 0.25)
 
-[node name="editorPlayButton" type="Node2D" parent="LevelEditor" unique_id=681355841]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/CantAddElementText" unique_id=336134283]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/CantAddElementText/TextMesh" unique_id=189673774]
+visible = false
+light_mask = 0
+offset_left = -510.0
+offset_top = -64.0
+offset_right = 510.0
+offset_bottom = 64.0
+text = "No se pueden añadir mas elementos"
+label_settings = SubResource("LabelSettings_uer86")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="editorPlayButton" type="Sprite2D" parent="LevelEditor" unique_id=1103478273]
+self_modulate = Color(1, 1, 1, 0.8)
+light_mask = 1024
+z_index = 900
 position = Vector2(56, 152)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("58_xqjv3")
+centered = false
+offset = Vector2(-28, -14)
 
-[node name="editorSaveButton" type="Node2D" parent="LevelEditor" unique_id=1101001554]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorPlayButton" unique_id=1890564366]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorPlayButton/BoxCollider2D" unique_id=2025569974]
+position = Vector2(0.6096, 0.6096)
+shape = SubResource("RectangleShape2D_w0c4r")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorPlayButton" unique_id=1287666120]
+script = ExtResource("59_e6xh0")
+
+[node name="editorSaveButton" type="Sprite2D" parent="LevelEditor" unique_id=506548653]
+self_modulate = Color(1, 1, 1, 0.8)
+light_mask = 1024
+z_index = 900
 position = Vector2(115.04, 152)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("60_6bk4a")
+centered = false
+offset = Vector2(-28, -14)
 
-[node name="editorDeleteButton" type="Node2D" parent="LevelEditor" unique_id=801105048]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorSaveButton" unique_id=1056743948]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorSaveButton/BoxCollider2D" unique_id=1067567482]
+position = Vector2(0.6096, 0.2032)
+shape = SubResource("RectangleShape2D_ste0v")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorSaveButton" unique_id=1918804191]
+script = ExtResource("59_e6xh0")
+type = 1
+
+[node name="editorDeleteButton" type="Sprite2D" parent="LevelEditor" unique_id=35730624]
 process_mode = 4
 visible = false
+self_modulate = Color(1, 1, 1, 0.8)
+light_mask = 1024
+z_index = 900
 position = Vector2(136, 152)
+scale = Vector2(1, 0.8)
+texture = ExtResource("61_x2ac1")
+centered = false
+offset = Vector2(-16, -16)
 
-[node name="editorPREVUserLevel" type="Node2D" parent="LevelEditor" unique_id=1883036397]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorDeleteButton" unique_id=264807011]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorDeleteButton/BoxCollider2D" unique_id=878201503]
+shape = SubResource("RectangleShape2D_doojd")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorDeleteButton" unique_id=461424532]
+script = ExtResource("59_e6xh0")
+type = 2
+
+[node name="editorPREVUserLevel" type="Sprite2D" parent="LevelEditor" unique_id=731620108]
+self_modulate = Color(1, 1, 1, 0.698)
+light_mask = 1024
+z_index = 900
 position = Vector2(56.32, 120.48)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("62_numhm")
+centered = false
+offset = Vector2(-28, -14)
 
-[node name="editorNEXTUserLevel" type="Node2D" parent="LevelEditor" unique_id=26244119]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorPREVUserLevel" unique_id=191631745]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorPREVUserLevel/BoxCollider2D" unique_id=848563551]
+position = Vector2(0.3264, 0)
+shape = SubResource("RectangleShape2D_t80hs")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorPREVUserLevel" unique_id=1150485633]
+script = ExtResource("59_e6xh0")
+type = 4
+
+[node name="editorNEXTUserLevel" type="Sprite2D" parent="LevelEditor" unique_id=1995214419]
+self_modulate = Color(1, 1, 1, 0.698)
+light_mask = 1024
+z_index = 900
 position = Vector2(114.24, 120.48)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("63_2ao5w")
+centered = false
+offset = Vector2(-28, -14)
 
-[node name="editorExitButton" type="Node2D" parent="LevelEditor" unique_id=396948873]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorNEXTUserLevel" unique_id=222169173]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
+
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorNEXTUserLevel/BoxCollider2D" unique_id=3011516]
+position = Vector2(0.4896, 0.4896)
+shape = SubResource("RectangleShape2D_d77s7")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorNEXTUserLevel" unique_id=1326436013]
+script = ExtResource("59_e6xh0")
+type = 3
+
+[node name="editorExitButton" type="Sprite2D" parent="LevelEditor" unique_id=1937558700]
 process_mode = 4
 visible = false
+self_modulate = Color(1, 1, 1, 0.698)
+light_mask = 1024
+z_index = 900
 position = Vector2(128, -77.12)
+rotation = 1.5707964
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("64_ev2em")
+centered = false
+offset = Vector2(-48, -48)
 
-[node name="SelectorEditor" type="Node2D" parent="LevelEditor" unique_id=2097916384]
+[node name="BoxCollider2D" type="Area2D" parent="LevelEditor/editorExitButton" unique_id=1593313567]
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_aw8hi")
 
-[node name="LevelEditorBrushes" type="Node2D" parent="LevelEditor" unique_id=1706829471]
+[node name="Forma" type="CollisionShape2D" parent="LevelEditor/editorExitButton/BoxCollider2D" unique_id=1207066274]
+shape = SubResource("RectangleShape2D_kigls")
+
+[node name="EditorButton" type="Node" parent="LevelEditor/editorExitButton" unique_id=736597092]
+script = ExtResource("59_e6xh0")
+type = 5
+
+[node name="SelectorEditor" parent="LevelEditor" unique_id=1105923022 instance=ExtResource("65_c6fve")]
+position = Vector2(47.552, -34.24)
+
+[node name="LevelEditorBrushes" type="Node2D" parent="LevelEditor" unique_id=405219258]
 position = Vector2(-360.448, 709.4288)
 
-[node name="EraserBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=243822317]
+[node name="EraserBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1677477368 instance=ExtResource("66_qm4a8")]
+position = Vector2(488, -624)
+texture = ExtResource("67_ultn8")
 
-[node name="SaintBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=359190878]
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/EraserBrush" index="0" unique_id=318566849]
+profundidad = 697.644
 
-[node name="DemonBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1622777458]
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/EraserBrush" index="1" unique_id=2126422442 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
 
-[node name="LadderBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=519256398]
+[node name="SaintBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1696512223 instance=ExtResource("54_so1ur")]
+position = Vector2(448, -704)
 
-[node name="PlatformBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=272403357]
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/SaintBrush" index="0" unique_id=822034138]
+profundidad = 697.644
 
-[node name="TerrainBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1381944101]
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/SaintBrush" index="1" unique_id=549860468 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
 
-[node name="RockBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=801215300]
+[node name="DemonBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1330402297 instance=ExtResource("52_ktb27")]
+position = Vector2(408, -704)
 
-[node name="PlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=673777484]
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/DemonBrush" index="0" unique_id=2038248102]
+profundidad = 697.644
 
-[node name="CoPlayerBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=1618029985]
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/DemonBrush" index="1" unique_id=1558776 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
 
-[node name="GargoyleBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=92849757]
+[node name="LadderBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=642566435 instance=ExtResource("68_53vpr")]
+position = Vector2(448, -744)
+texture = ExtResource("69_nv1v0")
 
-[node name="DoorBrush" type="Node2D" parent="LevelEditor/LevelEditorBrushes" unique_id=549339154]
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/LadderBrush" index="0" unique_id=1825992820]
+profundidad = 697.644
 
-[node name="LevelEditorCanvas" type="Node2D" parent="LevelEditor" unique_id=848837942 groups=["MobileInput"]]
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/LadderBrush" index="1" unique_id=422529218 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
 
-[node name="LevelText" type="Node2D" parent="LevelEditor/LevelEditorCanvas" unique_id=1612615812 groups=["LevelText"]]
-process_mode = 4
-visible = false
+[node name="PlatformBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1587434529 instance=ExtResource("70_e0url")]
+position = Vector2(408, -744)
 
-[node name="UserLevelText" type="Node2D" parent="LevelEditor" unique_id=940022285 groups=["UserLevelText"]]
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/PlatformBrush" index="0" unique_id=1139218081]
+profundidad = 697.644
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/PlatformBrush" index="1" unique_id=1997007240 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="TerrainBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=891973298 instance=ExtResource("51_76koy")]
+position = Vector2(488, -744)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/TerrainBrush" index="0" unique_id=1819193541]
+profundidad = 697.644
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/TerrainBrush" index="1" unique_id=2132092485 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="RockBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1744585591 instance=ExtResource("50_rf4q7")]
+position = Vector2(488, -664)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/RockBrush" index="0" unique_id=968973248]
+profundidad = 697.644
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/RockBrush" index="1" unique_id=866212932 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="PlayerBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=304367081 instance=ExtResource("55_4jthf")]
+position = Vector2(408, -664)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/PlayerBrush" index="0" unique_id=1267553957]
+profundidad = 697.644
+
+[node name="Forma" parent="LevelEditor/LevelEditorBrushes/PlayerBrush/BoxCollider2D" index="0" unique_id=1949667207]
+position = Vector2(0, -0.3408)
+shape = SubResource("RectangleShape2D_dx8qs")
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/PlayerBrush" index="1" unique_id=550016041 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="CoPlayerBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=1041964985 instance=ExtResource("56_2ntqj")]
+position = Vector2(448, -664)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/CoPlayerBrush" index="0" unique_id=1500401925]
+profundidad = 697.644
+
+[node name="Forma" parent="LevelEditor/LevelEditorBrushes/CoPlayerBrush/BoxCollider2D" index="0" unique_id=1362312361]
+position = Vector2(0, -0.3008)
+shape = SubResource("RectangleShape2D_vbttc")
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/CoPlayerBrush" index="1" unique_id=875015011 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="GargoyleBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=537068758 instance=ExtResource("53_uil6m")]
+position = Vector2(488, -704)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/GargoyleBrush" index="0" unique_id=304884714]
+profundidad = 697.644
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/GargoyleBrush" index="1" unique_id=1744637189 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="DoorBrush" parent="LevelEditor/LevelEditorBrushes" unique_id=731067684 instance=ExtResource("57_0nt4r")]
+position = Vector2(448, -624)
+
+[node name="BoxCollider2D" parent="LevelEditor/LevelEditorBrushes/DoorBrush" index="0" unique_id=1790585403]
+profundidad = 697.644
+
+[node name="LevelEditorBrush" parent="LevelEditor/LevelEditorBrushes/DoorBrush" index="1" unique_id=2037246942 node_paths=PackedStringArray("selector")]
+selector = NodePath("../../../SelectorEditor")
+
+[node name="UserLevelText" type="Node2D" parent="LevelEditor" unique_id=1128889782 groups=["UserLevelText"]]
+z_index = 901
 position = Vector2(65.6, -81.28)
+scale = Vector2(0.5, 0.5)
 
-[node name="PlayText" type="Node2D" parent="LevelEditor" unique_id=763416902]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/UserLevelText" unique_id=32891827]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/UserLevelText/TextMesh" unique_id=397145800]
+light_mask = 0
+offset_left = -132.0
+offset_top = -22.0
+offset_right = 132.0
+offset_bottom = 22.0
+text = "Nivel: U001"
+label_settings = SubResource("LabelSettings_723yh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayText" type="Node2D" parent="LevelEditor" unique_id=1100294612]
 process_mode = 4
 visible = false
+z_index = 900
 position = Vector2(85.28, 115.2)
+scale = Vector2(0.5, 0.5)
 
-[node name="SaveText" type="Node2D" parent="LevelEditor" unique_id=1099369193]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/PlayText" unique_id=1306445131]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/PlayText/TextMesh" unique_id=195556375]
+light_mask = 0
+offset_left = -144.0
+offset_top = -24.0
+offset_right = 144.0
+offset_bottom = 24.0
+text = "- Jugar -"
+label_settings = SubResource("LabelSettings_cr6mk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SaveText" type="Node2D" parent="LevelEditor" unique_id=896133676]
 process_mode = 4
 visible = false
+z_index = 900
 position = Vector2(85.28, 139.04)
+scale = Vector2(0.5, 0.5)
 
-[node name="DeleteText" type="Node2D" parent="LevelEditor" unique_id=429928542]
+[node name="TextMesh" type="Node2D" parent="LevelEditor/SaveText" unique_id=207306361]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/SaveText/TextMesh" unique_id=372585941]
+light_mask = 0
+offset_left = -144.0
+offset_top = -24.0
+offset_right = 144.0
+offset_bottom = 24.0
+text = "- Guardar -"
+label_settings = SubResource("LabelSettings_l4k6j")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeleteText" type="Node2D" parent="LevelEditor" unique_id=913378095]
 process_mode = 4
 visible = false
+z_index = 900
 position = Vector2(85.28, 162.08)
+scale = Vector2(0.5, 0.5)
 
-[node name="UIManager" type="Node" parent="." unique_id=2094610606 node_paths=PackedStringArray("showControlsText", "arrowsKeys", "arrowsText", "reloadKey", "reloadText", "changePlayerKey", "changePlayerText", "enterKey", "enterText", "escapeKey", "escapeText", "godGokuKey", "godGokuText")]
-script = ExtResource("47_p6l88")
+[node name="TextMesh" type="Node2D" parent="LevelEditor/DeleteText" unique_id=55263401]
+scale = Vector2(1.6, 1.6)
+
+[node name="Label" type="Label" parent="LevelEditor/DeleteText/TextMesh" unique_id=1883889688]
+light_mask = 0
+offset_left = -144.0
+offset_top = -24.0
+offset_right = 144.0
+offset_bottom = 24.0
+text = "- Borrar -"
+label_settings = SubResource("LabelSettings_fldd5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UIManager" type="Node" parent="." unique_id=1411442830 node_paths=PackedStringArray("showControlsText", "arrowsKeys", "arrowsText", "reloadKey", "reloadText", "changePlayerKey", "changePlayerText", "enterKey", "enterText", "escapeKey", "escapeText", "godGokuKey", "godGokuText")]
+script = ExtResource("71_yxed4")
 showControlsText = NodePath("../KeyControlCanvas/CanvasScaler/ShowControlsText")
 arrowsKeys = NodePath("../KeyControlCanvas/CanvasScaler/ArrowsKeys")
 arrowsText = NodePath("../KeyControlCanvas/CanvasScaler/ArrowsText")
@@ -720,14 +1157,14 @@ escapeText = NodePath("../KeyControlCanvas/CanvasScaler/EscapeText")
 godGokuKey = NodePath("../KeyControlCanvas/CanvasScaler/GodGokuKey")
 godGokuText = NodePath("../KeyControlCanvas/CanvasScaler/GodGokuText")
 
-[node name="GameInputManager" type="Node" parent="." unique_id=858258418]
+[node name="GameInputManager" type="Node" parent="." unique_id=219157054]
 process_priority = -100
-script = ExtResource("48_57f5r")
+script = ExtResource("72_pmlxg")
 
-[node name="EscapeGotoTitle" type="Node" parent="." unique_id=1981262897]
-script = ExtResource("49_84vju")
+[node name="EscapeGotoTitle" type="Node" parent="." unique_id=1938786022]
+script = ExtResource("73_w2sqe")
 
-[node name="CoPlayer" parent="." unique_id=367810393 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["CoPlayer"] instance=ExtResource("50_ps7y1")]
+[node name="CoPlayer" parent="." unique_id=367810393 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["CoPlayer"] instance=ExtResource("74_pbsro")]
 position = Vector2(-88, -400)
 playerControlID = 1
 target = NodePath("../Player")
@@ -735,45 +1172,57 @@ laddersTilemap = NodePath("../Grid/Ladders")
 platformTilemap = NodePath("../Grid/Platforms")
 
 [node name="BoxCollider2D" parent="CoPlayer/AnimatableBody2D" parent_id_path=PackedInt32Array(367810393, 1632909371) index="0" unique_id=646007419]
-shape = SubResource("RectangleShape2D_2eo8w")
+shape = SubResource("RectangleShape2D_muqxe")
 
 [node name="ColorController" parent="CoPlayer" index="2" unique_id=1693079264]
 enabled = true
 
-[node name="Player" parent="." unique_id=10442274 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["Player"] instance=ExtResource("50_ps7y1")]
+[node name="Player" parent="." unique_id=282449273 node_paths=PackedStringArray("target", "laddersTilemap", "platformTilemap") groups=["Player"] instance=ExtResource("74_pbsro")]
 position = Vector2(144, -224)
 target = NodePath("../CoPlayer")
 laddersTilemap = NodePath("../Grid/Ladders")
 platformTilemap = NodePath("../Grid/Platforms")
 
-[node name="BoxCollider2D" parent="Player/AnimatableBody2D" parent_id_path=PackedInt32Array(10442274, 1632909371) index="0" unique_id=646007419]
-shape = SubResource("RectangleShape2D_t7hiy")
+[node name="BoxCollider2D" parent="Player/AnimatableBody2D" parent_id_path=PackedInt32Array(282449273, 1632909371) index="0" unique_id=646007419]
+shape = SubResource("RectangleShape2D_cuva4")
 
-[node name="CapaSinLuzGlobal" type="CanvasLayer" parent="." unique_id=1214639112]
+[node name="CapaSinLuzGlobal" type="CanvasLayer" parent="." unique_id=305281144]
 layer = 0
 follow_viewport_enabled = true
 
-[node name="GodGoku" type="Sprite2D" parent="CapaSinLuzGlobal" unique_id=367199133]
+[node name="GodGoku" type="Sprite2D" parent="CapaSinLuzGlobal" unique_id=465422118]
 light_mask = 0
 z_index = 901
 position = Vector2(716.8, -204.8)
-texture = ExtResource("51_4c8xy")
+texture = ExtResource("75_v0mtf")
 centered = false
 offset = Vector2(-23.5, -28.5)
 
-[node name="Trail" type="Node2D" parent="CapaSinLuzGlobal/GodGoku" unique_id=384003470]
+[node name="Trail" type="Node2D" parent="CapaSinLuzGlobal/GodGoku" unique_id=581441411]
 position = Vector2(0, 16)
 scale = Vector2(0.5, 1)
 
-[node name="TrailRenderer" type="Line2D" parent="CapaSinLuzGlobal/GodGoku/Trail" unique_id=1913776721]
+[node name="TrailRenderer" type="Line2D" parent="CapaSinLuzGlobal/GodGoku/Trail" unique_id=1113130652]
 light_mask = 0
 z_index = 900
 z_as_relative = false
 width = 6.6048
-gradient = SubResource("Gradient_13nov")
+gradient = SubResource("Gradient_0ri4p")
 begin_cap_mode = 2
 end_cap_mode = 2
-script = ExtResource("52_jhuvt")
+script = ExtResource("76_l2u81")
 
+[editable path="Grid"]
+[editable path="LevelEditor/LevelEditorBrushes/EraserBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/SaintBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/DemonBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/LadderBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/PlatformBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/TerrainBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/RockBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/PlayerBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/CoPlayerBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/GargoyleBrush"]
+[editable path="LevelEditor/LevelEditorBrushes/DoorBrush"]
 [editable path="CoPlayer"]
 [editable path="Player"]

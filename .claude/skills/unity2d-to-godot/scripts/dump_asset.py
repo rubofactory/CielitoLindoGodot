@@ -256,7 +256,9 @@ class Dumper:
                 continue
             if k == "m_Name" and d.class_id == 114 and not v and not self.full:
                 continue
-            out[k] = self.clean(v, k)
+            # Un campo serializado que se llama como una clave propia del volcado ("type") la pisaría:
+            # se escribe con "@" delante (EditorButton.type -> "@type")
+            out["@" + k if k in ("type", "DESACTIVADO") else k] = self.clean(v, k)
         return out
 
     # --- jerarquía --------------------------------------------------------

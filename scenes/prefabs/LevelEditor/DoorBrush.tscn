@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Doors/door_001.png" id="1_8pm0q"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="2_3ga8x"]
+[ext_resource type="Script" path="res://scripts/LevelEditorBrush.gd" id="3_v7leg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc2ti"]
+size = Vector2(32, 32)
+
+[node name="DoorBrush" type="Sprite2D" unique_id=731067684]
+light_mask = 1024
+z_index = 900
+texture = ExtResource("1_8pm0q")
+centered = false
+offset = Vector2(-15, -16)
+
+[node name="BoxCollider2D" type="Area2D" parent="." unique_id=1790585403]
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_3ga8x")
+
+[node name="Forma" type="CollisionShape2D" parent="BoxCollider2D" unique_id=697081666]
+shape = SubResource("RectangleShape2D_xc2ti")
+
+[node name="LevelEditorBrush" type="Node" parent="." unique_id=2037246942]
+script = ExtResource("3_v7leg")
+brush = 10

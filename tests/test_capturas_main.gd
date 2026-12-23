@@ -8,6 +8,9 @@
 ## nivel 200.
 ## Y, de modo-arcade-y-finales, el GodGoku en mitad del cruce con la luz global a 1, 1,5 y 0,5 (D3): comprueba
 ## que un CanvasModulate por encima de 1 aclara el mundo y por debajo lo oscurece, y que no toca a GodGoku.
+## Y, de editor-de-niveles (6.1), el editor vacío, con un elemento de cada brocha y plataformas contiguas (el
+## U1.csv de NIVEL_EDITOR, el mismo que se copia al original para comparar), con el aviso de límite y con
+## ¡Nivel guardado!.
 ## Usa su propia carpeta de datos: no toca el progreso del jugador.
 extends SceneTree
 
@@ -83,11 +86,52 @@ func _initialize() -> void:
 	await _tiempoNivel200()
 	await _elementos()
 	await _godGoku()
+	await _editor()
 
 	await AyudaPruebas.cierra(self, main)
 	if fallos == 0:
 		print("test_capturas_main: OK")
 	quit(1 if fallos > 0 else 0)
+
+
+## Nivel de usuario 1 de las capturas del editor: una fila con cada código, plataformas y escaleras contiguas y el
+## suelo entero
+const NIVEL_EDITOR := """1,P,P,P,P,P,P,P,P,P,P,P,P,P
+1,P,P,L,T,R,D,G,S,PL,CP,DR,,P
+1,P,,,,,,,,,,,,P
+1,P,P,P,P,,L,,,,,,,P
+1,P,,,P,,L,,,,,,,P
+1,P,,,,,,,,,,,,P
+1,P,,,,,,,,,,,,P
+1,P,,,,,,,,,,,,P
+1,P,P,P,P,P,P,P,P,P,P,P,P,P
+1,P,P,P,P,P,P,P,P,P,P,P,P,P
+"""
+
+
+## Editor de niveles: vacío (nivel de usuario 2, sin fichero), con NIVEL_EDITOR, con el aviso de límite (un segundo
+## jugador) y con ¡Nivel guardado! (la acción del botón de guardar)
+func _editor() -> void:
+	var carpeta := AyudaPruebas.carpetaDeDatos("capturas_main")
+	GameManager.currentUserLevel = 2
+	await abre_main(1, GameManager.GameState.InLevelEditor)
+	await _hasta(func(): return false, 100) # 2 s: el telón ya está abierto (0,5 s + 25 u a 40 u/s)
+	await captura("editor_vacio")
+
+	var f := FileAccess.open(carpeta.path_join("U1.csv"), FileAccess.WRITE)
+	f.store_string(NIVEL_EDITOR)
+	f.close()
+	GameManager.currentUserLevel = 1
+	await abre_main(1, GameManager.GameState.InLevelEditor)
+	await _hasta(func(): return false, 100) # 2 s: el telón ya está abierto (0,5 s + 25 u a 40 u/s)
+	await captura("editor_elementos")
+	LevelEditorManager.selectedBrush = LevelEditorManager.Brush.Player
+	LevelEditorManager.PlaceLevelElementOnGrid(Vector2i(5, 20))
+	await captura("editor_aviso_limite")
+	await _hasta(func(): return not LevelEditorManager.cantAddElementText.visible, 200)
+	(main.get_node("LevelEditor/editorSaveButton/EditorButton") as EditorButton).ShowTextAndSave()
+	await captura("editor_nivel_guardado")
+	await _hasta(func(): return not main.get_node("LevelEditor/LevelSavedText/TextMesh/Label").visible, 100)
 
 
 ## Tiempo medio por fotograma en el nivel 200, con todos sus elementos, medido con el reloj (el monitor TIME_PROCESS

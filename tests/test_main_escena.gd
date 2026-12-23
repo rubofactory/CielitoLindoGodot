@@ -160,8 +160,7 @@ func _initialize() -> void:
 		comprueba(cm.curtainAPrefab[i].resource_path.ends_with("cortina_catrina%d_liteA_Unlit.tscn" % (i + 1)), "cortina A %d" % i)
 		comprueba(cm.curtainBPrefab[i].resource_path.ends_with("cortina_catrina%d_liteB_Unlit.tscn" % (i + 1)), "cortina B %d" % i)
 
-	# LevelEditor: marcadores con la posición, la etiqueta y la actividad del volcado
-	_compruebaMarcador(main.get_node("LevelEditor"), _go("LevelEditor"))
+	_compruebaLevelEditor(main)
 
 	# Jugadores
 	var p: Sprite2D = main.get_node("Player")
@@ -200,6 +199,130 @@ func _initialize() -> void:
 	if fallos == 0:
 		print("test_main_escena: OK")
 	quit(1 if fallos > 0 else 0)
+
+
+## LevelEditor (editor-de-niveles 3.2, D6): referencias, avisos, rótulos, botones, selector, brochas y la rejilla,
+## con los valores del volcado de Main; y que cada clic en un botón o una brocha le llega a él (profundidades)
+func _compruebaLevelEditor(main: Node2D) -> void:
+	var go := _go("LevelEditor")
+	var le: LevelEditorManager = main.get_node("LevelEditor")
+	comprueba(le is LevelEditorManager, "LevelEditor: LevelEditorManager")
+	cerca(le.position, Vector2(22.528, -44.3393) * PX, "posición de LevelEditor")
+	var nombres := []
+	for h in le.get_children():
+		nombres.append(String(h.name))
+	var esperados := []
+	for h in go["children"]:
+		if h["name"] != "LevelEditorCanvas": # táctil, desactivado en PC (D7)
+			esperados.append(h["name"])
+	comprueba(nombres == esperados, "LevelEditor: hijos %s" % [nombres])
+	comprueba(main.get_tree().get_nodes_in_group("MobileInput").is_empty(), "sin LevelEditorCanvas")
+	comprueba(le.editorTilemap == main.get_node("Grid/Editor"), "editorTilemap")
+	comprueba(le.ladderTile == "Ladders2" and le.platformTile == "PlatformsRuleTileGrey", "tiles del editor")
+	for par in [["rock", "RockBrush"], ["terrain", "TerrainBrush"], ["demon", "DemonBrush"], ["gargoyle", "GargoyleBrush"],
+			["saint", "SaintBrush"], ["player", "PlayerBrush"], ["coPlayer", "CoPlayerBrush"], ["door", "DoorBrush"]]:
+		var ps: PackedScene = le.get(par[0] + "BrushPrefab")
+		comprueba(ps != null and ps.resource_path == "res://scenes/prefabs/LevelEditor/%s.tscn" % par[1], par[0] + "BrushPrefab")
+
+	# Avisos y rótulos: [nodo, grupo, texto, Label visible, con AnimationPlayer, activo]
+	for c in [["LevelSavedText", "LevelSavedText", "¡Nivel guardado!", false, true, true],
+			["PlayLevelText", "PlayLevelText", "¡Jugar nivel!", false, true, true],
+			["CantAddElementText", "CantAddElementText", "No se pueden añadir mas elementos", false, false, true],
+			# Awake de LevelEditorManager (al cargar Main) pone el nivel de usuario en vez del "Nivel: U001" del volcado
+			["UserLevelText", "UserLevelText", I18n.Fields["Main.LevelEditor.UserLevelText.text.userLevel"]
+					+ str(GameManager.currentUserLevel), true, false, true],
+			["PlayText", "", "- Jugar -", true, false, false],
+			["SaveText", "", "- Guardar -", true, false, false],
+			["DeleteText", "", "- Borrar -", true, false, false]]:
+		var t: Node2D = le.get_node(c[0])
+		comprueba(t.get_groups() == ([StringName(c[1])] if c[1] != "" else []), c[0] + ": grupo")
+		var l: Label = t.get_node("TextMesh/Label")
+		comprueba(l.text == c[2], "%s: texto %s" % [c[0], l.text])
+		comprueba(l.visible == c[3], c[0] + ": renderer")
+		var ap: AnimationPlayer = t.get_node_or_null("AnimationPlayer")
+		comprueba((ap != null) == c[4], c[0] + ": AnimationPlayer")
+		if ap != null:
+			comprueba(ap.autoplay == &"LevelCompleted", c[0] + ": animación de LevelCompletedText")
+		comprueba(t.visible == c[5] and t.can_process() == c[5], c[0] + ": activo")
+	cerca(le.get_node("LevelSavedText").position, Vector2(-7.528, 1.47) * PX, "posición de LevelSavedText")
+	cerca(le.get_node("UserLevelText").position, Vector2(4.1, -5.08) * PX, "posición de UserLevelText")
+
+	# Botones: [nodo, type, posición, tamaño y offset del collider, activo]
+	var T := EditorButton.EditorButtonType
+	for c in [["editorPlayButton", T.Play, Vector2(3.5, -9.5), Vector2(2.9409, 1.3643), Vector2(0.0381, -0.0381), true],
+			["editorSaveButton", T.Save, Vector2(7.19, -9.5), Vector2(2.9918, 1.4151), Vector2(0.0381, -0.0127), true],
+			["editorDeleteButton", T.Delete, Vector2(8.5, -9.5), Vector2(2, 2), Vector2.ZERO, false],
+			["editorPREVUserLevel", T.PrevUserLevel, Vector2(3.52, -7.53), Vector2(3.1019, 1.3265), Vector2(0.0204, 0), true],
+			["editorNEXTUserLevel", T.NextUserLevel, Vector2(7.14, -7.53), Vector2(2.9802, 1.3069), Vector2(0.0306, -0.0306), true],
+			["editorExitButton", T.Exit, Vector2(8, 4.82), Vector2(0.96, 0.96), Vector2.ZERO, false]]:
+		var b: Sprite2D = le.get_node(c[0])
+		comprueba(b.get_node("EditorButton").type == c[1], c[0] + ": type")
+		cerca(b.position, Vector2(c[2].x, -c[2].y) * PX, "posición de " + c[0])
+		var area: BoxCollider2DRaton = b.get_node("BoxCollider2D")
+		var forma: CollisionShape2D = area.get_node("Forma")
+		cerca((forma.shape as RectangleShape2D).size, c[3] * PX, c[0] + ": tamaño del collider")
+		cerca(forma.position, Vector2(c[4].x, -c[4].y) * PX, c[0] + ": offset del collider")
+		comprueba(area.profundidad == 0.0, c[0] + ": profundidad")
+		comprueba(b.visible == c[5] and b.can_process() == c[5], c[0] + ": activo")
+		comprueba(b.z_index == 900 and b.light_mask == 1 << 10, c[0] + ": Default orden 0, Lit")
+	comprueba(le.get_node("editorPlayButton").self_modulate.is_equal_approx(Color(1, 1, 1, 0.8)), "editorPlayButton: color")
+	cerca(le.get_node("editorPlayButton").scale, Vector2(0.8, 0.8), "editorPlayButton: escala")
+	comprueba(is_equal_approx(le.get_node("editorExitButton").rotation_degrees, 90.0), "editorExitButton: giro -90 de Unity")
+
+	# Selector y paleta (posiciones de mundo de los overrides; los padres se compensan)
+	var sel: Sprite2D = le.get_node("SelectorEditor")
+	comprueba(sel.scene_file_path == "res://scenes/prefabs/LevelEditor/SelectorEditor.tscn", "SelectorEditor: prefab")
+	cerca(sel.position, Vector2(2.972, -2.14) * PX, "posición de SelectorEditor")
+	var B := LevelEditorManager.Brush
+	var vistas := 0
+	for c in [["EraserBrush", B.Eraser, Vector2(30.5, 39), "Sprites/LevelEditor/editorEraserButton.png"],
+			["SaintBrush", B.Saint, Vector2(28, 44), ""], ["DemonBrush", B.Demon, Vector2(25.5, 44), ""],
+			["LadderBrush", B.Ladder, Vector2(28, 46.5), "Sprites/Ladders/escalera0007.png"],
+			["PlatformBrush", B.Platform, Vector2(25.5, 46.5), ""], ["TerrainBrush", B.Terrain, Vector2(30.5, 46.5), ""],
+			["RockBrush", B.Rock, Vector2(30.5, 41.5), ""], ["PlayerBrush", B.Player, Vector2(25.5, 41.5), ""],
+			["CoPlayerBrush", B.CoPlayer, Vector2(28, 41.5), ""], ["GargoyleBrush", B.Gargoyle, Vector2(30.5, 44), ""],
+			["DoorBrush", B.Door, Vector2(28, 39), ""]]:
+		var b: Sprite2D = le.get_node("LevelEditorBrushes/" + c[0])
+		vistas += 1
+		comprueba(b.scene_file_path == "res://scenes/prefabs/LevelEditor/%s.tscn" % c[0], c[0] + ": prefab")
+		cerca(b.global_position, Vector2(c[2].x, -c[2].y) * PX, "posición de " + c[0])
+		var lb: LevelEditorBrush = b.get_node("LevelEditorBrush")
+		comprueba(lb.brush == c[1], c[0] + ": brocha")
+		comprueba(lb.selector == sel, c[0] + ": selector")
+		comprueba(is_equal_approx(b.get_node("BoxCollider2D").profundidad, 697.644), c[0] + ": profundidad")
+		if c[3] != "":
+			comprueba(b.texture.resource_path == "res://assets/" + c[3], c[0] + ": sprite del override")
+	comprueba(vistas == le.get_node("LevelEditorBrushes").get_child_count(), "once brochas")
+	for c in [["PlayerBrush", Vector2(2, 2.092), 0.0213], ["CoPlayerBrush", Vector2(2, 2.0871), 0.0188]]:
+		var forma: CollisionShape2D = le.get_node("LevelEditorBrushes/%s/BoxCollider2D/Forma" % c[0])
+		cerca((forma.shape as RectangleShape2D).size, c[1] * PX, c[0] + ": tamaño del collider (override)")
+		cerca(forma.position, Vector2(0, -c[2]) * PX, c[0] + ": offset del collider (override)")
+	var prefabPlayer: Sprite2D = load("res://scenes/prefabs/LevelEditor/PlayerBrush.tscn").instantiate()
+	comprueba((prefabPlayer.get_node("BoxCollider2D/Forma").shape as RectangleShape2D).size.y > 2.15 * PX,
+			"el override del collider no cambia el prefab")
+	prefabPlayer.free()
+
+	# Rejilla: EditorTileMap y su collider en la capa Editor del Grid
+	var editor: TileMapLayer = main.get_node("Grid/Editor")
+	comprueba(editor.get_groups() == [&"EditorTileMap"], "Grid/Editor: grupo EditorTileMap")
+	var etm: EditorTileMap = editor.get_node("EditorTileMap")
+	comprueba(etm.grid == main.get_node("Grid"), "EditorTileMap.grid")
+	var ra: BoxCollider2DRaton = editor.get_node("BoxCollider2D")
+	cerca((ra.get_node("Forma").shape as RectangleShape2D).size, Vector2(21.7978, 15.6679) * PX, "rejilla: tamaño del collider")
+	cerca(ra.get_node("Forma").position, Vector2(11.024, -41.9928) * PX, "rejilla: offset del collider")
+	comprueba(ra.profundidad == 0.0, "rejilla: profundidad")
+
+	# Cada clic en el centro del collider de un botón activo, una brocha o la rejilla le llega a él
+	var ct := main.get_viewport().get_canvas_transform()
+	var clics := 0
+	for area in main.find_children("BoxCollider2D", "BoxCollider2DRaton", true, false):
+		if not (area as BoxCollider2DRaton).activo():
+			continue
+		var punto: Vector2 = ct * (area.get_node("Forma") as Node2D).global_position
+		var destino := BoxCollider2DRaton.colliderBajoElPunto(main.get_tree(), punto)
+		clics += 1
+		comprueba(destino == area, "el clic en %s le llega a él (%s)" % [area.get_parent().name, destino.get_parent().name if destino else null])
+	comprueba(clics == 4 + 11 + 1, "clics en 4 botones activos, 11 brochas y la rejilla (%d)" % clics)
 
 
 func _compruebaMarcador(n: Node2D, go: Dictionary) -> void:

@@ -10,7 +10,8 @@
 ## - Cada MonoBehaviour del juego -> nodo hijo con el nombre del componente, su script de scripts/ y sus campos.
 ##   Un campo que apunta a otro GameObject ("->Nombre (Componente)") se resuelve al nodo de ese GameObject.
 ##   Un MonoBehaviour desactivado no se porta: en estas escenas no hace nada (sus colliders también lo están).
-## - BoxCollider2D activo -> Area2D "BoxCollider2D" (BoxCollider2DRaton.gd) que reparte OnMouseDown (design D4).
+## - BoxCollider2D activo -> Area2D "BoxCollider2D" (BoxCollider2DRaton.gd) que reparte OnMouseDown (design D4), con la
+##   z de mundo del original en profundidad.
 ## - Prefab FondoCalaveras -> instancia con la posición, la escala y el color del SpriteRenderer de sus overrides.
 ## - Orden de dibujo: todo está en la sorting layer Default con orden 0, así que Unity ordena por la Z (lo más lejano
 ##   primero). Los hijos de la raíz se reordenan por Z decreciente; z_index queda como en Main.
@@ -356,7 +357,20 @@ func _ordenaPorZ() -> void:
 	_raiz.move_child(camara, 0)
 	for i in orden.size():
 		_raiz.move_child(hijos[orden[i]], i + 1)
+	_ponProfundidades(_raiz, 0.0)
 	_quitaMetaZ(_raiz)
+
+
+## profundidad de cada BoxCollider2DRaton = z de mundo de su GameObject en Unity: la suma de las z locales desde la
+## raíz (los Transform de los menús no escalan en z). Con ella se reparte cada clic al collider más cercano (D1 de
+## editor-de-niveles)
+func _ponProfundidades(n: Node, zPadre: float) -> void:
+	var z: float = zPadre + float(n.get_meta("z_unity", 0.0))
+	for h in n.get_children():
+		if h is BoxCollider2DRaton:
+			(h as BoxCollider2DRaton).profundidad = z
+		else:
+			_ponProfundidades(h, z)
 
 
 func _quitaMetaZ(n: Node) -> void:

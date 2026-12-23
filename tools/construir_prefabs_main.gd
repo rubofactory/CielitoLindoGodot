@@ -18,6 +18,8 @@
 ##   con su explosionPrefab; DemonBehaviour en Daemon, con los valores, máscaras y salpicones de su volcado y los
 ##   datos de su Rigidbody2D; GargoyleBehaviour en Gargoyle y SaintBehaviour en Saint, igual.
 ## - LuzAscensoCono (FX/): PointLight2D con la textura de cono del modo luces y la animación de convert_anims.py.
+## - Brochas del editor de niveles (LevelEditor/, editor-de-niveles D3): Sprite2D, BoxCollider2DRaton y
+##   LevelEditorBrush, y SelectorEditor, con los volcados JSON completos de Prefabs/LevelEditor/*.prefab.
 ## - Efectos de partículas (FX/): ParticulasUnity con los valores del volcado JSON completo del prefab, que hay que
 ##   generar antes: dump_asset.py <prefab> --full --json -o .port/tmp/prefabs/FX/<nombre>.json
 extends SceneTree
@@ -153,6 +155,14 @@ func _init() -> void:
 	_guardar(n, "LevelNumberSelect")
 	var sel := _sprite("Selector", "Sprites/selector.png", "Default", 0, Color.WHITE, false)
 	_guardar(sel, "Selector")
+
+	# --- Editor de niveles (editor-de-niveles D3): brochas de la paleta, que también son los gráficos de lo
+	# colocado, y el selector que marca la brocha activa ---
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SALIDA + "LevelEditor"))
+	for nombre in ["PlatformBrush", "LadderBrush", "RockBrush", "TerrainBrush", "DemonBrush", "SaintBrush",
+			"GargoyleBrush", "PlayerBrush", "CoPlayerBrush", "EraserBrush", "DoorBrush"]:
+		_guardar(_brochaDelVolcado(nombre), "LevelEditor/" + nombre)
+	_guardar(_spriteDelVolcado("LevelEditor/SelectorEditor"), "LevelEditor/SelectorEditor")
 
 	# --- Telones: mismo prefab cambiando la textura (volcados idénticos salvo el sprite) ---
 	for i in range(1, 6):
@@ -388,6 +398,43 @@ func _npcDelVolcado(nodo: Node, prefab: String, componente: String, estadoDeGolp
 
 
 ## Componente de la raíz de un volcado JSON completo (.port/tmp/prefabs/<nombre>.json): el .txt recorta las líneas largas
+## Sprite2D del SpriteRenderer de un volcado JSON (.port/tmp/prefabs/<nombre>.json): sprite, sorting layer y
+## orden, color, y luces solo si el material es Lit
+func _spriteDelVolcado(nombre: String) -> Sprite2D:
+	var sr := _componenteJson(nombre, "SpriteRenderer")
+	var c: Array = sr["m_Color"]
+	var lit := not str(sr["m_Materials"][0]).ends_with("Unlit-Default.mat")
+	return _sprite(nombre.get_file(), str(sr["m_Sprite"]).trim_prefix("asset:"), sr["sortingLayer"],
+			int(sr["m_SortingOrder"]), Color(c[0], c[1], c[2], c[3]), lit)
+
+
+## Prefab de brocha (LevelEditor/*Brush.prefab): Sprite2D, BoxCollider2DRaton con el collider del volcado (capa
+## Default, solo para el ratón) y el nodo LevelEditorBrush con su brocha; el selector lo pone cada instancia de Main
+func _brochaDelVolcado(nombre: String) -> Sprite2D:
+	var sp := _spriteDelVolcado("LevelEditor/" + nombre)
+	var bc := _componenteJson("LevelEditor/" + nombre, "BoxCollider2D")
+	var area := Area2D.new()
+	area.name = "BoxCollider2D"
+	area.set_script(load("res://scripts/BoxCollider2DRaton.gd"))
+	area.collision_layer = 1 # capa Default de Unity
+	area.collision_mask = 0
+	area.monitoring = false
+	_hijo(sp, area)
+	var forma := CollisionShape2D.new()
+	forma.name = "Forma"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(bc["m_Size"][0], bc["m_Size"][1]) * 16.0
+	forma.shape = rect
+	forma.position = Vector2(bc["m_Offset"][0], -bc["m_Offset"][1]) * 16.0
+	_hijo(area, forma)
+	var b := Node.new()
+	b.name = "LevelEditorBrush"
+	b.set_script(load("res://scripts/LevelEditorBrush.gd"))
+	b.set("brush", int(_componenteJson("LevelEditor/" + nombre, "LevelEditorBrush")["brush"]))
+	_hijo(sp, b)
+	return sp
+
+
 func _componenteJson(nombre: String, tipo: String) -> Dictionary:
 	var datos = JSON.parse_string(FileAccess.get_file_as_string("res://.port/tmp/prefabs/%s.json" % nombre))
 	if datos is Array and not datos.is_empty():

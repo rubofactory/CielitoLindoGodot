@@ -58,25 +58,25 @@ line_spacing = -1.0
 font = ExtResource("3_l60vj")
 font_size = 32
 
-[node name="Options" type="Node2D" unique_id=1473420662]
+[node name="Options" type="Node2D" unique_id=93422084]
 
-[node name="Main Camera" type="Camera2D" parent="." unique_id=1933636617 groups=["MainCamera"]]
+[node name="Main Camera" type="Camera2D" parent="." unique_id=1254549711 groups=["MainCamera"]]
 zoom = Vector2(2.5, 2.5)
 script = ExtResource("1_aq35e")
 backgroundColor = Color(0.0841, 0.0312, 0.1698, 1)
 
-[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("2_pdp8e")]
+[node name="FondoCalaveras" parent="." unique_id=381300972 instance=ExtResource("2_pdp8e")]
 scale = Vector2(1.28, 1.28)
 
-[node name="OptionsText" type="Node2D" parent="." unique_id=747719623]
+[node name="OptionsText" type="Node2D" parent="." unique_id=1287465801]
 z_index = 900
 position = Vector2(0, -98.88)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="OptionsText" unique_id=2095525384]
+[node name="TextMesh" type="Node2D" parent="OptionsText" unique_id=2075425766]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="OptionsText/TextMesh" unique_id=1280303052]
+[node name="Label" type="Label" parent="OptionsText/TextMesh" unique_id=1732826183]
 light_mask = 0
 offset_left = -576.0
 offset_top = -96.0
@@ -89,19 +89,19 @@ label_settings = SubResource("LabelSettings_rdsbk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="OptionsText" unique_id=84362210]
+[node name="MenuItemI18n" type="Node" parent="OptionsText" unique_id=273237413]
 script = ExtResource("4_ucekr")
 I18nKey = "Options.OptionsText.text.options"
 
-[node name="LanguageText" type="Node2D" parent="." unique_id=739850483]
+[node name="LanguageText" type="Node2D" parent="." unique_id=1321892855]
 z_index = 900
 position = Vector2(0, -40)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="LanguageText" unique_id=1057134251]
+[node name="TextMesh" type="Node2D" parent="LanguageText" unique_id=707168214]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="LanguageText/TextMesh" unique_id=1359685786]
+[node name="Label" type="Label" parent="LanguageText/TextMesh" unique_id=825853866]
 light_mask = 0
 offset_left = -384.0
 offset_top = -64.0
@@ -114,38 +114,39 @@ label_settings = SubResource("LabelSettings_gi1gp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="LanguageText" unique_id=195467302]
+[node name="MenuItemI18n" type="Node" parent="LanguageText" unique_id=2032418494]
 script = ExtResource("4_ucekr")
 I18nKey = "Options.LanguajeText.text.language"
 
-[node name="BotonCargarEscena" type="Node" parent="LanguageText" unique_id=702530148]
+[node name="BotonCargarEscena" type="Node" parent="LanguageText" unique_id=1669001760]
 script = ExtResource("5_7ikoe")
 nombreEscenaParaCargar = "Language"
 gameState = 7
 
-[node name="MenuItemPCBehaviour" type="Node" parent="LanguageText" unique_id=2140761426]
+[node name="MenuItemPCBehaviour" type="Node" parent="LanguageText" unique_id=1955049051]
 script = ExtResource("6_q6ysk")
 speed = 0.08
 growFactor = 1.1
 menuItem = 5
 
-[node name="BoxCollider2D" type="Area2D" parent="LanguageText" unique_id=1082243069]
+[node name="BoxCollider2D" type="Area2D" parent="LanguageText" unique_id=729263535]
 collision_mask = 0
 monitoring = false
 script = ExtResource("7_dn7g3")
+profundidad = 0.62
 
-[node name="Forma" type="CollisionShape2D" parent="LanguageText/BoxCollider2D" unique_id=1563615972]
+[node name="Forma" type="CollisionShape2D" parent="LanguageText/BoxCollider2D" unique_id=115183463]
 shape = SubResource("RectangleShape2D_p55f5")
 
-[node name="ResolutionText" type="Node2D" parent="." unique_id=1269889009]
+[node name="ResolutionText" type="Node2D" parent="." unique_id=885201655]
 z_index = 900
 position = Vector2(0, 8)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="ResolutionText" unique_id=628681982]
+[node name="TextMesh" type="Node2D" parent="ResolutionText" unique_id=1832757498]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="ResolutionText/TextMesh" unique_id=1252935434]
+[node name="Label" type="Label" parent="ResolutionText/TextMesh" unique_id=349257030]
 light_mask = 0
 offset_left = -384.0
 offset_top = -64.0
@@ -158,32 +159,33 @@ label_settings = SubResource("LabelSettings_kg6lt")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemPCBehaviour" type="Node" parent="ResolutionText" unique_id=858849649]
+[node name="MenuItemPCBehaviour" type="Node" parent="ResolutionText" unique_id=564790775]
 script = ExtResource("6_q6ysk")
 speed = 0.08
 growFactor = 1.1
 menuItem = 20
 
-[node name="ResolutionMenuItemText" type="Node" parent="ResolutionText" unique_id=1435057184]
+[node name="ResolutionMenuItemText" type="Node" parent="ResolutionText" unique_id=1767375606]
 script = ExtResource("8_eklpp")
 
-[node name="BoxCollider2D" type="Area2D" parent="ResolutionText" unique_id=1482440737]
+[node name="BoxCollider2D" type="Area2D" parent="ResolutionText" unique_id=938960088]
 collision_mask = 0
 monitoring = false
 script = ExtResource("7_dn7g3")
+profundidad = 0.62
 
-[node name="Forma" type="CollisionShape2D" parent="ResolutionText/BoxCollider2D" unique_id=953929311]
+[node name="Forma" type="CollisionShape2D" parent="ResolutionText/BoxCollider2D" unique_id=328649297]
 shape = SubResource("RectangleShape2D_6ocoo")
 
-[node name="DeleteProgressText" type="Node2D" parent="." unique_id=552113296]
+[node name="DeleteProgressText" type="Node2D" parent="." unique_id=1526768463]
 z_index = 900
 position = Vector2(0, 56)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="DeleteProgressText" unique_id=1412294243]
+[node name="TextMesh" type="Node2D" parent="DeleteProgressText" unique_id=1042969952]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="DeleteProgressText/TextMesh" unique_id=1155664044]
+[node name="Label" type="Label" parent="DeleteProgressText/TextMesh" unique_id=1539772892]
 light_mask = 0
 offset_left = -384.0
 offset_top = -64.0
@@ -196,38 +198,39 @@ label_settings = SubResource("LabelSettings_gklg7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="DeleteProgressText" unique_id=936188152]
+[node name="MenuItemI18n" type="Node" parent="DeleteProgressText" unique_id=1368828654]
 script = ExtResource("4_ucekr")
 I18nKey = "Options.DeleteProgressText.deleteProgress"
 
-[node name="BotonCargarEscena" type="Node" parent="DeleteProgressText" unique_id=784293353]
+[node name="BotonCargarEscena" type="Node" parent="DeleteProgressText" unique_id=1960761022]
 script = ExtResource("5_7ikoe")
 nombreEscenaParaCargar = "DeleteProgress"
 gameState = 3
 
-[node name="MenuItemPCBehaviour" type="Node" parent="DeleteProgressText" unique_id=668245434]
+[node name="MenuItemPCBehaviour" type="Node" parent="DeleteProgressText" unique_id=2078511944]
 script = ExtResource("6_q6ysk")
 speed = 0.08
 growFactor = 1.1
 menuItem = 6
 
-[node name="BoxCollider2D" type="Area2D" parent="DeleteProgressText" unique_id=1535973670]
+[node name="BoxCollider2D" type="Area2D" parent="DeleteProgressText" unique_id=892452863]
 collision_mask = 0
 monitoring = false
 script = ExtResource("7_dn7g3")
+profundidad = 0.62
 
-[node name="Forma" type="CollisionShape2D" parent="DeleteProgressText/BoxCollider2D" unique_id=473514362]
+[node name="Forma" type="CollisionShape2D" parent="DeleteProgressText/BoxCollider2D" unique_id=2070075655]
 shape = SubResource("RectangleShape2D_0kn5c")
 
-[node name="BackText" type="Node2D" parent="." unique_id=1481414969]
+[node name="BackText" type="Node2D" parent="." unique_id=1775187572]
 z_index = 900
 position = Vector2(0, 104.64)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="BackText" unique_id=694768651]
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1562586133]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=157173088]
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=2023248585]
 light_mask = 0
 offset_left = -384.0
 offset_top = -64.0
@@ -240,38 +243,39 @@ label_settings = SubResource("LabelSettings_l8ni4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=1638074896]
+[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=1960423469]
 script = ExtResource("5_7ikoe")
 nombreEscenaParaCargar = "Title"
 
-[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=486913359]
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=1324563822]
 script = ExtResource("4_ucekr")
 I18nKey = "Options.BackText.text.back"
 
-[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=780602375]
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=916818267]
 script = ExtResource("6_q6ysk")
 speed = 0.08
 growFactor = 1.1
 menuItem = 9
 
-[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=36408496]
+[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=1974377195]
 collision_mask = 0
 monitoring = false
 script = ExtResource("7_dn7g3")
+profundidad = 0.62
 
-[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=543933561]
+[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=2093070951]
 shape = SubResource("RectangleShape2D_6cfmn")
 
-[node name="Branding" type="Node2D" parent="." unique_id=855078906]
+[node name="Branding" type="Node2D" parent="." unique_id=442382100]
 process_mode = 4
 visible = false
 position = Vector2(-1.92, 131.68)
 
-[node name="Logo" type="Node2D" parent="Branding" unique_id=1259756229]
+[node name="Logo" type="Node2D" parent="Branding" unique_id=383530537]
 position = Vector2(66.24, 1.216)
 scale = Vector2(0.25, 0.25)
 
-[node name="logo4b" type="Sprite2D" parent="Branding/Logo" unique_id=2046921088]
+[node name="logo4b" type="Sprite2D" parent="Branding/Logo" unique_id=138020245]
 light_mask = 0
 z_index = 901
 scale = Vector2(2.666667, 2.666667)
@@ -279,7 +283,7 @@ texture = ExtResource("9_l7l3u")
 centered = false
 offset = Vector2(-8, -4)
 
-[node name="logo4c" type="Sprite2D" parent="Branding/Logo" unique_id=275063465]
+[node name="logo4c" type="Sprite2D" parent="Branding/Logo" unique_id=40286103]
 light_mask = 0
 z_index = 900
 position = Vector2(1.6, 1.6)
@@ -288,14 +292,14 @@ texture = ExtResource("10_rhtpe")
 centered = false
 offset = Vector2(-8, -4)
 
-[node name="TradeMark" type="Node2D" parent="Branding" unique_id=222926924]
+[node name="TradeMark" type="Node2D" parent="Branding" unique_id=110338938]
 z_index = 900
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="Branding/TradeMark" unique_id=508491503]
+[node name="TextMesh" type="Node2D" parent="Branding/TradeMark" unique_id=282811689]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="Branding/TradeMark/TextMesh" unique_id=257215155]
+[node name="Label" type="Label" parent="Branding/TradeMark/TextMesh" unique_id=961387535]
 light_mask = 0
 offset_left = -192.0
 offset_top = -32.0
@@ -308,10 +312,10 @@ label_settings = SubResource("LabelSettings_l131j")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=1209152804]
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=1765496110]
 position = Vector2(17595.666, -7553.7856)
 
-[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=552721840]
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=2067461485]
 script = ExtResource("11_hrb7c")
 destinationScene = "Title"
 selectedMenuItem = 3

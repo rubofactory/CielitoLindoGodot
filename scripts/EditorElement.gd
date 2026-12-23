@@ -1,6 +1,5 @@
 ## Port de la clase EditorElement y del enum EditorElementType de EditorTileMap.cs: un elemento colocado en la
-## rejilla del editor de niveles (LevelEditorManager.levelElements). El resto de EditorTileMap se porta con
-## el editor de niveles.
+## rejilla del editor de niveles (LevelEditorManager.levelElements). EditorTileMap está en EditorTileMap.gd.
 class_name EditorElement
 extends RefCounted
 

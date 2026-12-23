@@ -1007,6 +1007,30 @@
    "scale": 0.16
   }
  },
+ "res://assets/Sprites/Dead/Editor/deadEditor.png": {
+  "unity": "Assets/Sprites/Dead/Editor/deadEditor.png",
+  "textureType": 8,
+  "spriteMode": "single",
+  "ppu": 16.0,
+  "filter": "nearest",
+  "wrapU": 1,
+  "size": [
+   32,
+   44
+  ],
+  "pivot": [
+   0.5,
+   0.36363637
+  ],
+  "godot": {
+   "centered": false,
+   "offset": [
+    -16.0,
+    -28.0
+   ],
+   "scale": 1.0
+  }
+ },
  "res://assets/Sprites/Dead/Scythe/scythe.png": {
   "unity": "Assets/Sprites/Dead/Scythe/scythe.png",
   "textureType": 8,

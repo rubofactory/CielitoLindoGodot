@@ -75,24 +75,24 @@ line_spacing = -1.0
 font = ExtResource("2_0kx0v")
 font_size = 96
 
-[node name="InfoScrolled" type="Node2D" unique_id=1169406063]
+[node name="InfoScrolled" type="Node2D" unique_id=862145188]
 
-[node name="Main Camera" type="Camera2D" parent="." unique_id=481430883 groups=["MainCamera"]]
+[node name="Main Camera" type="Camera2D" parent="." unique_id=2125591847 groups=["MainCamera"]]
 zoom = Vector2(2.5, 2.5)
 script = ExtResource("1_g2jxg")
 backgroundColor = Color(0, 0, 0, 1)
 
-[node name="VersionText" type="Node2D" parent="." unique_id=1644122621]
+[node name="VersionText" type="Node2D" parent="." unique_id=1813182396]
 process_mode = 4
 visible = false
 z_index = 900
 position = Vector2(155.2, 131.2)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="VersionText" unique_id=322888917]
+[node name="TextMesh" type="Node2D" parent="VersionText" unique_id=2010547121]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="VersionText/TextMesh" unique_id=1180988356]
+[node name="Label" type="Label" parent="VersionText/TextMesh" unique_id=634631813]
 light_mask = 0
 offset_left = -240.0
 offset_top = -40.0
@@ -105,16 +105,16 @@ label_settings = SubResource("LabelSettings_mkkuc")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FondoCalaveras" parent="." unique_id=1835634780 instance=ExtResource("3_8s5os")]
+[node name="FondoCalaveras" parent="." unique_id=381300972 instance=ExtResource("3_8s5os")]
 scale = Vector2(1.28, 1.28)
 
-[node name="BackGroundMusic" type="Node2D" parent="." unique_id=1243992472]
+[node name="BackGroundMusic" type="Node2D" parent="." unique_id=88000716]
 position = Vector2(-7.9824, -43.1168)
 
-[node name="PlayAudioForInfoScene" type="Node" parent="BackGroundMusic" unique_id=80928240]
+[node name="PlayAudioForInfoScene" type="Node" parent="BackGroundMusic" unique_id=1731912275]
 script = ExtResource("4_eexlm")
 
-[node name="Player" type="Sprite2D" parent="." unique_id=1953640757 groups=["Player"]]
+[node name="Player" type="Sprite2D" parent="." unique_id=227462144 groups=["Player"]]
 process_mode = 4
 visible = false
 light_mask = 0
@@ -124,21 +124,21 @@ texture = ExtResource("5_326vk")
 centered = false
 offset = Vector2(-16, -44)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=35085911]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1898078654]
 libraries/ = ExtResource("6_u44db")
 autoplay = &"Stand"
 
-[node name="RollingTextSet" type="Node2D" parent="." unique_id=1854459169]
+[node name="RollingTextSet" type="Node2D" parent="." unique_id=229916165]
 
-[node name="DeveloperInfoTitle" type="Node2D" parent="RollingTextSet" unique_id=1660051772]
+[node name="DeveloperInfoTitle" type="Node2D" parent="RollingTextSet" unique_id=1874682519]
 z_index = 900
 position = Vector2(0, -48)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1838376993]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=86737983]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/TextMesh" unique_id=953395059]
+[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/TextMesh" unique_id=2070852584]
 light_mask = 0
 offset_left = -348.0
 offset_top = -96.5
@@ -154,14 +154,14 @@ label_settings = SubResource("LabelSettings_7nenn")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DeveloperInfo" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1203657398]
+[node name="DeveloperInfo" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle" unique_id=27219476]
 z_index = 900
 position = Vector2(0, 112)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=1050472122]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=688830816]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo/TextMesh" unique_id=286891105]
+[node name="Label" type="Label" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo/TextMesh" unique_id=1858341206]
 light_mask = 0
 offset_left = -288.0
 offset_top = -72.5
@@ -176,23 +176,23 @@ label_settings = SubResource("LabelSettings_rta11")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=998096050]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle/DeveloperInfo" unique_id=1554246582]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.DeveloperInfo"
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1335019556]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/DeveloperInfoTitle" unique_id=1977418665]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.DeveloperInfoTitle"
 
-[node name="TestingTitle" type="Node2D" parent="RollingTextSet" unique_id=107837830]
+[node name="TestingTitle" type="Node2D" parent="RollingTextSet" unique_id=1579992755]
 z_index = 900
 position = Vector2(0, 32)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=83127875]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=986038652]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TextMesh" unique_id=1671428680]
+[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TextMesh" unique_id=1737258849]
 light_mask = 0
 offset_left = -329.0
 offset_top = -48.0
@@ -205,14 +205,14 @@ label_settings = SubResource("LabelSettings_1w46b")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TestingText" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=1333778686]
+[node name="TestingText" type="Node2D" parent="RollingTextSet/TestingTitle" unique_id=857505231]
 z_index = 900
 position = Vector2(0, 208)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle/TestingText" unique_id=1309243376]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/TestingTitle/TestingText" unique_id=741936518]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TestingText/TextMesh" unique_id=368166806]
+[node name="Label" type="Label" parent="RollingTextSet/TestingTitle/TestingText/TextMesh" unique_id=690994572]
 light_mask = 0
 offset_left = -240.0
 offset_top = -60.5
@@ -227,23 +227,23 @@ label_settings = SubResource("LabelSettings_d5mus")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle/TestingText" unique_id=511143769]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle/TestingText" unique_id=1313072387]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.TestingText"
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle" unique_id=1333650898]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/TestingTitle" unique_id=507661690]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.TestingTitle"
 
-[node name="AtributionsTitle" type="Node2D" parent="RollingTextSet" unique_id=919936971]
+[node name="AtributionsTitle" type="Node2D" parent="RollingTextSet" unique_id=183106142]
 z_index = 900
 position = Vector2(0, 176)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=543788749]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=1880789014]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/TextMesh" unique_id=714905437]
+[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/TextMesh" unique_id=1443475277]
 light_mask = 0
 offset_left = -288.0
 offset_top = -48.0
@@ -256,14 +256,14 @@ label_settings = SubResource("LabelSettings_iyntk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AtributionsText" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=460369728]
+[node name="AtributionsText" type="Node2D" parent="RollingTextSet/AtributionsTitle" unique_id=84711076]
 z_index = 900
 position = Vector2(0, 224)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=1960895534]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=232277692]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/AtributionsText/TextMesh" unique_id=1247407168]
+[node name="Label" type="Label" parent="RollingTextSet/AtributionsTitle/AtributionsText/TextMesh" unique_id=90329046]
 light_mask = 0
 offset_left = -365.0
 offset_top = -72.5
@@ -279,25 +279,25 @@ label_settings = SubResource("LabelSettings_43fsk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=607661563]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle/AtributionsText" unique_id=169603407]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.AtributionsText"
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle" unique_id=932884617]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/AtributionsTitle" unique_id=1344891124]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.AtributionsTitle"
 
-[node name="Branding" type="Node2D" parent="RollingTextSet" unique_id=1960281897]
+[node name="Branding" type="Node2D" parent="RollingTextSet" unique_id=62659025]
 position = Vector2(-1.92, 416)
 
-[node name="TradeMarkText" type="Node2D" parent="RollingTextSet/Branding" unique_id=65588952]
+[node name="TradeMarkText" type="Node2D" parent="RollingTextSet/Branding" unique_id=920710571]
 z_index = 900
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1213213826]
+[node name="TextMesh" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=417967676]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="RollingTextSet/Branding/TradeMarkText/TextMesh" unique_id=2023457740]
+[node name="Label" type="Label" parent="RollingTextSet/Branding/TradeMarkText/TextMesh" unique_id=1091664330]
 light_mask = 0
 offset_left = -228.0
 offset_top = -38.0
@@ -310,17 +310,17 @@ label_settings = SubResource("LabelSettings_m3wy1")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Logo" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1781075829]
+[node name="Logo" type="Node2D" parent="RollingTextSet/Branding/TradeMarkText" unique_id=538364742]
 process_mode = 4
 visible = false
 position = Vector2(28.96, 67.36)
 scale = Vector2(2, 2)
 
-[node name="SpriteRenderer" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=2047962614]
+[node name="SpriteRenderer" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=701544042]
 light_mask = 0
 z_index = 900
 
-[node name="logo4b" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=1136271866]
+[node name="logo4b" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=643866366]
 light_mask = 0
 z_index = 900
 scale = Vector2(2.666667, 2.666667)
@@ -328,7 +328,7 @@ texture = ExtResource("8_nycs1")
 centered = false
 offset = Vector2(-8, -4)
 
-[node name="logo4c" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=584859281]
+[node name="logo4c" type="Sprite2D" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=471325778]
 light_mask = 0
 z_index = 900
 position = Vector2(1.6, 1.6)
@@ -337,18 +337,18 @@ texture = ExtResource("9_fkqmd")
 centered = false
 offset = Vector2(-8, -4)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=331910238]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RollingTextSet/Branding/TradeMarkText/Logo" unique_id=365783643]
 libraries/ = ExtResource("10_fghej")
 autoplay = &"Logo"
 
-[node name="MenuItemI18n" type="Node" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1028118548]
+[node name="MenuItemI18n" type="Node" parent="RollingTextSet/Branding/TradeMarkText" unique_id=1653988518]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.RollingTextSet.Branding.TradeMarkText"
 
-[node name="RollingText" type="Node" parent="RollingTextSet" unique_id=132347531]
+[node name="RollingText" type="Node" parent="RollingTextSet" unique_id=2055470471]
 script = ExtResource("11_7jvu8")
 
-[node name="BottonBlackBand" type="Sprite2D" parent="." unique_id=1196779452]
+[node name="BottonBlackBand" type="Sprite2D" parent="." unique_id=392763369]
 self_modulate = Color(0, 0, 0, 1)
 light_mask = 0
 z_index = 900
@@ -358,7 +358,7 @@ texture = ExtResource("12_g0qye")
 centered = false
 offset = Vector2(-2, -2)
 
-[node name="TopBlackBand" type="Sprite2D" parent="." unique_id=1276151467]
+[node name="TopBlackBand" type="Sprite2D" parent="." unique_id=2000386985]
 self_modulate = Color(0, 0, 0, 1)
 light_mask = 0
 z_index = 900
@@ -368,7 +368,7 @@ texture = ExtResource("12_g0qye")
 centered = false
 offset = Vector2(-2, -2)
 
-[node name="Daemon" type="Sprite2D" parent="." unique_id=1643462341]
+[node name="Daemon" type="Sprite2D" parent="." unique_id=119999178]
 light_mask = 0
 z_index = 900
 position = Vector2(-144, -111.68)
@@ -376,19 +376,19 @@ texture = ExtResource("13_j4p67")
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=1230899702]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Daemon" unique_id=1708455151]
 libraries/ = ExtResource("14_opijd")
 autoplay = &"DemonStand"
 
-[node name="BackText" type="Node2D" parent="." unique_id=1981908880]
+[node name="BackText" type="Node2D" parent="." unique_id=2106470463]
 z_index = 900
 position = Vector2(0, 104.64)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1891200913]
+[node name="TextMesh" type="Node2D" parent="BackText" unique_id=1295902929]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=1872586755]
+[node name="Label" type="Label" parent="BackText/TextMesh" unique_id=2004879128]
 light_mask = 0
 offset_left = -384.0
 offset_top = -64.0
@@ -401,29 +401,30 @@ label_settings = SubResource("LabelSettings_ff4cq")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=1187869210]
+[node name="BotonCargarEscena" type="Node" parent="BackText" unique_id=1148867909]
 script = ExtResource("15_ati2d")
 nombreEscenaParaCargar = "Title"
 
-[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=909307244]
+[node name="MenuItemI18n" type="Node" parent="BackText" unique_id=943057655]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.BackText.text"
 
-[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=879038698]
+[node name="MenuItemPCBehaviour" type="Node" parent="BackText" unique_id=1497284917]
 script = ExtResource("16_njown")
 speed = 0.08
 growFactor = 1.1
 menuItem = 11
 
-[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=1505840913]
+[node name="BoxCollider2D" type="Area2D" parent="BackText" unique_id=1808046173]
 collision_mask = 0
 monitoring = false
 script = ExtResource("17_r2o27")
+profundidad = -0.1
 
-[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=398689637]
+[node name="Forma" type="CollisionShape2D" parent="BackText/BoxCollider2D" unique_id=1662972411]
 shape = SubResource("RectangleShape2D_tf5wp")
 
-[node name="Saint" type="Sprite2D" parent="." unique_id=1684144656]
+[node name="Saint" type="Sprite2D" parent="." unique_id=2000884168]
 light_mask = 0
 z_index = 900
 position = Vector2(144, -110.88)
@@ -431,19 +432,19 @@ texture = ExtResource("18_iox5m")
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=501051818]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Saint" unique_id=552403712]
 libraries/ = ExtResource("19_snaam")
 autoplay = &"SaintStand"
 
-[node name="CreditsText" type="Node2D" parent="." unique_id=193379740]
+[node name="CreditsText" type="Node2D" parent="." unique_id=1732651387]
 z_index = 900
 position = Vector2(0, -109.28)
 scale = Vector2(0.3, 0.3)
 
-[node name="TextMesh" type="Node2D" parent="CreditsText" unique_id=2114539578]
+[node name="TextMesh" type="Node2D" parent="CreditsText" unique_id=1886076258]
 scale = Vector2(1.6, 1.6)
 
-[node name="Label" type="Label" parent="CreditsText/TextMesh" unique_id=1557311593]
+[node name="Label" type="Label" parent="CreditsText/TextMesh" unique_id=1965320203]
 light_mask = 0
 offset_left = -576.0
 offset_top = -96.0
@@ -456,14 +457,14 @@ label_settings = SubResource("LabelSettings_3lccq")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuItemI18n" type="Node" parent="CreditsText" unique_id=810386930]
+[node name="MenuItemI18n" type="Node" parent="CreditsText" unique_id=1928510654]
 script = ExtResource("7_i8ks5")
 I18nKey = "Info.CreditsText.text"
 
-[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=1472666983]
+[node name="EscapeGotoScene" type="Node2D" parent="." unique_id=609245763]
 position = Vector2(17595.666, -7553.7856)
 
-[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1961448856]
+[node name="EscapeGotoScene" type="Node" parent="EscapeGotoScene" unique_id=1397862246]
 script = ExtResource("20_m02ik")
 destinationScene = "Title"
 selectedMenuItem = 4

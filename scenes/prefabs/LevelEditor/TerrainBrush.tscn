@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sprites/Terrain/tierra0001c 1.png" id="1_5h5ge"]
+[ext_resource type="Script" path="res://scripts/BoxCollider2DRaton.gd" id="2_e5l8p"]
+[ext_resource type="Script" path="res://scripts/LevelEditorBrush.gd" id="3_xf5tl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urix4"]
+size = Vector2(32, 32)
+
+[node name="TerrainBrush" type="Sprite2D" unique_id=891973298]
+light_mask = 1024
+z_index = 900
+texture = ExtResource("1_5h5ge")
+centered = false
+offset = Vector2(-16, -16)
+
+[node name="BoxCollider2D" type="Area2D" parent="." unique_id=1819193541]
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_e5l8p")
+
+[node name="Forma" type="CollisionShape2D" parent="BoxCollider2D" unique_id=1296096949]
+shape = SubResource("RectangleShape2D_urix4")
+
+[node name="LevelEditorBrush" type="Node" parent="." unique_id=2132092485]
+script = ExtResource("3_xf5tl")
+brush = 3

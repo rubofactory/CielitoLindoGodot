@@ -195,6 +195,7 @@ func _correr() -> void:
 			t.free()
 
 	_probarLucesDeMain()
+	_probarBrochas()
 
 	print("test_prefabs_main: %s" % ("OK" if _fallos == 0 else "%d FALLOS" % _fallos))
 	quit(1 if _fallos else 0)
@@ -218,6 +219,79 @@ func _probarSprite(c: Array) -> void:
 		_comprobar(not n.get_children().any(func(h): return h is CollisionObject2D), c[0] + ": sin cuerpo")
 	_igual(_animInicial(n), c[8], c[0] + ": estado inicial del Animator")
 	n.free()
+
+
+## Brochas del editor de niveles (editor-de-niveles 3.1), con los valores de los volcados de Prefabs/LevelEditor:
+## todas en Default orden 0 con material Lit, collider de 2 × 2 salvo los jugadores, y su brocha
+func _probarBrochas() -> void:
+	# [escena, sprite, brocha, color, tamaño del collider (u), offset (u)]
+	var B := LevelEditorManager.Brush
+	for c in [
+		["PlatformBrush", "Sprites/Fondos/FondoGris/fondo0008_12346789libre.png", B.Platform, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["LadderBrush", "Sprites/Ladders/escalera0003.png", B.Ladder, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["RockBrush", "Sprites/Rocks/roca0003.png", B.Rock, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["TerrainBrush", "Sprites/Terrain/tierra0001c 1.png", B.Terrain, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["DemonBrush", "Sprites/Daemons/Demon/demonStand01.png", B.Demon, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["SaintBrush", "Sprites/Daemons/Saint/saint0002.png", B.Saint, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["GargoyleBrush", "Sprites/Daemons/Gargoyle/gargola003.png", B.Gargoyle, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["PlayerBrush", "Sprites/Dead/Editor/deadEditor.png", B.Player, Color.WHITE, Vector2(2, 2.1581), Vector2(0, 1.0791)],
+		["CoPlayerBrush", "Sprites/Dead/Editor/deadEditor.png", B.CoPlayer, Color(0.9717, 0.7968, 0, 1), Vector2(2, 2.0871), Vector2(0, 1.0436)],
+		["EraserBrush", "Sprites/LevelEditor/eraser2.png", B.Eraser, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+		["DoorBrush", "Sprites/Doors/door_001.png", B.Door, Color.WHITE, Vector2(2, 2), Vector2.ZERO],
+	]:
+		var n: Sprite2D = _instancia("LevelEditor/" + c[0])
+		_igual(n.texture.resource_path, "res://assets/" + c[1], c[0] + ": sprite")
+		_igual(n.z_index, 900, c[0] + ": Default orden 0")
+		_igual(n.light_mask, 1 << 10, c[0] + ": Lit")
+		_comprobar(n.self_modulate.is_equal_approx(c[3]), c[0] + ": color")
+		if c[1].ends_with("deadEditor.png"):
+			_igual(n.get_rect(), Rect2(-16, -28, 32, 44), c[0] + ": pivote (0,5, 0,3636)")
+		else:
+			_igual(n.get_rect().get_center(), Vector2.ZERO, c[0] + ": pivote en el centro")
+		var area := n.get_node_or_null("BoxCollider2D") as BoxCollider2DRaton
+		_comprobar(area != null, c[0] + ": BoxCollider2DRaton")
+		if area != null:
+			var forma: CollisionShape2D = area.get_node("Forma")
+			_comprobar((forma.shape as RectangleShape2D).size.is_equal_approx(c[4] * 16.0), c[0] + ": tamaño del collider")
+			_comprobar(forma.position.is_equal_approx(Vector2(c[5].x, -c[5].y) * 16.0), c[0] + ": offset del collider")
+			_igual(area.profundidad, 0.0, c[0] + ": profundidad del prefab")
+		var b := n.get_node_or_null("LevelEditorBrush") as LevelEditorBrush
+		_comprobar(b != null, c[0] + ": LevelEditorBrush")
+		if b != null:
+			_igual(b.brush, c[2], c[0] + ": brocha")
+			_igual(b.selector, null, c[0] + ": sin selector en el prefab")
+		n.free()
+
+	var sel: Sprite2D = _instancia("LevelEditor/SelectorEditor")
+	_igual(sel.texture.resource_path, "res://assets/Sprites/LevelEditor/selector_editor.png", "SelectorEditor: sprite")
+	_igual(sel.z_index, 901, "SelectorEditor: Default orden 1")
+	_igual(sel.light_mask, 0, "SelectorEditor: Unlit")
+	_comprobar(not sel.get_children().any(func(h): return h is CollisionObject2D), "SelectorEditor: sin collider")
+
+	# OnMouseDown elige la brocha y pone el selector encima, sin giro; sin selector solo elige la brocha
+	var raiz := Node2D.new()
+	root.add_child(raiz)
+	raiz.add_child(sel)
+	sel.position = Vector2(5, 5)
+	sel.rotation = 1.0
+	var roca: Sprite2D = _instancia("LevelEditor/RockBrush")
+	raiz.add_child(roca)
+	roca.position = Vector2(80, -40)
+	var br: LevelEditorBrush = roca.get_node("LevelEditorBrush")
+	br.selector = sel
+	LevelEditorManager.selectedBrush = LevelEditorManager.Brush.Platform
+	br.OnMouseDown()
+	_igual(LevelEditorManager.selectedBrush, LevelEditorManager.Brush.Rock, "OnMouseDown: elige la brocha")
+	_igual(sel.global_position, roca.global_position, "OnMouseDown: selector encima de la brocha")
+	_igual(sel.rotation, 0.0, "OnMouseDown: selector sin giro")
+	var puerta: Sprite2D = _instancia("LevelEditor/DoorBrush")
+	raiz.add_child(puerta)
+	puerta.position = Vector2(-48, 0)
+	(puerta.get_node("LevelEditorBrush") as LevelEditorBrush).OnMouseDown()
+	_igual(LevelEditorManager.selectedBrush, LevelEditorManager.Brush.Door, "sin selector: elige la brocha")
+	_igual(sel.global_position, roca.global_position, "sin selector: el selector no se mueve")
+	LevelEditorManager.selectedBrush = LevelEditorManager.Brush.Platform
+	raiz.free()
 
 
 func _probarLucesDeMain() -> void:
