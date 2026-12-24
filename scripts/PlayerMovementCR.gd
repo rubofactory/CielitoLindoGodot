@@ -107,10 +107,10 @@ func _process(_delta: float) -> void:
 	ProcessLevelChange()
 	ProcessPlayerChange()
 	PhysicsCheck()
-	ProcessMovement()
-	# En este punto conocemos el estado de la física y del movimiento:
-	# podemos elegir la animación adecuada
-	ProcessAnimation()
+	if ProcessMovement():
+		# En este punto conocemos el estado de la física y del movimiento:
+		# podemos elegir la animación adecuada
+		ProcessAnimation()
 	_evaluaAnimator()
 
 
@@ -409,6 +409,7 @@ func PhysicsCheck() -> void:
 	# bloquea el paso, pero solo la roca que detecta el del centro se puede golpear
 	var rightNearRockCheckUp := Raycast(Vector2(raycastSideDetectionOffset, playerHeight - 0.1), Vector2(1, 0), raycastDetectionSize, rocksLayer)
 	var rightNearRockCheckCenter := Raycast(Vector2(raycastSideDetectionOffset, playerHeight / 2 + 0.1), Vector2(1, 0), raycastDetectionSize, rocksLayer)
+	# Como en el original, la roca a golpear solo la da el rayo central: con el de arriba solo, queda a null
 	if not rightNearRockCheckCenter.is_empty():
 		rigthRockToHit = _elemento(rightNearRockCheckCenter)
 	rightNearRock = not rightNearRockCheckUp.is_empty() or not rightNearRockCheckCenter.is_empty()
@@ -541,7 +542,8 @@ func ReiniciaMovimiento() -> void:
 ## controles (solo con el control y sobre algo firme o en una escalera) y empieza un paso, una caída, un golpe de
 ## guadaña a una roca, terreno o NPC, o cruza una puerta. Si está en mitad de un paso, lo avanza incrementoEnX o
 ## incrementoEnY y, al llegar, lo coloca justo en la celda de destino. No hace nada mientras bloqued es true.
-func ProcessMovement() -> void:
+## false si el fotograma se corta como en el original (golpe a una roca que solo ve el rayo de arriba)
+func ProcessMovement() -> bool:
 	# 0.2 unidades por cada 1/50 s (el paso de FixedUpdate): 10 unidades por segundo, sea cual sea el frame rate
 	var deltaTime := get_process_delta_time()
 	incrementoEnX = 0.2 * deltaTime * 50 # Introducido al pasar de FixedUpdate a Update
@@ -625,6 +627,8 @@ func ProcessMovement() -> void:
 						# Empuja la roca una celda y espera waitingSecondsAfterHitRock antes de volver a moverse
 						SetTrigger("Attack")
 						AudioManager.PlayScytheVSRockHit()
+						if rigthRockToHit == null:
+							return false # el original da NullReferenceException (TryGetComponent sobre null) y corta su Update
 						if rigthRockToHit.has_method("MoveToRight"): rigthRockToHit.call("MoveToRight", 1)
 						isStill = false
 						isWaitingAfterHitRock = true
@@ -664,6 +668,8 @@ func ProcessMovement() -> void:
 					if leftNearRock and not isFalling:
 						SetTrigger("Attack")
 						AudioManager.PlayScytheVSRockHit()
+						if leftRockToHit == null:
+							return false # como a la derecha
 						if leftRockToHit.has_method("MoveToLeft"): leftRockToHit.call("MoveToLeft", 1)
 						isStill = false
 						isWaitingAfterHitRock = true
@@ -807,6 +813,7 @@ func ProcessMovement() -> void:
 					isWaitingAfterHitRock = false
 		# Fin del bloque if (isStill) ... else
 	# Fin de if (!bloqued)
+	return true
 
 
 ## Gira el personaje invirtiendo direction y la escala X

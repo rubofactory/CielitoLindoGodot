@@ -32,6 +32,7 @@ func _initialize() -> void:
 	await _apoyoDuranteLaEspera()
 	await _apoyos()
 	await _golpe()
+	await _recargaMientrasMuere()
 
 	await AyudaPruebas.cierra(self, main)
 	print("test_demonios: %s" % ("OK" if fallos == 0 else "%d FALLOS" % fallos))
@@ -225,3 +226,18 @@ func _golpe() -> void:
 	comprueba(d.process_mode == Node.PROCESS_MODE_DISABLED, "sin proceso")
 	comprueba(LevelManager.demonsAlive == 1, "queda un demonio (%d)" % LevelManager.demonsAlive)
 	comprueba(LevelManager.demonsText.text != texto and LevelManager.demonsText.text.ends_with("1"), "texto actualizado (%s)" % LevelManager.demonsText.text)
+
+
+## Recargar el nivel en el fotograma en que un NPC del nivel viejo termina de morir no descuenta un demonio del
+## nivel nuevo: las instancias viejas dejan de procesarse en cuanto se borra el nivel
+func _recargaMientrasMuere() -> void:
+	var celdas := {Vector2i(4, 8): "PL", Vector2i(7, 8): "D", Vector2i(10, 8): "D"}
+	await carga(celdas)
+	var d := demonio(7, 8)
+	await process_frame # process_frame llega antes de los _process de los nodos
+	d.invoca(d.desactivaYRestaDemon, 0.0) # vence en el _process de este mismo fotograma
+	LevelManager.cargaYDibujaNivelFromEditor(7)
+	comprueba(not is_instance_valid(d) or d.process_mode == Node.PROCESS_MODE_DISABLED, "la instancia vieja deja de procesarse")
+	await AyudaPruebas.fotogramas(self, 5)
+	comprueba(LevelManager.demonsAlive == 2, "el nivel nuevo conserva sus dos demonios (%d)" % LevelManager.demonsAlive)
+	comprueba(LevelManager.levelInGameStatus == 0, "el nivel nuevo sigue en curso (%d)" % LevelManager.levelInGameStatus)

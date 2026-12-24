@@ -327,8 +327,8 @@ static func LoadUserLevelFromCSV(level: int) -> void:
 
 	userLevelText.text = I18n.Fields["Main.LevelEditor.UserLevelText.text.userLevel"] + str(level) # "Nivel: U" + level
 
-	var userLevelFileName := "U" + str(level) + ".csv"
-	var path := PersistenceManager.instance.carpetaDatos.path_join(userLevelFileName)
+	# Como al jugarlo (LevelManager.cargaNivelDesdeCsv): si el port no tiene U{level}.csv, antes se importa el de Unity
+	var path := PersistenceManager.instance.RutaNivelDeUsuario(level)
 
 	if FileAccess.file_exists(path):
 		CargaCeldasDesdeCsv(LeeLineas(path))

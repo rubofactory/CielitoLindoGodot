@@ -183,6 +183,9 @@ func _comprobaciones() -> void:
 	comprueba(Exportar.ComprobacionesConfiguracion(Exportar.RUTA_FPS, Exportar.RUTA_AUDIO, plantillas, []).is_empty(),
 		"FPSLimitter y AudioManager del proyecto listos para release")
 	comprueba(Exportar.CarpetaPlantillas().ends_with("Godot/export_templates/4.8.stable"), "carpeta de plantillas %s" % Exportar.CarpetaPlantillas())
+	# La de datos del editor de cada sistema: en Windows %APPDATA%/Godot; en Linux, godot en minúsculas
+	comprueba(Exportar.CarpetaPlantillas(false) == OS.get_data_dir().path_join("Godot/export_templates/4.8.stable"), "plantillas fuera de Linux %s" % Exportar.CarpetaPlantillas(false))
+	comprueba(Exportar.CarpetaPlantillas(true) == OS.get_data_dir().path_join("godot/export_templates/4.8.stable"), "plantillas en Linux %s" % Exportar.CarpetaPlantillas(true))
 	comprueba(Exportar.CarpetaSalida() == ProjectSettings.globalize_path("res://").path_join("../@Builds/BuildsPC").simplify_path(),
 		"carpeta de salida")
 

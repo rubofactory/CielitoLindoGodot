@@ -685,6 +685,9 @@ static func clearLevel() -> void:
 static func destruyeInstancias(instancias: Array[Node]) -> void:
 	for obj in instancias:
 		if is_instance_valid(obj): #puede estar ya destruido (por ejemplo, una luz celestial)
+			#queue_free espera al final del fotograma: sin proceso, un NPC viejo no termina de morir (desactivaYRestaDemon)
+			#sobre el contador del nivel nuevo si se recarga en el mismo fotograma
+			obj.process_mode = Node.PROCESS_MODE_DISABLED
 			obj.queue_free()
 	instancias.clear()
 

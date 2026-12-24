@@ -36,6 +36,7 @@ func _initialize() -> void:
 	await _caidaEncadenada()
 	await _apoyos()
 	await _nivel1()
+	await _rocaSoloArriba()
 
 	await AyudaPruebas.cierra(self, main)
 	print("test_rocas: %s" % ("OK" if fallos == 0 else "%d FALLOS" % fallos))
@@ -250,3 +251,37 @@ func _nivel1() -> void:
 	await AyudaPruebas.fotogramas(self, 30)
 	comprueba(en(r, 9, 6), "nivel 1: la roca cae a (9, 6) (%s)" % pos(r))
 	comprueba(golpesDeRoca() == 2, "nivel 1: golpe al empujarla y al apoyarse (%d)" % golpesDeRoca())
+
+
+## Registra los errores del motor y de los scripts mientras está añadido con OS.add_logger
+class RegistroErrores extends Logger:
+	var errores: Array[String] = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, _error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		errores.append("%s:%d %s %s %s" % [file, line, function, code, rationale])
+
+
+## Golpe a una roca que solo toca el rayo de arriba (más alta que el personaje, por ejemplo cayendo por su lado):
+## como en el original, suena el golpe y se lanza el ataque sin empujar nada, y no sale ningún error
+func _rocaSoloArriba() -> void:
+	for lado in [1, -1]:
+		await carga({Vector2i(5, 8): "PL", Vector2i(5 + lado, 8): "R"})
+		var r := roca(5 + lado, 8)
+		r.global_position.y -= 1.2 * 16.0 # 1,2 unidades más arriba: el rayo central (1,1) ya no la toca
+		await physics_frame
+		await physics_frame
+		var x0 := pos(r).x
+		var registro := RegistroErrores.new()
+		OS.add_logger(registro)
+		AyudaPruebas.olvidaSonidos()
+		var accion := "RightArrow" if lado > 0 else "LeftArrow"
+		Input.action_press(accion)
+		await AyudaPruebas.fotogramas(self, 2)
+		Input.action_release(accion)
+		await process_frame
+		OS.remove_logger(registro)
+		var nombre := "derecha" if lado > 0 else "izquierda"
+		comprueba(registro.errores.is_empty(), "roca solo arriba (%s): sin errores (%s)" % [nombre, registro.errores])
+		comprueba(AyudaPruebas.sonidos().has(_clip("scytheVSrockClip")), "roca solo arriba (%s): suena el golpe (%s)" % [nombre, AyudaPruebas.sonidos()])
+		cerca(pos(r).x, x0, "roca solo arriba (%s): no se empuja" % nombre)
+		comprueba(not pl.isWaitingAfterHitRock and pl.global_position.is_equal_approx(AyudaPruebas.celda(5, 8)), "roca solo arriba (%s): el personaje no se mueve ni espera" % nombre)

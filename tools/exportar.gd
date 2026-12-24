@@ -317,11 +317,13 @@ static func ComprobacionPlantillas(carpeta: String, plantillas: Array) -> Array[
 
 # ---------------------------------------------------------------- Utilidades
 
-## Carpeta de las plantillas de exportación de esta versión de Godot (p. ej. %APPDATA%/Godot/export_templates/4.8.stable).
-static func CarpetaPlantillas() -> String:
+## Carpeta de las plantillas de exportación de esta versión de Godot, la de datos del editor en el sistema donde se
+## exporta: %APPDATA%/Godot en Windows, ~/.local/share/godot en Linux (en minúsculas) y
+## ~/Library/Application Support/Godot en macOS; p. ej. %APPDATA%/Godot/export_templates/4.8.stable.
+static func CarpetaPlantillas(linux := OS.has_feature("linux")) -> String:
 	var v := Engine.get_version_info()
 	var nombre := "%d.%d" % [v.major, v.minor] + (".%d" % v.patch if v.patch > 0 else "") + "." + String(v.status)
-	return OS.get_config_dir().path_join("Godot/export_templates").path_join(nombre)
+	return OS.get_data_dir().path_join("godot" if linux else "Godot").path_join("export_templates").path_join(nombre)
 
 
 static func CarpetaSalida() -> String:

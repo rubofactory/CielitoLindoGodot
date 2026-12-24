@@ -30,11 +30,43 @@ func _correr() -> void:
 	await _jugarYVolver()
 	await _salir()
 	await _avisosEnIngles()
+	await _nivelDeUnity()
 	print("test_editor: %s" % ("OK" if _fallos == 0 else "%d FALLOS" % _fallos))
 	quit(1 if _fallos else 0)
 
 
 # --- Casos ---
+
+## El editor abre el nivel de usuario de la versión Unity si el port aún no lo tiene: lo importa como al jugarlo,
+## sin modificar el original, y guardar ya no lo pisa con la rejilla vacía
+func _nivelDeUnity() -> void:
+	var unity := "user://tests/%s_unity" % NOMBRE
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(unity))
+	var lineas := PackedStringArray()
+	for fila in 10:
+		match fila:
+			8: lineas.append("6,,PL,,,D,,,,,,,,") # personaje en la columna 1 y demonio en la 4
+			9: lineas.append("6,P,P,P,P,P,P,P,P,P,P,P,P,P")
+			_: lineas.append("6,,,,,,,,,,,,,")
+	var texto := "\n".join(lineas) + "\n"
+	var f := FileAccess.open(unity.path_join("U6.csv"), FileAccess.WRITE)
+	f.store_string(texto)
+	f.close()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(carpeta.path_join("U6.csv")))
+	PersistenceManager.instance.carpetaUnity = unity
+	await _abreEditor(6)
+	_igual(LevelEditorManager.levelElements.size(), 2, "nivel de Unity: el personaje y el demonio (el borde no cuenta)")
+	_igual(LevelEditorManager.playerCounter, 1, "nivel de Unity: con su personaje")
+	_igual(FileAccess.get_file_as_string(carpeta.path_join("U6.csv")), texto, "nivel de Unity: importado al port")
+	_igual(FileAccess.get_file_as_string(unity.path_join("U6.csv")), texto, "nivel de Unity: el original no cambia")
+	LevelEditorManager.SaveCurrentUserLevel()
+	_comprueba(FileAccess.get_file_as_string(carpeta.path_join("U6.csv")).contains("PL"), "nivel de Unity: guardar conserva el nivel")
+	await _cierra()
+	PersistenceManager.instance.carpetaUnity = ""
+	for n in DirAccess.get_files_at(ProjectSettings.globalize_path(unity)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(unity).path_join(n))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(unity))
+
 
 ## Al entrar: Nivel: U1 (o el número de CurrentUserLevel que leyó el título), brocha de plataforma y selector sobre ella
 func _entrada() -> void:
