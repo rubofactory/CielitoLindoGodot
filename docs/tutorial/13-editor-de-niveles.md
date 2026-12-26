@@ -174,6 +174,20 @@ leer líneas, convertir cada código en una brocha y "pintar" con `PlaceLevelEle
 de lectura ([`LeeCeldasDesdeCsv`](../../scripts/LevelEditorManager.gd#L399)) está separada de la de pintar, para poder
 probarla sin escena.
 
+La ruta del fichero no se construye a mano: se pide a `PersistenceManager`, igual que cuando se juega el nivel
+([LevelEditorManager.gd:331](../../scripts/LevelEditorManager.gd#L331)):
+
+<!-- fuente: scripts/LevelEditorManager.gd -->
+```gdscript
+	# Como al jugarlo (LevelManager.cargaNivelDesdeCsv): si el port no tiene U{level}.csv, antes se importa el de Unity
+	var path := PersistenceManager.instance.RutaNivelDeUsuario(level)
+```
+
+[`RutaNivelDeUsuario`](../../scripts/PersistenceManager.gd#L190) copia antes el `U{n}.csv` de la versión Unity si el
+port aún no lo tiene (capítulo 11). Al principio el editor construía la ruta por su cuenta y no importaba nada: abría
+la rejilla vacía, y al guardar escribía ese nivel vacío encima, así que el de Unity ya no se importaba nunca. Es una
+buena lección: **si dos partes del juego leen el mismo fichero, que pasen por la misma función.**
+
 ### Probar el nivel
 
 El botón **Jugar** guarda, espera 0,75 s y lanza la transición `enterLevelFromEditorCR`: el `LevelManager` carga el

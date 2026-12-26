@@ -185,6 +185,25 @@ máximo para no colgarse si nunca pasa) y devuelve el tiempo transcurrido. Con e
 Fíjate en que el mensaje dice el valor esperado y por qué. Cuando una prueba falla meses después, ese mensaje es lo
 único que tendrás.
 
+### Comprobar que no sale ningún error
+
+Un error de GDScript en tiempo de ejecución (por ejemplo, llamar a un método sobre `null`) no detiene el juego: se
+escribe en el registro y la función se aborta. Una prueba que solo mira posiciones puede pasar sin enterarse. Para
+detectarlo, Godot permite añadir un **`Logger`** propio con `OS.add_logger`: recibe cada error del motor y de los
+scripts mientras está añadido. [test_rocas.gd](../../tests/test_rocas.gd#L257) define uno que solo los apunta:
+
+<!-- fuente: tests/test_rocas.gd -->
+```gdscript
+class RegistroErrores extends Logger:
+	var errores: Array[String] = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, _error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		errores.append("%s:%d %s %s %s" % [file, line, function, code, rationale])
+```
+
+La prueba lo añade justo antes de pulsar la tecla, lo quita después y comprueba que `errores` está vacío. Así un
+fallo silencioso se convierte en un `FALLO` con el fichero y la línea del error.
+
 ## Pruebas con ventana
 
 Algunas cosas no se pueden probar sin pantalla: el cursor del ratón, el tamaño de la ventana, cómo se ve el juego.
@@ -211,6 +230,7 @@ de forma repetible ahorra mucho trabajo.
 - `--fixed-fps 50` hace las pruebas deterministas y rápidas.
 - Datos en carpetas propias, niveles mínimos a medida, espías de sonido y dobles para aislar.
 - `await` + una condición + un máximo de fotogramas: esperar y medir.
+- Un `Logger` con `OS.add_logger` atrapa los errores que no detienen el juego.
 - Lo visual se prueba con ventana y capturas.
 
 Siguiente: [16. Exportar el juego](16-exportar.md).

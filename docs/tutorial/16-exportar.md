@@ -20,7 +20,18 @@ para cada sistema, sin editor) y le añade un **pack** (`.pck`) con todos los re
 pack va **incrustado** dentro del ejecutable, así que el juego es un solo fichero.
 
 Las plantillas se descargan desde el editor (*Editor > Gestionar plantillas de exportación*). Hacen falta las de la
-misma versión exacta del motor.
+misma versión exacta del motor. Se guardan en la carpeta de datos del editor, que depende del sistema:
+`%APPDATA%/Godot/export_templates/` en Windows, `~/.local/share/godot/export_templates/` en Linux (en minúsculas) y
+`~/Library/Application Support/Godot/export_templates/` en macOS. `tools/exportar.gd` la calcula así
+([exportar.gd:323](../../tools/exportar.gd#L323)):
+
+<!-- fuente: tools/exportar.gd -->
+```gdscript
+	return OS.get_data_dir().path_join("godot" if linux else "Godot").path_join("export_templates").path_join(nombre)
+```
+
+`OS.get_data_dir()` es la carpeta de datos del usuario de cada sistema. Ojo con `OS.get_config_dir()`: en Windows es
+la misma, pero en Linux es `~/.config`, y ahí no están las plantillas.
 
 ## Presets
 

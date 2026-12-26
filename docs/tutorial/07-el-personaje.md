@@ -287,6 +287,30 @@ nombre del original: el port lo conserva para poder comparar.)
 
 `SetTrigger("Attack")` lanza la animación de ataque (lo vemos al final del capítulo).
 
+### Copiar también los fallos del original
+
+La roca se detecta con dos rayos por lado, uno a media altura y otro arriba, pero la roca **a golpear** solo la da el
+central. Si una roca está más alta (por ejemplo, cayendo por el lado del personaje), solo la toca el rayo de arriba:
+`rightNearRock` es `true` y `rigthRockToHit` es `null`. En el original de Unity eso da un `NullReferenceException`
+justo después de lanzar el ataque y el sonido, y el error corta el resto del `Update` de ese fotograma.
+
+El port reproduce **lo que se ve** (ataque y golpe, y nada más en ese fotograma) sin el error:
+
+<!-- fuente: scripts/PlayerMovementCR.gd -->
+```gdscript
+						SetTrigger("Attack")
+						AudioManager.PlayScytheVSRockHit()
+						if rigthRockToHit == null:
+							return false # el original da NullReferenceException (TryGetComponent sobre null) y corta su Update
+```
+
+Por eso `ProcessMovement` devuelve un `bool` y `_process` solo llama a `ProcessAnimation` si es `true`. En GDScript
+un error en tiempo de ejecución también aborta la función, pero solo esa: quien la llamó sigue adelante. Imitar un
+error "por accidente" daría un comportamiento distinto del de Unity y llenaría el registro de errores. En un juego
+nuevo, lo natural sería comprobar el `null` antes y decidir qué hacer; en un port fiel, primero se averigua qué hacía
+el original. La prueba `_rocaSoloArriba` de [test_rocas.gd](../../tests/test_rocas.gd) lo comprueba a los dos lados,
+y además verifica que no sale ningún error capturándolos con un `Logger` (lo verás en el capítulo 15).
+
 ## Puertas
 
 Una puerta es un `Sprite2D` con un `Area2D` hijo ([Door.tscn](../../scenes/prefabs/Door.tscn)). Las puertas van de

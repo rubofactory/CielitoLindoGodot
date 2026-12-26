@@ -145,6 +145,19 @@ Para encontrarlo, el código construye la ruta según el sistema operativo con `
 `OS.get_environment("USERPROFILE")` ([PersistenceManager.gd:39](../../scripts/PersistenceManager.gd#L39)). Es un buen
 ejemplo de cómo un port puede ser respetuoso con los jugadores que ya tenían partida.
 
+Con los niveles de usuario pasa lo mismo, pero fichero a fichero: la primera vez que se lee `U{n}.csv`, tanto para
+jugarlo como para abrirlo en el editor, [`RutaNivelDeUsuario`](../../scripts/PersistenceManager.gd#L190) copia el de
+la versión Unity si el port no lo tiene:
+
+<!-- fuente: scripts/PersistenceManager.gd -->
+```gdscript
+func RutaNivelDeUsuario(n: int) -> String:
+	var ruta := carpetaDatos.path_join("U%d.csv" % n)
+	if not FileAccess.file_exists(ruta):
+		ImportarNivelDeUsuarioDeUnity(n)
+	return ruta
+```
+
 ## Preferencias: `ConfigFile`
 
 Para datos pequeños tipo "ajustes" Godot trae **`ConfigFile`**: un fichero con secciones y claves, como un `.ini`.
